@@ -8,14 +8,9 @@
 
 \begin{document}
 
-% ============================================================
-% Title
-% ============================================================
-
 \begin{frame}
   \titlepage
 \end{frame}
-
 
 \begin{frame}{Persuasion}
   \begin{itemize}\setlength\itemsep{0.45cm}
@@ -26,28 +21,18 @@
   \vspace{0.5cm}
   \begin{itemize}
     \item Check the assumptions -- can you think of other applications?
-      \begin{itemize}\setlength\itemsep{0.2cm}
-        \item Sender is informed, receiver is not
-        \item Sender's payoff depends only on the receiver's \textit{action},\\
-              not on the state of the world
-        \item Receiver chooses between two actions
-      \end{itemize}
+          \begin{itemize}\setlength\itemsep{0.2cm}
+            \item Sender is informed, receiver is not
+            \item Sender's payoff depends only on the receiver's \textit{action},\\
+                  not on the state of the world
+            \item Receiver chooses between two actions
+          \end{itemize}
   \end{itemize}
 \end{frame}
-
-
-% ============================================================
-% PART II: Solving the Model
-% ============================================================
 
 \begin{transframe}
   Solving the Model
 \end{transframe}
-
-
-% ============================================================
-% Worked Example
-% ============================================================
 
 \begin{frame}{Solving the Model}
   You are a voter with bliss point $v = 1/4$ and prior $x \sim U[-1,1]$.
@@ -66,74 +51,52 @@
   \vspace{1cm}
 \end{frame}
 
-
-% ============================================================
-% Diagram and derivation (Updated: a=-0.5, b=0.65)
-% ============================================================
-
 \begin{frame}{Net Payoff from Approval: Message $[a,b]$}
-% empty slide -- intentional -- will derive next slide in class
 \end{frame}
 
 \begin{frame}{Net Payoff from Approval: Message $[a,b]$}
-\centering
-\begin{tikzpicture}[scale=5.0]
-  % Axes (y-axis at x=0, which is the status quo)
-  \draw[->, thick] (-0.60,0) -- (0.85,0) node[right,font=\small] {$x$};
-  \draw[->, thick] (0,-0.55) -- (0,0.40);
+  \centering
+  \begin{tikzpicture}[scale=5.0]
+    \draw[->, thick] (-0.60,0) -- (0.85,0) node[right,font=\small] {$x$};
+    \draw[->, thick] (0,-0.55) -- (0,0.40);
 
-  % Values: a=-0.5, v=0.25, 2v=0.5, b=0.65
-  % Net payoff: tent from (-0.5,-0.5) through (0.25,0.25) to (0.65,-0.15)
+    \fill[MyRed!25] (-0.5,0) -- (0,0) -- (-0.5,-0.5) -- cycle;
+    \fill[MyGreen!30] (0,0) -- (0.25,0.25) -- (0.5,0) -- cycle;
+    \fill[MyRed!25] (0.5,0) -- (0.65,0) -- (0.65,-0.15) -- cycle;
 
-  % Left red triangle: [a,0] below zero
-  \fill[MyRed!25] (-0.5,0) -- (0,0) -- (-0.5,-0.5) -- cycle;
-  % Green triangle: [0,2v] above zero
-  \fill[MyGreen!30] (0,0) -- (0.25,0.25) -- (0.5,0) -- cycle;
-  % Right red triangle: [2v,b] below zero
-  \fill[MyRed!25] (0.5,0) -- (0.65,0) -- (0.65,-0.15) -- cycle;
+    \draw[thick, MyDarkBlue] (-0.5,-0.5) -- (0.25,0.25) -- (0.65,-0.15);
+    \draw[dashed, black!40] (-0.5,0) -- (0,0);
+    \draw[dashed, black!40] (0.5,0) -- (0.65,0);
 
-  % Tent function (net payoff = x for x in [a,v]; = 2v-x for x in [v,b])
-  \draw[thick, MyDarkBlue] (-0.5,-0.5) -- (0.25,0.25) -- (0.65,-0.15);
-  % Dashed baselines for red regions
-  \draw[dashed, black!40] (-0.5,0) -- (0,0);
-  \draw[dashed, black!40] (0.5,0) -- (0.65,0);
-
-  % x-axis ticks and labels
-  \foreach \x/\lab in {-0.5/{$a$}, 0/{$0$}, 0.25/{$v$}, 0.5/{$2v$}, 0.65/{$b$}}{
+    \foreach \x/\lab in {-0.5/{$a$}, 0/{$0$}, 0.25/{$v$}, 0.5/{$2v$}, 0.65/{$b$}}{
     \draw (\x,0.012) -- (\x,-0.012);
     \node[above, font=\small] at (\x,0.020) {\lab};
-  }
-  % y-axis ticks
-  \draw (-0.012,0.25) -- (0.012,0.25);
-  \node[left, font=\small] at (-0.018,0.25) {$v$};
-  \draw (-0.012,-0.5) -- (0.012,-0.5);
-  \node[left, font=\small] at (-0.018,-0.5) {$a$};
+    }
+    \draw (-0.012,0.25) -- (0.012,0.25);
+    \node[left, font=\small] at (-0.018,0.25) {$v$};
+    \draw (-0.012,-0.5) -- (0.012,-0.5);
+    \node[left, font=\small] at (-0.018,-0.5) {$a$};
 
-\end{tikzpicture}
+  \end{tikzpicture}
 
-\vspace{0.1cm}
+  \vspace{0.1cm}
 
-\begin{columns}[t]
-  \column{0.32\textwidth}\centering\small
+  \begin{columns}[t]
+    \column{0.32\textwidth}\centering\small
     left red $= \dfrac{a^2}{2}$
-  \column{0.32\textwidth}\centering\small
+    \column{0.32\textwidth}\centering\small
     green $= v^2$
-  \column{0.32\textwidth}\centering\small
+    \column{0.32\textwidth}\centering\small
     right red $= \dfrac{(b-2v)^2}{2}$
-\end{columns}
+  \end{columns}
 
-\vspace{0.2cm}
-\[
-  \text{approve if }
-  \frac{v^2 - \dfrac{a^2}{2} - \dfrac{(b-2v)^2}{2}}{b-a}
-  \;\geq 0
-\]
+  \vspace{0.2cm}
+  \[
+    \text{approve if }
+    \frac{v^2 - \dfrac{a^2}{2} - \dfrac{(b-2v)^2}{2}}{b-a}
+    \;\geq 0
+  \]
 \end{frame}
-
-
-% ============================================================
-% Strategic Choice of Persuasive Message
-% ============================================================
 
 \begin{frame}{Strategic Choice of Persuasive Message}
   With what message does the challenger convince the voter
@@ -141,11 +104,6 @@
 
   \vspace{7cm}
 \end{frame}
-
-
-% ============================================================
-% Key Insight
-% ============================================================
 
 \begin{frame}{Strategic Vagueness}
   \begin{itemize}\setlength\itemsep{0.5cm}
@@ -158,22 +116,17 @@
   \end{itemize}
 \end{frame}
 
-
-% ============================================================
-% Looking Ahead
-% ============================================================
-
 \begin{frame}{Looking Ahead}
   \begin{itemize}\setlength\itemsep{0.5cm}
     \item Today: one challenger, \textbf{one voter}
-      \begin{itemize}
-        \item Vague messaging is optimal
-      \end{itemize}
+          \begin{itemize}
+            \item Vague messaging is optimal
+          \end{itemize}
     \item Next: one challenger, \textbf{two voters} with different bliss points
-      \begin{itemize}
-        \item Challenger can send a different message to each voter
-        \item This is \textbf{targeted advertising}
-      \end{itemize}
+          \begin{itemize}
+            \item Challenger can send a different message to each voter
+            \item This is \textbf{targeted advertising}
+          \end{itemize}
   \end{itemize}
 
   \vspace{0.4cm}
@@ -182,6 +135,5 @@
     and a right-leaning voter at the same time?
   \end{questionbox}
 \end{frame}
-
 
 \end{document}

@@ -1,201 +1,182 @@
 \documentclass[aspectratio=169]{beamer}
 
-% Your edited header (theme, colors, lists, title page, etc.)
 \usepackage{econ4230-lectures}
 
-% Metadata from YAML
 \title{Models of Electoral Competition}
 \author{Maria “Masha” Titova}
 \date{Spring 2026}
 
 \begin{document}
 
-
-% ============================================================
-% Models of Electoral Competition
-% ============================================================
-
 \begin{frame}
   \titlepage
 \end{frame}
 
-
-
-% ============================================================
-% Version 3: Uncertainty About Median Voter
-% ============================================================
-
 \section{Third Model: Uncertainty About Median Voter}
 
 \begin{transframe}
-    Third Model: Uncertainty About Median Voter
+  Third Model: Uncertainty About Median Voter
 \end{transframe}
 
 \begin{frame}{Third Model: Everything but Payoffs}
-    \begin{itemize}
+  \begin{itemize}
     \item[] \textbf{Players}: two candidates, $\{ D,R \}$
 
-    \vspace{0.2em}
+          \vspace{0.2em}
 
     \item[] \textbf{Actions}: candidate $i \in \{ D,R \}$ chooses a policy $x_i \in [-1,1]$
 
-    \vspace{0.3em}
+          \vspace{0.3em}
 
     \item[] \textbf{Electoral outcome}:
-    \begin{itemize}
-        \item Simple majority but the median voter's position is unknown
-        \item Candidates think that $\bmgreen{v^M}$ is uniformly distributed on $\left[ -\frac{1}{2b}, \frac{1}{2b} \right]$, where $b \in \left[\frac{1}{2},+\infty\right)$
-    \end{itemize}
+          \begin{itemize}
+            \item Simple majority but the median voter's position is unknown
+            \item Candidates think that $\bmgreen{v^M}$ is uniformly distributed on $\left[ -\frac{1}{2b}, \frac{1}{2b} \right]$, where $b \in \left[\frac{1}{2},+\infty\right)$
+          \end{itemize}
 
-    \vspace{2em}
+          \vspace{2em}
 
     \item[] \textbf{Payoffs}:  \ul{policy-motivated} candidates (as in the second model) with $\bmblue{z_D}=-1$, $\bmred{z_R} = 1$
-    
-\end{itemize}
-    
+
+  \end{itemize}
+
 \end{frame}
 
 \begin{frame}{Uncertainty about Median Voter}
-    \begin{itemize}
-        \item $b=1/2$:
-        \vspace{4em}
-        \item $b = 1$:
-        \vspace{4em}
-        \item $b \to +\infty$:
-        \vspace{4em}
-    \end{itemize}
+  \begin{itemize}
+    \item $b=1/2$:
+          \vspace{4em}
+    \item $b = 1$:
+          \vspace{4em}
+    \item $b \to +\infty$:
+          \vspace{4em}
+  \end{itemize}
 \end{frame}
 
 \begin{frame}{Third Model: Electoral Outcome}
-    
+
 \end{frame}
 
 \begin{frame}{Third Model: Electoral Outcome}
-    Given chosen policies $x_D \leq x_R$, the probability that $D$ wins is:
+  Given chosen policies $x_D \leq x_R$, the probability that $D$ wins is:
 
-
-\Large
-\[
-P_D(x_D,x_R) = \begin{cases}
-    0 & \text{ if } \quad \frac{x_D + x_R}{2} < -\frac{1}{2b} \\
-    \frac{b(x_D+x_R) + 1}{2} & \text{ if } \quad \frac{x_D + x_R}{2} \in \left[ -\frac{1}{2b},\frac{1}{2b} \right] \\
-    1 & \text{ if } \quad \frac{x_D + x_R}{2} > \frac{1}{2b}
-\end{cases}
-\]
+  \Large
+  \[
+    P_D(x_D,x_R) = \begin{cases}
+      0                        & \text{ if } \quad \frac{x_D + x_R}{2} < -\frac{1}{2b}                               \\
+      \frac{b(x_D+x_R) + 1}{2} & \text{ if } \quad \frac{x_D + x_R}{2} \in \left[ -\frac{1}{2b},\frac{1}{2b} \right] \\
+      1                        & \text{ if } \quad \frac{x_D + x_R}{2} > \frac{1}{2b}
+    \end{cases}
+  \]
 
 \end{frame}
-
 
 \begin{frame}{Third Model: Expected Utility of $D$}
 
-\begin{itemize}
+  \begin{itemize}
     \item With probability $P_D(x_D,x_R)$:
-    \[
-    \text{$D$ wins and policy } x_D \text{ is implemented}
-    \]
-    
+          \[
+            \text{$D$ wins and policy } x_D \text{ is implemented}
+          \]
+
     \item With probability $1 - P_D(x_D,x_R)$:
-    \[
-    \text{$R$ wins and policy } x_R \text{ is implemented}
-    \]
-\end{itemize}
+          \[
+            \text{$R$ wins and policy } x_R \text{ is implemented}
+          \]
+  \end{itemize}
 
-\vspace{2em}
+  \vspace{2em}
 
-\textbf{What is $D$'s \ul{expected utility}?} -- a probability-weighted average of two possible payoffs
-\[
-EU_D(x_D,x_R)
-=
-P_D(x_D,x_R)\big(-|x_D - \bmblue{z_D}|\big)
-+
-\big(1-P_D(x_D,x_R)\big)\big(-|x_R - \bmblue{z_D}|\big)
-\]
-\vspace{2em}
+  \textbf{What is $D$'s \ul{expected utility}?} -- a probability-weighted average of two possible payoffs
+  \[
+    EU_D(x_D,x_R)
+    =
+    P_D(x_D,x_R)\big(-|x_D - \bmblue{z_D}|\big)
+    +
+    \big(1-P_D(x_D,x_R)\big)\big(-|x_R - \bmblue{z_D}|\big)
+  \]
+  \vspace{2em}
 
 \end{frame}
 
 \begin{frame}{Third Model: $D$'s Best Response}
-    \[
-EU_D(x_D,x_R)
-=
-P_D(x_D,x_R)\big(-|x_D - \bmblue{z_D}|\big)
-+
-\big(1-P_D(x_D,x_R)\big)\big(-|x_R - \bmblue{z_D}|\big)
-\]
+  \[
+    EU_D(x_D,x_R)
+    =
+    P_D(x_D,x_R)\big(-|x_D - \bmblue{z_D}|\big)
+    +
+    \big(1-P_D(x_D,x_R)\big)\big(-|x_R - \bmblue{z_D}|\big)
+  \]
 
-\vspace{6cm}
+  \vspace{6cm}
 \end{frame}
 
 \begin{frame}{Third Model: $D$'s Best Response}
 
-\textbf{1. Plug $P_D(x_D,x_R)$ into expected utility (with $z_D=-1$) and simplify:}
+  \textbf{1. Plug $P_D(x_D,x_R)$ into expected utility (with $z_D=-1$) and simplify:}
 
-\begin{align*}
-EU_D(x_D,x_R)
-&=
--\frac{b(x_D+x_R)+1}{2}\big( x_D + 1 \big)
--
-\left(1-\frac{b(x_D+x_R)+1}{2}\right)\big(x_R+1\big) \\ 
-&= -\frac{b x_D^2}{2} - \frac{x_D}{2} - \frac{x_R}{2} + \frac{bx_R^2}{2} - 1
-\end{align*}
+  \begin{align*}
+    EU_D(x_D,x_R)
+     & =
+    -\frac{b(x_D+x_R)+1}{2}\big( x_D + 1 \big)
+    -
+    \left(1-\frac{b(x_D+x_R)+1}{2}\right)\big(x_R+1\big)                           \\
+     & = -\frac{b x_D^2}{2} - \frac{x_D}{2} - \frac{x_R}{2} + \frac{bx_R^2}{2} - 1
+  \end{align*}
 
-\vspace{0.8em}
+  \vspace{0.8em}
 
-\textbf{2. Differentiate with respect to $x_D$:}
+  \textbf{2. Differentiate with respect to $x_D$:}
 
-\[
-\frac{\partial EU_D}{\partial x_D}
-= -b x_D - \frac{1}{2}
-\]
+  \[
+    \frac{\partial EU_D}{\partial x_D}
+    = -b x_D - \frac{1}{2}
+  \]
 
-\[
-\text{Best response condition:}
-\qquad
-\boxed{
--b x_D^* - \frac{1}{2} = 0 \iff x_D^* = -\frac{1}{2b}
-}
-\]
+  \[
+    \text{Best response condition:}
+    \qquad
+    \boxed{
+      -b x_D^* - \frac{1}{2} = 0 \iff x_D^* = -\frac{1}{2b}
+    }
+  \]
 
 \end{frame}
-
 
 \begin{frame}{Third Model: Equilibrium}
-    In the \ul{unique} equilibrium:
-    \[
-        x_D^* = -\frac{1}{2b} \quad \text{ and } \quad x_R^* = \frac{1}{2b}
-    \]
+  In the \ul{unique} equilibrium:
+  \[
+    x_D^* = -\frac{1}{2b} \quad \text{ and } \quad x_R^* = \frac{1}{2b}
+  \]
 \end{frame}
-
 
 \begin{wideframe}[Third Model: Conclusion]
 
-\begin{itemize}
+  \begin{itemize}
 
-\item For the first time, we get \textbf{polarization}:
-\begin{itemize}
-    \item Polarization = distance between positions chosen by candidates, $x_R^* - x_D^* = \frac{1}{b}$
-\end{itemize}
+    \item For the first time, we get \textbf{polarization}:
+          \begin{itemize}
+            \item Polarization = distance between positions chosen by candidates, $x_R^* - x_D^* = \frac{1}{b}$
+          \end{itemize}
 
-\vspace{1em}
+          \vspace{1em}
 
-\item Polarization is high when there is a lot of uncertainty about position of median voter
-\begin{itemize}
-    \item If median voter could be anywhere ($b = 1/2$), polarization is highest, $x_D^* = -1$, $x_R^* = 1$
-    \item \emph{politicians choose their favorite policies when they have no idea what voters want}
-\end{itemize}
+    \item Polarization is high when there is a lot of uncertainty about position of median voter
+          \begin{itemize}
+            \item If median voter could be anywhere ($b = 1/2$), polarization is highest, $x_D^* = -1$, $x_R^* = 1$
+            \item \emph{politicians choose their favorite policies when they have no idea what voters want}
+          \end{itemize}
 
-\vspace{1em}
+          \vspace{1em}
 
-\item Polarization is low when there is little uncertainty about median voter
-\begin{itemize}
-    \item If median voter is \ul{definitely} at $0$ ($b \to \infty$), polarization is lowest: $x_D^* = 0$, $x_R^* = 0$
-    \item \emph{full convergence happens when there is little uncertainty about position of median voter}
-\end{itemize}
+    \item Polarization is low when there is little uncertainty about median voter
+          \begin{itemize}
+            \item If median voter is \ul{definitely} at $0$ ($b \to \infty$), polarization is lowest: $x_D^* = 0$, $x_R^* = 0$
+            \item \emph{full convergence happens when there is little uncertainty about position of median voter}
+          \end{itemize}
 
-\end{itemize}
+  \end{itemize}
 
 \end{wideframe}
-
-
 
 \end{document}

@@ -1,937 +1,791 @@
 \documentclass[aspectratio=169]{beamer}
 
-% Your edited header (theme, colors, lists, title page, etc.)
 \usepackage{econ4230-lectures}
 
-% Metadata from YAML
 \title{Political Economy of Elections}
 \author{Maria “Masha” Titova}
 \date{Spring 2026}
 
 \begin{document}
 
-% ============================================================
-% Aggregating Preferences: From Intuition to Impossibility
-% ============================================================
-
 \begin{frame}
   \titlepage
 \end{frame}
 
-% ============================================================
-% I. Big Question and Thought Experiment
-% ============================================================
-
-
 \section{The Big Question}
 
 \begin{frame}{The Big Question in Social Choice Theory}
-\begin{keyidea}[]
-How should individual preferences be aggregated into a social preference?
-\end{keyidea}
+  \begin{keyidea}[]
+    How should individual preferences be aggregated into a social preference?
+  \end{keyidea}
 
-\bigskip
+  \bigskip
 
-\begin{itemize}
-  \item \textbf{Plan for Lectures 2--3}
   \begin{itemize}
-    \item Formalize social preferences and aggregation rules
-    \item Identify properties a reasonable aggregation rule should satisfy
+    \item \textbf{Plan for Lectures 2--3}
+          \begin{itemize}
+            \item Formalize social preferences and aggregation rules
+            \item Identify properties a reasonable aggregation rule should satisfy
+          \end{itemize}
   \end{itemize}
-\end{itemize}
 \end{frame}
-
 
 \begin{frame}{Social Choice Theory: Approach}
 
-\begin{itemize}
-  \item Assume that individuals (voters) have rational preferences
-  \item The designer (you) observes individual preferences and chooses a rule to aggregate them into \emph{social preferences}
-\end{itemize}
-
-\medskip
-
-\begin{warningbox}[Things to Keep in Mind:]
-\begin{itemize}
-  \item This is a \ul{thought experiment} about institutional design
   \begin{itemize}
-    \item We abstract away from strategic behavior and voting incentives
+    \item Assume that individuals (voters) have rational preferences
+    \item The designer (you) observes individual preferences and chooses a rule to aggregate them into \emph{social preferences}
   \end{itemize}
-\end{itemize}
-\end{warningbox}
+
+  \medskip
+
+  \begin{warningbox}[Things to Keep in Mind:]
+    \begin{itemize}
+      \item This is a \ul{thought experiment} about institutional design
+            \begin{itemize}
+              \item We abstract away from strategic behavior and voting incentives
+            \end{itemize}
+    \end{itemize}
+  \end{warningbox}
 
 \end{frame}
-
-
-
-
-
-% ============================================================
-% II. Formalizing the Question
-% ============================================================
 
 \begin{frame}{Formal Setup}
 
-\begin{itemize}
-  \item \textbf{Inputs / assumptions:}
   \begin{itemize}
-    \item A finite set of alternatives $X$
-    \item A finite set of individuals $i = 1,\dots,N$
-    \item Each individual $i$ has a preference relation $\succsim_i$ over $X$
-    \begin{itemize}
-      \item $\succsim_i$ is \emph{rational} (complete, reflexive, and transitive)
-    \end{itemize}
-  \end{itemize}
+    \item \textbf{Inputs / assumptions:}
+          \begin{itemize}
+            \item A finite set of alternatives $X$
+            \item A finite set of individuals $i = 1,\dots,N$
+            \item Each individual $i$ has a preference relation $\succsim_i$ over $X$
+                  \begin{itemize}
+                    \item $\succsim_i$ is \emph{rational} (complete, reflexive, and transitive)
+                  \end{itemize}
+          \end{itemize}
 
-  \medskip
+          \medskip
 
-  \item \textbf{Desired output:}
-  \begin{itemize}
-    \item A social preference relation $\succsim_S$ over $X$
+    \item \textbf{Desired output:}
+          \begin{itemize}
+            \item A social preference relation $\succsim_S$ over $X$
+          \end{itemize}
   \end{itemize}
-\end{itemize}
 
 \end{frame}
-
 
 \begin{frame}{Preference Aggregation Rule}
 
+  \begin{dfnbox}
+    A \emph{preference aggregation rule} is a function
+    \[
+      F:\ (\succsim_1,\dots,\succsim_N)\ \mapsto\ \succsim_S,
+    \]
+    mapping each preference profile to a \emph{social preference relation} over $X$.
+  \end{dfnbox}
 
-\begin{dfnbox}
-A \emph{preference aggregation rule} is a function
-\[
-  F:\ (\succsim_1,\dots,\succsim_N)\ \mapsto\ \succsim_S,
-\]
-mapping each preference profile to a \emph{social preference relation} over $X$.
-\end{dfnbox}
-
-\vspace{3cm}
+  \vspace{3cm}
 
 \end{frame}
-
 
 \begin{frame}{Social Choice Function}
 
-\begin{itemize}
-  \item Sometimes we only care about the \emph{top-ranked} social option
-  \item That is, we want to select a single \emph{winner}
-\end{itemize}
+  \begin{itemize}
+    \item Sometimes we only care about the \emph{top-ranked} social option
+    \item That is, we want to select a single \emph{winner}
+  \end{itemize}
 
-\begin{dfnbox}
-A \emph{social choice function} is a function
-\[
-  f:\ (\succsim_1,\dots,\succsim_N)\ \mapsto\ x \in X,
-\]
-mapping each preference profile to a \emph{single social outcome}.
-\end{dfnbox}
+  \begin{dfnbox}
+    A \emph{social choice function} is a function
+    \[
+      f:\ (\succsim_1,\dots,\succsim_N)\ \mapsto\ x \in X,
+    \]
+    mapping each preference profile to a \emph{single social outcome}.
+  \end{dfnbox}
 
-\bigskip 
+  \bigskip
 
-\begin{remarkbox}
-Terminology varies across the literature -- both the preference aggregation rule and the social choice function may have different names. Always check whether the result/problem works with a social \ul{preference} or a single \ul{winner}.
-\end{remarkbox}
-
+  \begin{remarkbox}
+    Terminology varies across the literature -- both the preference aggregation rule and the social choice function may have different names. Always check whether the result/problem works with a social \ul{preference} or a single \ul{winner}.
+  \end{remarkbox}
 
 \end{frame}
-
 
 \begin{frame}{Why Do We Need Aggregation Rules?}
 
-\begin{itemize}
-  \item If individuals have the same ranking,
   \begin{itemize}
-    \item It is obvious what the social ranking should be
+    \item If individuals have the same ranking,
+          \begin{itemize}
+            \item It is obvious what the social ranking should be
+          \end{itemize}
+
+    \item If individuals disagree,
+          \begin{itemize}
+            \item Different aggregation rules can produce different social rankings
+          \end{itemize}
   \end{itemize}
 
-  \item If individuals disagree,
-  \begin{itemize}
-    \item Different aggregation rules can produce different social rankings
-  \end{itemize}
-\end{itemize}
+  \bigskip
 
-\bigskip
-
-\begin{promptbox}[0pt]\centering
-What aggregation rules are there and how should we compare them?
-\end{promptbox}
-
+  \begin{promptbox}[0pt]\centering
+    What aggregation rules are there and how should we compare them?
+  \end{promptbox}
 
 \end{frame}
-
-
 
 \begin{frame}{Canonical Preference Aggregation Rules}
 
-\begin{itemize}
+  \begin{itemize}
     \item In class, we will consider the following preference aggregation rules:
-\begin{itemize}
-  \item Majority rule
-  \item Unanimity rule
-  \item Borda rule
-  \item Dictatorship
-\end{itemize}
-\item HOWEVER, there are many other examples -- you can even make up your own
-\end{itemize}
+          \begin{itemize}
+            \item Majority rule
+            \item Unanimity rule
+            \item Borda rule
+            \item Dictatorship
+          \end{itemize}
+    \item HOWEVER, there are many other examples -- you can even make up your own
+  \end{itemize}
 
 \end{frame}
-
-% ---------------- Majority ----------------
 
 \begin{frame}{Majority Rule}
 
-\begin{dfnbox}
-Given two alternatives $x,y \in X$, society prefers $x$ to $y$ under
-\emph{majority rule} if a majority of individuals prefer $x$ to $y$:
-\[
-x \succsim_S y
-\quad \Longleftrightarrow \quad
-\bigl|\{ i : x \succsim_i y \}\bigr|
-\;\ge\;
-\bigl|\{ i : y \succsim_i x \}\bigr|.
-\]
-\end{dfnbox}
+  \begin{dfnbox}
+    Given two alternatives $x,y \in X$, society prefers $x$ to $y$ under
+    \emph{majority rule} if a majority of individuals prefer $x$ to $y$:
+    \[
+      x \succsim_S y
+      \quad \Longleftrightarrow \quad
+      \bigl|\{ i : x \succsim_i y \}\bigr|
+      \;\ge\;
+      \bigl|\{ i : y \succsim_i x \}\bigr|.
+    \]
+  \end{dfnbox}
 
+  \bigskip
 
-\bigskip
+  \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+      \vspace{0.5em}
+      \renewcommand{\arraystretch}{1.2}
+      \begin{tabular}{c|c|c}
+        \textbf{Voter 1} & \textbf{Voter 2} & \textbf{Voter 3} \\
+        \hline
+        Gore             & Gore             & Bush             \\
+        Bush             & Nader            & Gore             \\
+        Nader            & Bush             & Nader
+      \end{tabular}
+    \end{column}
 
-\begin{columns}[T]
-% -------- Left table --------
-\begin{column}{0.45\textwidth}
-\vspace{0.5em}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{c|c|c}
-\textbf{Voter 1} & \textbf{Voter 2} & \textbf{Voter 3} \\
-\hline
-Gore  & Gore  & Bush \\
-Bush  & Nader & Gore \\
-Nader & Bush  & Nader
-\end{tabular}
-\end{column}
-
-% -------- Right table --------
-\begin{column}{0.50\textwidth}
-\vspace{0.5em}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{c|c}
-\textbf{Comparison} & \textbf{Majority winner} \\
-\hline
-Gore vs Bush  & \phantom{xxxxxxxx} \\
-Bush vs Nader & \phantom{xxxxxxxx} \\
-Nader vs Gore & \phantom{xxxxxxxx}
-\end{tabular}
-\end{column}
-\end{columns}
-
+    \begin{column}{0.50\textwidth}
+      \vspace{0.5em}
+      \renewcommand{\arraystretch}{1.2}
+      \begin{tabular}{c|c}
+        \textbf{Comparison} & \textbf{Majority winner} \\
+        \hline
+        Gore vs Bush        & \phantom{xxxxxxxx}       \\
+        Bush vs Nader       & \phantom{xxxxxxxx}       \\
+        Nader vs Gore       & \phantom{xxxxxxxx}
+      \end{tabular}
+    \end{column}
+  \end{columns}
 
 \end{frame}
-
-
-
-
-
-
-% ---------------- Unanimity ----------------
 
 \begin{frame}{Unanimity Rule}
 
-\begin{dfnbox}
-Given two alternatives $x,y \in X$, society prefers $x$ to $y$ under
-the \emph{unanimity rule} if \emph{all} individuals prefer
-$x$ to $y$:
-\[
-x \succsim_S y
-\quad \Longleftrightarrow \quad
-\forall i,\; x \succsim_i y .
-\]
-\end{dfnbox}
+  \begin{dfnbox}
+    Given two alternatives $x,y \in X$, society prefers $x$ to $y$ under
+    the \emph{unanimity rule} if \emph{all} individuals prefer
+    $x$ to $y$:
+    \[
+      x \succsim_S y
+      \quad \Longleftrightarrow \quad
+      \forall i,\; x \succsim_i y .
+    \]
+  \end{dfnbox}
 
-\bigskip
+  \bigskip
 
-\begin{columns}[T]
-% -------- Left table --------
-\begin{column}{0.45\textwidth}
-\vspace{0.5em}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{c|c|c}
-\textbf{Voter 1} & \textbf{Voter 2} & \textbf{Voter 3} \\
-\hline
-Gore  & Gore  & Bush \\
-Bush  & Nader & Gore \\
-Nader & Bush  & Nader
-\end{tabular}
-\end{column}
+  \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+      \vspace{0.5em}
+      \renewcommand{\arraystretch}{1.2}
+      \begin{tabular}{c|c|c}
+        \textbf{Voter 1} & \textbf{Voter 2} & \textbf{Voter 3} \\
+        \hline
+        Gore             & Gore             & Bush             \\
+        Bush             & Nader            & Gore             \\
+        Nader            & Bush             & Nader
+      \end{tabular}
+    \end{column}
 
-% -------- Right table --------
-\begin{column}{0.50\textwidth}
-\vspace{0.5em}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{c|c}
-\textbf{Comparison} & \textbf{Social ranking} \\
-\hline
-Gore vs Bush  & \phantom{xxxxxxxx} \\
-Gore vs Nader & \phantom{xxxxxxxx} \\
-Bush vs Nader & \phantom{xxxxxxxx}
-\end{tabular}
-\end{column}
-\end{columns}
+    \begin{column}{0.50\textwidth}
+      \vspace{0.5em}
+      \renewcommand{\arraystretch}{1.2}
+      \begin{tabular}{c|c}
+        \textbf{Comparison} & \textbf{Social ranking} \\
+        \hline
+        Gore vs Bush        & \phantom{xxxxxxxx}      \\
+        Gore vs Nader       & \phantom{xxxxxxxx}      \\
+        Bush vs Nader       & \phantom{xxxxxxxx}
+      \end{tabular}
+    \end{column}
+  \end{columns}
 
 \end{frame}
-
-
-
-% ---------------- Borda ----------------
 
 \begin{frame}{Borda Rule}
 
-\begin{dfnbox}
-Fix $|X| = m$ alternatives. Under the \emph{Borda rule}, each individual
-assigns $m$ points to their top-ranked alternative, $m-1$ points to
-their second-ranked alternative, and so on, down to $1$ point for their
-lowest-ranked alternative.  
-The social ranking orders alternatives by their total Borda scores.
-\end{dfnbox}
+  \begin{dfnbox}
+    Fix $|X| = m$ alternatives. Under the \emph{Borda rule}, each individual
+    assigns $m$ points to their top-ranked alternative, $m-1$ points to
+    their second-ranked alternative, and so on, down to $1$ point for their
+    lowest-ranked alternative.
+    The social ranking orders alternatives by their total Borda scores.
+  \end{dfnbox}
 
-\bigskip
+  \bigskip
 
-\begin{columns}[T]
-% -------- Left table --------
-\begin{column}{0.45\textwidth}
-\vspace{0.5em}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{c|c|c}
-\textbf{Voter 1} & \textbf{Voter 2} & \textbf{Voter 3} \\
-\hline
-Gore  & Gore  & Bush \\
-Bush  & Nader & Gore \\
-Nader & Bush  & Nader
-\end{tabular}
-\end{column}
+  \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+      \vspace{0.5em}
+      \renewcommand{\arraystretch}{1.2}
+      \begin{tabular}{c|c|c}
+        \textbf{Voter 1} & \textbf{Voter 2} & \textbf{Voter 3} \\
+        \hline
+        Gore             & Gore             & Bush             \\
+        Bush             & Nader            & Gore             \\
+        Nader            & Bush             & Nader
+      \end{tabular}
+    \end{column}
 
-% -------- Right table --------
-\begin{column}{0.50\textwidth}
-\vspace{0.5em}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{c|c}
-\textbf{Candidate} & \textbf{Total score} \\
-\hline
-Gore   & \phantom{xxxx} \\
-Bush   & \phantom{xxxx} \\
-Nader  & \phantom{xxxx}
-\end{tabular}
-\end{column}
-\end{columns}
+    \begin{column}{0.50\textwidth}
+      \vspace{0.5em}
+      \renewcommand{\arraystretch}{1.2}
+      \begin{tabular}{c|c}
+        \textbf{Candidate} & \textbf{Total score} \\
+        \hline
+        Gore               & \phantom{xxxx}       \\
+        Bush               & \phantom{xxxx}       \\
+        Nader              & \phantom{xxxx}
+      \end{tabular}
+    \end{column}
+  \end{columns}
 
 \end{frame}
-
-
-
-% ---------------- Dictatorship ----------------
 
 \begin{frame}{Dictatorship}
 
-\begin{dfnbox}
-An aggregation rule is a \emph{dictatorship} if there exists an individual
-$i$ such that, for all preference profiles and all alternatives
-$x,y \in X$,
-\[
-x \succsim_S y
-\quad \Longleftrightarrow \quad
-x \succsim_i y .
-\]
-\end{dfnbox}
+  \begin{dfnbox}
+    An aggregation rule is a \emph{dictatorship} if there exists an individual
+    $i$ such that, for all preference profiles and all alternatives
+    $x,y \in X$,
+    \[
+      x \succsim_S y
+      \quad \Longleftrightarrow \quad
+      x \succsim_i y .
+    \]
+  \end{dfnbox}
 
-\begin{itemize}
+  \begin{itemize}
     \item Example (dictator = Voter 2):
-\end{itemize}
+  \end{itemize}
 
-\begin{columns}[T]
-% -------- Left table --------
-\begin{column}{0.45\textwidth}
-\vspace{0.5em}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{c|c|c}
-\textbf{Voter 1} & \textbf{Voter 2} & \textbf{Voter 3} \\
-\hline
-Gore  & Gore  & Bush \\
-Bush  & Nader & Gore \\
-Nader & Bush  & Nader
-\end{tabular}
-\end{column}
+  \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+      \vspace{0.5em}
+      \renewcommand{\arraystretch}{1.2}
+      \begin{tabular}{c|c|c}
+        \textbf{Voter 1} & \textbf{Voter 2} & \textbf{Voter 3} \\
+        \hline
+        Gore             & Gore             & Bush             \\
+        Bush             & Nader            & Gore             \\
+        Nader            & Bush             & Nader
+      \end{tabular}
+    \end{column}
 
-% -------- Right table --------
-\begin{column}{0.50\textwidth}
-\vspace{0.5em}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{c|c}
-\textbf{Comparison} & \textbf{Social ranking} \\
-\hline
-Gore vs Bush  & \phantom{xxxxxxxx} \\
-Gore vs Nader & \phantom{xxxxxxxx} \\
-Bush vs Nader & \phantom{xxxxxxxx}
-\end{tabular}
-\end{column}
-\end{columns}
+    \begin{column}{0.50\textwidth}
+      \vspace{0.5em}
+      \renewcommand{\arraystretch}{1.2}
+      \begin{tabular}{c|c}
+        \textbf{Comparison} & \textbf{Social ranking} \\
+        \hline
+        Gore vs Bush        & \phantom{xxxxxxxx}      \\
+        Gore vs Nader       & \phantom{xxxxxxxx}      \\
+        Bush vs Nader       & \phantom{xxxxxxxx}
+      \end{tabular}
+    \end{column}
+  \end{columns}
 
 \end{frame}
-
-
-
-% ============================================================
-% VII. Why Evaluate Rules?
-% ============================================================
-
 
 \begin{frame}{Evaluating Rules}
 
-\begin{itemize}
-  \item Different aggregation rules can produce different social rankings
-  \item We evaluate and compare aggregation rules using \ul{axioms}
   \begin{itemize}
-      \item Axioms are \textbf{desirable properties} / minimal requirements
+    \item Different aggregation rules can produce different social rankings
+    \item We evaluate and compare aggregation rules using \ul{axioms}
+          \begin{itemize}
+            \item Axioms are \textbf{desirable properties} / minimal requirements
+          \end{itemize}
   \end{itemize}
-\end{itemize}
 
 \end{frame}
-
-
-
-
-
-% ============================================================
-% VIII. Completeness
-% ============================================================
 
 \begin{frame}{Axiom: Completeness}
 
-\begin{itemize}
-  \item {\bf Completeness (C)}: aggregation rule produces a {\it complete} social preference relation
-\end{itemize}
+  \begin{itemize}
+    \item {\normalfont\bfseries Completeness (C)}: aggregation rule produces a {\normalfont\itshape complete} social preference relation
+  \end{itemize}
 
-\begin{dfnbox}
-An aggregation rule satisfies \ul{\it completeness} if the resulting social
-preference relation $\succsim_S$ is complete: for all alternatives
-$x,y \in X$,
-\[
-x \succsim_S y \quad \text{or} \quad y \succsim_S x \quad (\text{or both}).
-\]
-\end{dfnbox}
+  \begin{dfnbox}
+    An aggregation rule satisfies \ul{\normalfont\itshape completeness} if the resulting social
+    preference relation $\succsim_S$ is complete: for all alternatives
+    $x,y \in X$,
+    \[
+      x \succsim_S y \quad \text{or} \quad y \succsim_S x \quad (\text{or both}).
+    \]
+  \end{dfnbox}
 
-\bigskip
+  \bigskip
 
-\begin{itemize}
-  \item \cgreen{Rules that satisfy:} Majority, Borda, Dictatorship
-  \item \cred{Rules that fail:} Unanimity
-\end{itemize}
+  \begin{itemize}
+    \item \cgreen{Rules that satisfy:} Majority, Borda, Dictatorship
+    \item \cred{Rules that fail:} Unanimity
+  \end{itemize}
 
 \end{frame}
-
-
-% ============================================================
-% IX. Pareto
-% ============================================================
 
 \begin{frame}{Axiom: Pareto}
 
-\begin{itemize}
-  \item {\bf Pareto (P)}: aggregation rule respects unanimous individual preferences
-\end{itemize}
+  \begin{itemize}
+    \item {\normalfont\bfseries Pareto (P)}: aggregation rule respects unanimous individual preferences
+  \end{itemize}
 
-\begin{dfnbox}
-An aggregation rule satisfies \ul{\it Pareto} if, for all alternatives
-$x,y \in X$, 
-\[
-\text{if } \quad x \succsim_i y \quad \text{for all } i, \quad \text{ then } \quad x \succsim_S y .
-\]
-\end{dfnbox}
+  \begin{dfnbox}
+    An aggregation rule satisfies \ul{\normalfont\itshape Pareto} if, for all alternatives
+    $x,y \in X$,
+    \[
+      \text{if } \quad x \succsim_i y \quad \text{for all } i, \quad \text{ then } \quad x \succsim_S y .
+    \]
+  \end{dfnbox}
 
-\bigskip
+  \bigskip
 
-\begin{itemize}
-  \item \cgreen{Rules that satisfy:} Majority, Borda, Dictatorship, Unanimity
-  \item \cred{Rules that fail:} 
-\end{itemize}
+  \begin{itemize}
+    \item \cgreen{Rules that satisfy:} Majority, Borda, Dictatorship, Unanimity
+    \item \cred{Rules that fail:}
+  \end{itemize}
 
 \end{frame}
-
-
-% ============================================================
-% X. No Dictatorship
-% ============================================================
 
 \begin{frame}{Axiom: No Dictator}
 
-\begin{itemize}
-  \item {\bf No Dictator (ND)}: no single individual always determines the
-        social preference
-\end{itemize}
+  \begin{itemize}
+    \item {\normalfont\bfseries No Dictator (ND)}: no single individual always determines the
+          social preference
+  \end{itemize}
 
-\begin{dfnbox}
-An aggregation rule satisfies \ul{\it no dictatorship} if there is no
-individual $i$ such that, for all alternatives $x,y \in X$,
-\[
-x \succsim_S y
-\quad \Longleftrightarrow \quad
-x \succsim_i y .
-\]
-\end{dfnbox}
+  \begin{dfnbox}
+    An aggregation rule satisfies \ul{\normalfont\itshape no dictatorship} if there is no
+    individual $i$ such that, for all alternatives $x,y \in X$,
+    \[
+      x \succsim_S y
+      \quad \Longleftrightarrow \quad
+      x \succsim_i y .
+    \]
+  \end{dfnbox}
 
-\bigskip
+  \bigskip
 
-\begin{itemize}
-  \item \cgreen{Rules that satisfy:} Majority, Borda, Unanimity
-  \item \cred{Rules that fail:} Dictatorship
-\end{itemize}
+  \begin{itemize}
+    \item \cgreen{Rules that satisfy:} Majority, Borda, Unanimity
+    \item \cred{Rules that fail:} Dictatorship
+  \end{itemize}
 
 \end{frame}
-
-
-% ============================================================
-% XI. IIA
-% ============================================================
 
 \begin{frame}{Axiom: Independence of Irrelevant Alternatives}
 
-\begin{itemize}
-  \item {\bf Independence of Irrelevant Alternatives (IIA)}:
-        social comparisons between two alternatives depend only on
-        individual comparisons between those two alternatives
-\end{itemize}
+  \begin{itemize}
+    \item {\normalfont\bfseries Independence of Irrelevant Alternatives (IIA)}:
+          social comparisons between two alternatives depend only on
+          individual comparisons between those two alternatives
+  \end{itemize}
 
-\begin{dfnbox}
-An aggregation rule satisfies \ul{\it IIA} if, for any two alternatives
-$x,y \in X$, the social ranking between $x$ and $y$ depends only on the
-profile of individual preferences between $x$ and $y$.
+  \begin{dfnbox}
+    An aggregation rule satisfies \ul{\normalfont\itshape IIA} if, for any two alternatives
+    $x,y \in X$, the social ranking between $x$ and $y$ depends only on the
+    profile of individual preferences between $x$ and $y$.
 
-Formally, for any two preference profiles
-$\{\succsim_i\}$ and $\{\succsim'_i\}$,
-if for all $i$,
-\[
-\text{if }\quad x \succsim_i y \;\Longleftrightarrow\; x \succsim'_i y,
-\quad \text{ then } \quad x \succsim_S y \;\Longleftrightarrow\; x \succsim'_S y .
-\]
-\end{dfnbox}
+    Formally, for any two preference profiles
+    $\{\succsim_i\}$ and $\{\succsim'_i\}$,
+    if for all $i$,
+    \[
+      \text{if }\quad x \succsim_i y \;\Longleftrightarrow\; x \succsim'_i y,
+      \quad \text{ then } \quad x \succsim_S y \;\Longleftrightarrow\; x \succsim'_S y .
+    \]
+  \end{dfnbox}
 
-\bigskip
+  \bigskip
 
-\begin{itemize}
-  \item \cgreen{Rules that satisfy:} Majority, Dictatorship, Uninimity
-  \item \cred{Rules that fail:} Borda
-\end{itemize}
+  \begin{itemize}
+    \item \cgreen{Rules that satisfy:} Majority, Dictatorship, Uninimity
+    \item \cred{Rules that fail:} Borda
+  \end{itemize}
 
 \end{frame}
-
 
 \begin{frame}{Failure of IIA: Example with Borda Rule}
 
-\renewcommand{\arraystretch}{1.2}
+  \renewcommand{\arraystretch}{1.2}
 
-\begin{tabular}{c|c}
-\textbf{60 voters} & \textbf{40 voters} \\
-\hline
-Navalny  & Ivanov   \\
-Putin    & Putin    \\
-Ivanov   & Zyuganov \\
-Zyuganov & Navalny
-\end{tabular}
+  \begin{tabular}{c|c}
+    \textbf{60 voters} & \textbf{40 voters} \\
+    \hline
+    Navalny            & Ivanov             \\
+    Putin              & Putin              \\
+    Ivanov             & Zyuganov           \\
+    Zyuganov           & Navalny
+  \end{tabular}
 
-\vspace{1.2em}
+  \vspace{1.2em}
 
-\begin{tabular}{c|c}
-\textbf{60 voters} & \textbf{40 voters} \\
-\hline
-Navalny & Ivanov  \\
-Putin   & Putin   \\
-Ivanov  & Navalny
-\end{tabular}
+  \begin{tabular}{c|c}
+    \textbf{60 voters} & \textbf{40 voters} \\
+    \hline
+    Navalny            & Ivanov             \\
+    Putin              & Putin              \\
+    Ivanov             & Navalny
+  \end{tabular}
 
 \end{frame}
-
-
-
-
-
-
-
 
 \begin{frame}{Why IIA?}
 
-\begin{itemize}
-  \item \textbf{What IIA does}
   \begin{itemize}
-    \item Requires that social comparisons between two alternatives depend
-          only on how individuals compare those two alternatives
+    \item \textbf{What IIA does}
           \begin{itemize}
-              \item In particular, it ignores the intensity of individual preferences
+            \item Requires that social comparisons between two alternatives depend
+                  only on how individuals compare those two alternatives
+                  \begin{itemize}
+                    \item In particular, it ignores the intensity of individual preferences
+                  \end{itemize}
+            \item Without IIA, social outcomes can be manipulated by {\normalfont\itshape adding}
+                  or {\normalfont\itshape removing} alternatives
           \end{itemize}
-    \item Without IIA, social outcomes can be manipulated by {\it adding}
-          or {\it removing} alternatives
-  \end{itemize}
 
-  \item \textbf{IIA is a ``controversial'' (relative to C, P and ND) requirement}
-  \begin{itemize}
-    \item Rules like Borda intentionally use information about other alternatives
-    \item IIA rules out such aggregation rules by construction
+    \item \textbf{IIA is a ``controversial'' (relative to C, P and ND) requirement}
+          \begin{itemize}
+            \item Rules like Borda intentionally use information about other alternatives
+            \item IIA rules out such aggregation rules by construction
+          \end{itemize}
   \end{itemize}
-\end{itemize}
 
 \end{frame}
-
-
-
-
-
-% ============================================================
-% XII. Transitivity
-% ============================================================
 
 \begin{frame}{Axiom: Transitivity}
 
-\begin{itemize}
-  \item {\bf Transitivity (T)}: aggregation rule produces a
-        \emph{transitive} social preference relation
-\end{itemize}
+  \begin{itemize}
+    \item {\normalfont\bfseries Transitivity (T)}: aggregation rule produces a
+          \emph{transitive} social preference relation
+  \end{itemize}
 
-\begin{dfnbox}
-An aggregation rule satisfies \ul{\it transitivity} if the resulting social
-preference relation $\succsim_S$ is transitive: for all alternatives
-$x,y,z \in X$,
-\[
-x \succsim_S y \ \text{and} \ y \succsim_S z
-\quad \Longrightarrow \quad
-x \succsim_S z .
-\]
-\end{dfnbox}
+  \begin{dfnbox}
+    An aggregation rule satisfies \ul{\normalfont\itshape transitivity} if the resulting social
+    preference relation $\succsim_S$ is transitive: for all alternatives
+    $x,y,z \in X$,
+    \[
+      x \succsim_S y \ \text{and} \ y \succsim_S z
+      \quad \Longrightarrow \quad
+      x \succsim_S z .
+    \]
+  \end{dfnbox}
 
-\bigskip
+  \bigskip
 
-\begin{itemize}
-  \item \cgreen{Rules that satisfy:} Unanimity, Borda, Dictatorship
-  \item \cred{Rules that fail:} Majority
-\end{itemize}
+  \begin{itemize}
+    \item \cgreen{Rules that satisfy:} Unanimity, Borda, Dictatorship
+    \item \cred{Rules that fail:} Majority
+  \end{itemize}
 
 \end{frame}
-
 
 \begin{frame}{Example: Majority Rule Fails Transitivity}
 
-\begin{columns}[T]
-% -------- Left: preference profile --------
-\begin{column}{0.45\textwidth}
-\vspace{0.5em}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{c|c|c}
-\textbf{Voter 1} & \textbf{Voter 2} & \textbf{Voter 3} \\
-\hline
-TikTok    & Instagram & Snapchat \\
-Instagram & Snapchat  & TikTok   \\
-Snapchat  & TikTok    & Instagram
-\end{tabular}
-\end{column}
+  \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+      \vspace{0.5em}
+      \renewcommand{\arraystretch}{1.2}
+      \begin{tabular}{c|c|c}
+        \textbf{Voter 1} & \textbf{Voter 2} & \textbf{Voter 3} \\
+        \hline
+        TikTok           & Instagram        & Snapchat         \\
+        Instagram        & Snapchat         & TikTok           \\
+        Snapchat         & TikTok           & Instagram
+      \end{tabular}
+    \end{column}
 
-% -------- Right: pairwise outcomes --------
-\begin{column}{0.50\textwidth}
-\vspace{0.5em}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{c|c}
-\textbf{Comparison} & \textbf{Majority winner} \\
-\hline
-TikTok vs Instagram   & \phantom{xxxxxxxx} \\
-Instagram vs Snapchat & \phantom{xxxxxxxx} \\
-Snapchat vs TikTok    & \phantom{xxxxxxxx}
-\end{tabular}
-\end{column}
-\end{columns}
+    \begin{column}{0.50\textwidth}
+      \vspace{0.5em}
+      \renewcommand{\arraystretch}{1.2}
+      \begin{tabular}{c|c}
+        \textbf{Comparison}   & \textbf{Majority winner} \\
+        \hline
+        TikTok vs Instagram   & \phantom{xxxxxxxx}       \\
+        Instagram vs Snapchat & \phantom{xxxxxxxx}       \\
+        Snapchat vs TikTok    & \phantom{xxxxxxxx}
+      \end{tabular}
+    \end{column}
+  \end{columns}
 
-\vspace{3cm}
+  \vspace{3cm}
 
-\begin{remarkbox}
+  \begin{remarkbox}
     We have a \ul{Condorcet cycle}.
-\end{remarkbox}
+  \end{remarkbox}
 
 \end{frame}
-
 
 \begin{frame}{Why Failure of Transitivity Is a Problem}
 
-\begin{itemize}
-  \item Without transitivity, social preferences do not identify a
-        well-defined “best” alternative
-  \item This opens the door to two distinct problems:
   \begin{itemize}
-    \item \cred{agenda manipulation}: the winner depends on the order in which alternatives are voted on
-    \item \cblue{strategic voting}: voters may benefit from misrepresenting their true preferences
+    \item Without transitivity, social preferences do not identify a
+          well-defined “best” alternative
+    \item This opens the door to two distinct problems:
+          \begin{itemize}
+            \item \cred{agenda manipulation}: the winner depends on the order in which alternatives are voted on
+            \item \cblue{strategic voting}: voters may benefit from misrepresenting their true preferences
+          \end{itemize}
   \end{itemize}
-\end{itemize}
 
 \end{frame}
 
-
-
 \begin{frame}{Failure of Transitivity: Agenda Manipulation}
 
-\begin{itemize}
+  \begin{itemize}
     \item Suppose majority voting is sequential; the \emph{agenda} specifies the order of pairwise votes
-\end{itemize}
-
-\begin{columns}[T]
-% -------- Left: preference profile --------
-\begin{column}{0.45\textwidth}
-\vspace{0.5em}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{c|c|c}
-\textbf{Voter 1} & \textbf{Voter 2} & \textbf{Voter 3} \\
-\hline
-TikTok      & Instagram & Snapchat \\
-Instagram   & Snapchat  & TikTok   \\
-Snapchat    & TikTok    & Instagram
-\end{tabular}
-\end{column}
-
-% -------- Right: agendas --------
-\begin{column}{0.50\textwidth}
-\vspace{-0.25em}
-
-\begin{itemize}
-  \item \textbf{Agenda 1}
-  \begin{itemize}
-    \item TikTok vs Instagram $\;\to\;$ \phantom{winner}
-    \item Winner vs Snapchat $\;\to\;$ \phantom{winner}
   \end{itemize}
 
-  \medskip
+  \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+      \vspace{0.5em}
+      \renewcommand{\arraystretch}{1.2}
+      \begin{tabular}{c|c|c}
+        \textbf{Voter 1} & \textbf{Voter 2} & \textbf{Voter 3} \\
+        \hline
+        TikTok           & Instagram        & Snapchat         \\
+        Instagram        & Snapchat         & TikTok           \\
+        Snapchat         & TikTok           & Instagram
+      \end{tabular}
+    \end{column}
 
-  \item \textbf{Agenda 2}
+    \begin{column}{0.50\textwidth}
+      \vspace{-0.25em}
+
+      \begin{itemize}
+        \item \textbf{Agenda 1}
+              \begin{itemize}
+                \item TikTok vs Instagram $\;\to\;$ \phantom{winner}
+                \item Winner vs Snapchat $\;\to\;$ \phantom{winner}
+              \end{itemize}
+
+              \medskip
+
+        \item \textbf{Agenda 2}
+              \begin{itemize}
+                \item Instagram vs Snapchat $\;\to\;$ \phantom{winner}
+                \item Winner vs TikTok $\;\to\;$ \phantom{winner}
+              \end{itemize}
+      \end{itemize}
+
+    \end{column}
+  \end{columns}
+
+  \bigskip
+
   \begin{itemize}
-    \item Instagram vs Snapchat $\;\to\;$ \phantom{winner}
-    \item Winner vs TikTok $\;\to\;$ \phantom{winner}
+    \item When transitivity fails, same preferences but different agendas lead to different winners
   \end{itemize}
-\end{itemize}
-
-\end{column}
-\end{columns}
-
-\bigskip
-
-\begin{itemize}
-  \item When transitivity fails, same preferences but different agendas lead to different winners
-\end{itemize}
 
 \end{frame}
 
 \begin{frame}{Failure of Transitivity: Strategic Voting}
 
-\begin{itemize}
+  \begin{itemize}
     \item Sequential majority voting; voters 2 and 3 report preferences truthfully
-\end{itemize}
-
-\begin{columns}[T]
-% -------- Left: true preference profile --------
-\begin{column}{0.45\textwidth}
-\vspace{0.5em}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{c|c|c}
-\textbf{Voter 1} & \textbf{Voter 2} & \textbf{Voter 3} \\
-\hline
-TikTok      & Instagram & Snapchat \\
-Instagram   & Snapchat  & TikTok   \\
-Snapchat    & TikTok    & Instagram
-\end{tabular}
-\end{column}
-
-% -------- Right: reporting cases --------
-\begin{column}{0.50\textwidth}
-\vspace{-0.25em}
-
-\begin{itemize}
-  \item \textbf{Voter 1 reports truthfully}
-  \begin{itemize}
-    \item TikTok vs Instagram $\;\to\;$ \phantom{winner}
-    \item Winner vs Snapchat $\;\to\;$ \phantom{winner}
   \end{itemize}
 
-  \medskip
+  \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+      \vspace{0.5em}
+      \renewcommand{\arraystretch}{1.2}
+      \begin{tabular}{c|c|c}
+        \textbf{Voter 1} & \textbf{Voter 2} & \textbf{Voter 3} \\
+        \hline
+        TikTok           & Instagram        & Snapchat         \\
+        Instagram        & Snapchat         & TikTok           \\
+        Snapchat         & TikTok           & Instagram
+      \end{tabular}
+    \end{column}
 
-  \item \textbf{Voter 1 misreports preferences}
+    \begin{column}{0.50\textwidth}
+      \vspace{-0.25em}
+
+      \begin{itemize}
+        \item \textbf{Voter 1 reports truthfully}
+              \begin{itemize}
+                \item TikTok vs Instagram $\;\to\;$ \phantom{winner}
+                \item Winner vs Snapchat $\;\to\;$ \phantom{winner}
+              \end{itemize}
+
+              \medskip
+
+        \item \textbf{Voter 1 misreports preferences}
+              \begin{itemize}
+                \item TikTok vs Instagram $\;\to\;$ \phantom{winner}
+                \item Winner vs Snapchat $\;\to\;$ \phantom{winner}
+              \end{itemize}
+      \end{itemize}
+
+    \end{column}
+  \end{columns}
+
+  \bigskip
+
   \begin{itemize}
-    \item TikTok vs Instagram $\;\to\;$ \phantom{winner}
-    \item Winner vs Snapchat $\;\to\;$ \phantom{winner}
+    \item When transitivity fails, voting not according to your preferences can be profitable
   \end{itemize}
-\end{itemize}
-
-\end{column}
-\end{columns}
-
-\bigskip
-
-\begin{itemize}
-  \item When transitivity fails, voting not according to your preferences can be profitable
-\end{itemize}
 
 \end{frame}
-
-
-% ============================================================
-% XIII. Bridge to Arrow
-% ============================================================
 
 \begin{frame}{Summary: Rules and Axioms}
 
-\renewcommand{\arraystretch}{1.3}
-\begin{center}
-\begin{tabular}{l|ccccc}
- & \textbf{C} & \textbf{P} & \textbf{ND} & \textbf{IIA} & \textbf{T} \\
-\hline
-Majority      & + & + & + & + & $-$ \\
-Unanimity     & $-$ & + & + & + & + \\
-Borda         & + & + & + & $-$ & + \\
-Dictatorship  & + & + & $-$ & + & + \\
-\end{tabular}
-\end{center}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{center}
+    \begin{tabular}{l|ccccc}
+                   & \textbf{C} & \textbf{P} & \textbf{ND} & \textbf{IIA} & \textbf{T} \\
+      \hline
+      Majority     & +          & +          & +           & +            & $-$        \\
+      Unanimity    & $-$        & +          & +           & +            & +          \\
+      Borda        & +          & +          & +           & $-$          & +          \\
+      Dictatorship & +          & +          & $-$         & +            & +          \\
+    \end{tabular}
+  \end{center}
 
-\vspace{1.0cm}
+  \vspace{1.0cm}
 
-\begin{remarkbox}
-A “$+$” means the axiom holds for \emph{all} preference profiles; a “$-$” means there exists some preference profile for which it fails. For example, majority rule may produce a transitive ranking for some profiles -- but that does not make that rule transitive.
-\end{remarkbox}
-
-
+  \begin{remarkbox}
+    A “$+$” means the axiom holds for \emph{all} preference profiles; a “$-$” means there exists some preference profile for which it fails. For example, majority rule may produce a transitive ranking for some profiles -- but that does not make that rule transitive.
+  \end{remarkbox}
 
 \end{frame}
-
-
-
-% ============================================================
-% XIV. Arrow
-% ============================================================
 
 \begin{frame}{Arrow’s Impossibility Theorem}
 
-\begin{theo}[Arrow (1951)]
-If there are at least three alternatives, no preference aggregation rule
-can satisfy all of \textbf{C, P, ND, IIA,} and \textbf{T} simultaneously.
-\end{theo}
+  \begin{theo}[Arrow (1951)]
+    If there are at least three alternatives, no preference aggregation rule
+    can satisfy all of \textbf{C, P, ND, IIA,} and \textbf{T} simultaneously.
+  \end{theo}
 
+  \bigskip
 
-\bigskip
-
-\begin{itemize}
-  \item At least one of these axioms must be violated
-\end{itemize}
+  \begin{itemize}
+    \item At least one of these axioms must be violated
+  \end{itemize}
 
 \end{frame}
-
 
 \begin{frame}{Arrow’s Theorem: Alternative Statement}
 
-\begin{theo}[Arrow (alternative formulation)]
-For any social choice problem with at least three alternatives, if a
-preference aggregation rule satisfies \textbf{C, T, P,} and \textbf{IIA},
-then it must be \textbf{dictatorial}.
-\end{theo}
+  \begin{theo}[Arrow (alternative formulation)]
+    For any social choice problem with at least three alternatives, if a
+    preference aggregation rule satisfies \textbf{C, T, P,} and \textbf{IIA},
+    then it must be \textbf{dictatorial}.
+  \end{theo}
 
-\bigskip
+  \bigskip
 
-\begin{itemize}
-  \item Resist the urge to interpret this as:
   \begin{itemize}
-    \item “society must have a dictator to be rational”
-  \end{itemize}
+    \item Resist the urge to interpret this as:
+          \begin{itemize}
+            \item “society must have a dictator to be rational”
+          \end{itemize}
 
-  \item Arrow’s theorem instead says:
-  \begin{itemize}
-    \item Any \emph{non-dictatorial} rule must violate at least one of the
-          other axioms
+    \item Arrow’s theorem instead says:
+          \begin{itemize}
+            \item Any \emph{non-dictatorial} rule must violate at least one of the
+                  other axioms
+          \end{itemize}
   \end{itemize}
-\end{itemize}
 
 \end{frame}
 
-
-
-
-% ============================================================
-% XV. Interpreting Arrow
-% ============================================================
 \begin{frame}{Interpreting Arrow’s Impossibility Theorem}
 
-\begin{columns}[T]
-\begin{column}{0.48\textwidth}
-\textbf{What Arrow Does \emph{Not} Say}
-\begin{itemize}
-  \item Democracy is impossible
-  \item Dictatorship is desirable
-  \item Social preferences are irrational
-\end{itemize}
-\end{column}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{What Arrow Does \emph{Not} Say}
+      \begin{itemize}
+        \item Democracy is impossible
+        \item Dictatorship is desirable
+        \item Social preferences are irrational
+      \end{itemize}
+    \end{column}
 
-\begin{column}{0.48\textwidth}
-\textbf{What Arrow \emph{Does} Say}
-\begin{itemize}
-  \item Tradeoffs are unavoidable
-  \item Institutions must choose which requirements (axioms) to relax
-\end{itemize}
-\end{column}
-\end{columns}
+    \begin{column}{0.48\textwidth}
+      \textbf{What Arrow \emph{Does} Say}
+      \begin{itemize}
+        \item Tradeoffs are unavoidable
+        \item Institutions must choose which requirements (axioms) to relax
+      \end{itemize}
+    \end{column}
+  \end{columns}
 
 \end{frame}
-
-
 
 \begin{frame}{Are the Axioms Too Demanding?}
 
-\begin{itemize}
-  \item \textbf{IIA} arguably has the weakest \emph{moral} foundation
-  \item Borda rule satisfies all axioms except \textbf{IIA}, but raises concerns:
   \begin{itemize}
-    \item How can we avoid strategic manipulation via the addition or removal of candidates?
+    \item \textbf{IIA} arguably has the weakest \emph{moral} foundation
+    \item Borda rule satisfies all axioms except \textbf{IIA}, but raises concerns:
+          \begin{itemize}
+            \item How can we avoid strategic manipulation via the addition or removal of candidates?
+          \end{itemize}
   \end{itemize}
-\end{itemize}
 
-\vspace{1.75cm}
+  \vspace{1.75cm}
 
-\begin{remarkbox}
-``My rule is intended for honest men only.''
+  \begin{remarkbox}
+    ``My rule is intended for honest men only.''
 
-\hfill --- \emph{Borda, probably}
-\end{remarkbox}
-
+    \hfill --- \emph{Borda, probably}
+  \end{remarkbox}
 
 \end{frame}
-
-
-
-
-% ============================================================
-% XVI. Ways Around Arrow
-% ============================================================
 
 \begin{frame}{Ways Around Arrow}
 
-\begin{itemize}
-
-  \item If there are only two alternatives, Arrow does not apply
   \begin{itemize}
-      \item For example, there is no way to violate transitivity with just two options
+
+    \item If there are only two alternatives, Arrow does not apply
+          \begin{itemize}
+            \item For example, there is no way to violate transitivity with just two options
+          \end{itemize}
+
+          \medskip
+
+    \item For elections with three or more alternatives, one can:
+          \begin{itemize}
+            \item Drop one of the axioms (most commonly \textbf{IIA})
+            \item Restrict attention to a particular class of preferences
+                  \begin{itemize}
+                    \item Under majority rule, \ul{single-peaked preferences} rule out
+                          the possibility of cycles
+                  \end{itemize}
+          \end{itemize}
+
   \end{itemize}
-
-\medskip
-
-  \item For elections with three or more alternatives, one can:
-  \begin{itemize}
-      \item Drop one of the axioms (most commonly \textbf{IIA})
-      \item Restrict attention to a particular class of preferences
-      \begin{itemize}
-          \item Under majority rule, \ul{single-peaked preferences} rule out
-                the possibility of cycles
-      \end{itemize}
-  \end{itemize}
-
-\end{itemize}
 
 \end{frame}
-
-
-
-
 
 \end{document}

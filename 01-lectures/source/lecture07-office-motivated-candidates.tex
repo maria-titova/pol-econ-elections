@@ -1,19 +1,12 @@
 \documentclass[aspectratio=169]{beamer}
 
-% Your edited header (theme, colors, lists, title page, etc.)
 \usepackage{econ4230-lectures}
 
-% Metadata from YAML
 \title{Models of Electoral Competition}
 \author{Maria “Masha” Titova}
 \date{Spring 2026}
 
 \begin{document}
-
-
-% ============================================================
-% Models of Electoral Competition
-% ============================================================
 
 \begin{frame}
   \titlepage
@@ -21,140 +14,129 @@
 
 \section{Overview}
 
-% ------------------------------------------------------------
 \begin{frame}{Candidate Competition}
-\begin{itemize}
-        \item We focus on elections where {\bf candidates compete} by choosing policy platforms, and a candidate’s choice affects:
-    \begin{itemize}
-        \item Opponents' incentives
-        \item Electoral outcome
-    \end{itemize}
-\vspace{0.5cm}
+  \begin{itemize}
+    \item We focus on elections where {\normalfont\bfseries candidates compete} by choosing policy platforms, and a candidate’s choice affects:
+          \begin{itemize}
+            \item Opponents' incentives
+            \item Electoral outcome
+          \end{itemize}
+          \vspace{0.5cm}
     \item These models are intended to capture:
-    \begin{itemize}
-        \item General elections or primaries
-        \item Referenda
-        \item Environments with a clear left--right policy spectrum
-    \end{itemize}
-\end{itemize}
+          \begin{itemize}
+            \item General elections or primaries
+            \item Referenda
+            \item Environments with a clear left--right policy spectrum
+          \end{itemize}
+  \end{itemize}
 \end{frame}
 
-% ------------------------------------------------------------
 \begin{frame}{Template: A Model of Electoral Competition}
 
-\begin{center}
-    {\it pay close attention to things in blue -- they may change across models/problems}
-\end{center}
-\vspace{0.8em}
-\begin{itemize}
+  \begin{center}
+    {\normalfont\itshape pay close attention to things in blue -- they may change across models/problems}
+  \end{center}
+  \vspace{0.8em}
+  \begin{itemize}
     \item[] \textbf{Players}: \cblue{set of candidates}
 
-    \vspace{0.4em}
+          \vspace{0.4em}
 
     \item[] \textbf{Actions}: candidate $i$ chooses a policy $x_i \in \bmblue{X} \subseteq \mathbb{R}$
 
-    \vspace{0.6em}
+          \vspace{0.6em}
 
     \item[] \textbf{Electoral outcome}:
-    \begin{itemize}
-        \item Determined by \cblue{voters' bliss points} (preferences always \ul{single-peaked})
-        \item Aggregated via a \cblue{rule} (social choice function)
-    \end{itemize}
+          \begin{itemize}
+            \item Determined by \cblue{voters' bliss points} (preferences always \ul{single-peaked})
+            \item Aggregated via a \cblue{rule} (social choice function)
+          \end{itemize}
 
-    \vspace{0.6em}
+          \vspace{0.6em}
 
     \item[] \textbf{Payoffs}: depend on \cblue{candidates' motivations} and electoral outcome
-\end{itemize}
+  \end{itemize}
 \end{frame}
 
-% ------------------------------------------------------------
 \begin{frame}{Spatial Models of Electoral Competition}
-\begin{itemize}
-        \item In this block of lectures, we will consider three types of models:
-        \begin{itemize}
+  \begin{itemize}
+    \item In this block of lectures, we will consider three types of models:
+          \begin{itemize}
             \item[1.] Office-motivated candidates
             \item[2.] Policy-motivated candidates
             \item[3.] Uncertainty about median voter
-        \end{itemize}
-\vspace{0.25cm}
-        \item These models differ in \ul{candidates' payoffs}
-    \end{itemize}
+          \end{itemize}
+          \vspace{0.25cm}
+    \item These models differ in \ul{candidates' payoffs}
+  \end{itemize}
 \end{frame}
 
 \begin{frame}{Voters and Electoral Outcome}
-\begin{itemize}    
-\item Models of electoral competition include {\bf voters} but they are \ul{not players} 
+  \begin{itemize}
+    \item Models of electoral competition include {\normalfont\bfseries voters} but they are \ul{not players}
 
-            \item Voters behavior is specified to determine the electoral outcome
-            \begin{itemize}
-                \item {\it electoral outcome then enters candidates' payoff}
-            \end{itemize}
-        \end{itemize}
+    \item Voters behavior is specified to determine the electoral outcome
+          \begin{itemize}
+            \item {\normalfont\itshape electoral outcome then enters candidates' payoff}
+          \end{itemize}
+  \end{itemize}
 
 \end{frame}
-
-
-
-% ============================================================
-% Model 1: Office-Motivated Candidates
-% ============================================================
 
 \section{First Model: Office-Motivated Candidates}
 
 \begin{transframe}
-    First Model: Office-Motivated Candidates
+  First Model: Office-Motivated Candidates
 \end{transframe}
 
 \begin{frame}{First Model: Everything but Payoffs}
-    \begin{itemize}
+  \begin{itemize}
     \item[] \textbf{Players}: two candidates, $\{ A,B \}$
 
-    \vspace{0.2em}
+          \vspace{0.2em}
 
     \item[] \textbf{Actions}: candidate $i \in \{ A,B \}$ chooses a policy $x_i \in \mathbb{R}$
 
-    \vspace{0.3em}
+          \vspace{0.3em}
 
     \item[] \textbf{Electoral outcome}:
-    \begin{itemize}
-        \item Voters have \ul{symmetric} single-peaked preferences
-        \item Electorate is $\{ v_1, \ldots, v_N \}$, $N$ is odd
-        \item Winner is determined via \ul{simple majority}
-    \end{itemize}
+          \begin{itemize}
+            \item Voters have \ul{symmetric} single-peaked preferences
+            \item Electorate is $\{ v_1, \ldots, v_N \}$, $N$ is odd
+            \item Winner is determined via \ul{simple majority}
+          \end{itemize}
 
-
-
-\end{itemize}
+  \end{itemize}
 \end{frame}
 
 \begin{frame}{Office-Motivated Candidates}
+  \begin{itemize}
+    \item[]
+          \begin{itembox}
+            \textbf{Payoffs}: an \ul{office-motivated candidate} cares about winning and nothing else
+            \[
+              \begin{array}{clr}
+
+                u_A = 1, \quad u_B = 0                       & \text{ if } A \text{ wins} \\[0.5em]
+
+                u_A = \tfrac{1}{2}, \quad u_B = \tfrac{1}{2} & \text{ if there is a tie}  \\[0.5em]
+
+                u_A = 0, \quad u_B = 1                       & \text{ if } B \text{ wins}
+              \end{array}
+            \]
+          \end{itembox}
+  \end{itemize}
+
+  \vspace{2.5em}
+
+  \begin{remarkbox}
+
     \begin{itemize}
-            \item[]
-    \begin{itembox}
-        \textbf{Payoffs}: an \ul{office-motivated candidate} cares about winning and nothing else
-\[
-\begin{array}{clr}
- 
-u_A = 1, \quad u_B = 0 & \text{ if } A \text{ wins} \\[0.5em]
-
-u_A = \tfrac{1}{2}, \quad u_B = \tfrac{1}{2} & \text{ if there is a tie} \\[0.5em]
-
-u_A = 0, \quad u_B = 1 & \text{ if } B \text{ wins}
-\end{array}
-\]
-    \end{itembox}
-\end{itemize}
-
-\vspace{2.5em}
-
-\begin{remarkbox}
-
-    \begin{itemize}
-    \item[] How could there be a tie if the number of voters is odd?
-\vspace{-1em}
-    \item[] If a voter is indifferent, she casts $1/2$ of her vote to each candidate.
+      \item[] How could there be a tie if the number of voters is odd?
+            \vspace{-1em}
+      \item[] If a voter is indifferent, she casts $1/2$ of her vote to each candidate.
     \end{itemize}
-\end{remarkbox}
+  \end{remarkbox}
 
 \end{frame}
 
@@ -163,100 +145,95 @@ u_A = 0, \quad u_B = 1 & \text{ if } B \text{ wins}
 \end{frame}
 
 \begin{frame}{First Model: Simpler formula for Payoffs}
-    \begin{itemize}
-        \item If voters have \ul{symmetric single-peaked preferences} and rule is \ul{simple majority}, then
-        \vspace{1em}
-\[
-\begin{array}{rclc}
-\text{A wins} 
-& \Longleftrightarrow &
-|x_A - \bmgreen{v^M}| < |x_B - \bmgreen{v^M}|
-& \quad x_A \text{ is closer to the median voter than } x_B \\[0.6em]
+  \begin{itemize}
+    \item If voters have \ul{symmetric single-peaked preferences} and rule is \ul{simple majority}, then
+          \vspace{1em}
+          \[
+            \begin{array}{rclc}
+              \text{A wins}
+               & \Longleftrightarrow                                                   &
+              |x_A - \bmgreen{v^M}| < |x_B - \bmgreen{v^M}|
+               & \quad x_A \text{ is closer to the median voter than } x_B               \\[0.6em]
 
-\text{Tie} 
-& \Longleftrightarrow &
-|x_A - \bmgreen{v^M}| = |x_B - \bmgreen{v^M}|
-& \quad x_A \text{ and } x_B \text{ are equidistant from }\bmgreen{v^M} \\[0.6em]
+              \text{Tie}
+               & \Longleftrightarrow                                                   &
+              |x_A - \bmgreen{v^M}| = |x_B - \bmgreen{v^M}|
+               & \quad x_A \text{ and } x_B \text{ are equidistant from }\bmgreen{v^M}   \\[0.6em]
 
-\text{B wins} 
-& \Longleftrightarrow &
-|x_A - \bmgreen{v^M}| > |x_B - \bmgreen{v^M}|
-& \quad x_B \text{ is closer to the median voter than } x_A
-\end{array}
-\]
-    \end{itemize}
-\vspace{1.6em}
-    \begin{warningbox}[Warning:]This shortcut does not apply if the rule is \ul{not simple majority} or if voters' preferences are \ul{not symmetric} single-peaked. In both cases, one has to determine the winner of the election manually by counting votes for $A$ and for $B$ for each pair $(x_A,x_B)$.
-\end{warningbox}
+              \text{B wins}
+               & \Longleftrightarrow                                                   &
+              |x_A - \bmgreen{v^M}| > |x_B - \bmgreen{v^M}|
+               & \quad x_B \text{ is closer to the median voter than } x_A
+            \end{array}
+          \]
+  \end{itemize}
+  \vspace{1.6em}
+  \begin{warningbox}[Warning:]This shortcut does not apply if the rule is \ul{not simple majority} or if voters' preferences are \ul{not symmetric} single-peaked. In both cases, one has to determine the winner of the election manually by counting votes for $A$ and for $B$ for each pair $(x_A,x_B)$.
+  \end{warningbox}
 
 \end{frame}
-
 
 \begin{frame}{First Model: Nash Equilibria}
-    \begin{itemize}
-        \item We check \ul{all possible action profiles}:
-        \begin{itemize}
+  \begin{itemize}
+    \item We check \ul{all possible action profiles}:
+          \begin{itemize}
             \item $(x_A^* = \bmgreen{v^M},\  x_B^* = \bmgreen{v^M})$
-        \vspace{2.5em}
+                  \vspace{2.5em}
             \item $(x_A^* = \bmgreen{v^M},\  x_B^* \neq \bmgreen{v^M})$
-        \vspace{2.5em}
+                  \vspace{2.5em}
             \item $(x_A^* \neq \bmgreen{v^M}, \  x_B^* = \bmgreen{v^M})$
-        \vspace{2.5em}
-        \item $(x_A^* \neq \bmgreen{v^M}, \  x_B^* \neq \bmgreen{v^M})$
-        \vspace{2.5em}
-        \end{itemize}
-    \end{itemize}
+                  \vspace{2.5em}
+            \item $(x_A^* \neq \bmgreen{v^M}, \  x_B^* \neq \bmgreen{v^M})$
+                  \vspace{2.5em}
+          \end{itemize}
+  \end{itemize}
 
-    
 \end{frame}
-
 
 \begin{frame}{First Model: Summary}
 
-\begin{itemize}
-    \item[] The model with 
-    \begin{itemize}
-        \item \ul{office-motivated candidates}
-        \item \ul{simple majority rule}
-        \item \ul{symmetric single-peaked voters}
-    \end{itemize}
+  \begin{itemize}
+    \item[] The model with
+          \begin{itemize}
+            \item \ul{office-motivated candidates}
+            \item \ul{simple majority rule}
+            \item \ul{symmetric single-peaked voters}
+          \end{itemize}
 
-    \item[] Predicts {\bf full convergence} to the {\bf median voter's bliss point}
+    \item[] Predicts {\normalfont\bfseries full convergence} to the {\normalfont\bfseries median voter's bliss point}
 
-\end{itemize}
+  \end{itemize}
 
-\vspace{2em}
+  \vspace{2em}
 
-\begin{remarkbox}
-This result is known as \emph{Downsian convergence} after Anthony Downs who introduced this model in his 1957 book \emph{An Economic Theory of Democracy}.
-\end{remarkbox}
+  \begin{remarkbox}
+    This result is known as \emph{Downsian convergence} after Anthony Downs who introduced this model in his 1957 book \emph{An Economic Theory of Democracy}.
+  \end{remarkbox}
 
 \end{frame}
 
+\begin{frame}{Full Convergence: Examples}
 
- \begin{frame}{Full Convergence: Examples}
+  \begin{itemize}\setlength\itemsep{1em}
 
-    \begin{itemize}\setlength\itemsep{1em}
+    \item The UK: Labour and Conservatives (1990s)
 
-        \item The UK: Labour and Conservatives (1990s)
-
-        \begin{itemize}
+          \begin{itemize}
 
             \item Labour $\rightarrow$: kept anti-union laws; pledged to stick to conservative spending limits, gave bank of England independence, went from unconditional welfare to welfare to work; expanded private-public partnerships in
 
-                healthcare
+                  healthcare
 
             \item Conservatives $\leftarrow$: accepted the welfare state as permanent, accepted higher spending (including on health and education), heavily reduced ideological emphasis on privatization
 
-        \end{itemize}
+          \end{itemize}
 
-        \item Bill Clinton's "Triangulation" (1990s) --- dems moving to the center
+    \item Bill Clinton's "Triangulation" (1990s) --- dems moving to the center
 
-        \item Germany: CDU under Angela Merkel (2000s) --- adopted whatever became popular (incl. gender equality, welfare spending, minimum wage, phase-out of nuclear power)
+    \item Germany: CDU under Angela Merkel (2000s) --- adopted whatever became popular (incl. gender equality, welfare spending, minimum wage, phase-out of nuclear power)
 
-    \end{itemize}
+  \end{itemize}
 
- \end{frame} 
-
+\end{frame}
 
 \end{document}

@@ -18,64 +18,59 @@
 
 \begin{document}
 
-% ============================================================
 \begin{frame}
   \titlepage
 \end{frame}
 
-
-% ============================================================
 \begin{frame}{From Juries to Elections}
   \renewcommand{\arraystretch}{1.5}
   \setlength{\tabcolsep}{8pt}
   \noindent\resizebox{\linewidth}{!}{%
-  \begin{tabular}{
+    \begin{tabular}{
       >{\small\itshape\centering\arraybackslash}p{1.1cm}
       >{\centering\arraybackslash}p{5.9cm}
       >{\centering\arraybackslash}p{6.5cm}
-    }
-    & \normalsize\textbf{Jury} & \normalsize\textbf{Election} \\
-    \midrule
-    Agents  & Jurors
-            & Voters \\
-    \hline
-    State   & $\bmred{G}$ (guilty) / $\bmgreen{I}$ (innocent)
-            & $\bmblue{A}$ (is better for the country) / $\bmred{B}$ \\
-    \hline
-    Signal  & $g$ or $i$ -- noisy signal about $\bmred{G}$ vs $\bmgreen{I}$
-            & {\it noisy signals about } $\bmblue{A}$ vs $\bmred{B}$ \\
-    \hline
-    Action  & Convict\quad/\quad Acquit
-            & Vote $\bmblue{A}$\quad/\quad Vote $\bmred{B}$ \\
-    \bottomrule
-  \end{tabular}%
+      }
+             & \normalsize\textbf{Jury}                                      & \normalsize\textbf{Election} \\
+      \midrule
+      Agents & Jurors
+             & Voters                                                                                       \\
+      \hline
+      State  & $\bmred{G}$ (guilty) / $\bmgreen{I}$ (innocent)
+             & $\bmblue{A}$ (is better for the country) / $\bmred{B}$                                       \\
+      \hline
+      Signal & $g$ or $i$ -- noisy signal about $\bmred{G}$ vs $\bmgreen{I}$
+             & {\normalfont\itshape noisy signals about } $\bmblue{A}$ vs $\bmred{B}$                                       \\
+      \hline
+      Action & Convict\quad/\quad Acquit
+             & Vote $\bmblue{A}$\quad/\quad Vote $\bmred{B}$                                                \\
+      \bottomrule
+    \end{tabular}%
   }
   \vspace{0.1cm}
   \begin{center}
-     +  \ul{social choice function / aggregation rule} mapping actions $\to$ outcome
+    +  \ul{social choice function / aggregation rule} mapping actions $\to$ outcome
   \end{center}
   \vspace{0.1cm}
   \begin{remarkbox}\centering
     This mapping holds only in \textbf{common interest settings} -- for voters who have the \ul{same preferences} but \ul{different information}. \\
-    
+
     Not every election looks like this --- but many do.
   \end{remarkbox}
 \end{frame}
 
-
-% ============================================================
 \begin{frame}{Simple Majority}
   \begin{itemize}\setlength\itemsep{0.5cm}
     \item Last time -- \textbf{Condorcet Jury Theorem}:
-      \begin{itemize}\setlength\itemsep{0.2cm}
-        \item A group always outperforms an individual
-        \item Larger groups are always more accurate
-        \item In the limit, a large enough group makes almost no mistakes
-      \end{itemize}
+          \begin{itemize}\setlength\itemsep{0.2cm}
+            \item A group always outperforms an individual
+            \item Larger groups are always more accurate
+            \item In the limit, a large enough group makes almost no mistakes
+          \end{itemize}
     \item Also (we don't show this but trust me):
-    \begin{itemize}
-      \item Simple majority minimizes $\prob(\text{Mistake})$ {\it across all aggregation rules}
-    \end{itemize}
+          \begin{itemize}
+            \item Simple majority minimizes $\prob(\text{Mistake})$ {\normalfont\itshape across all aggregation rules}
+          \end{itemize}
   \end{itemize}
   \vspace{0.4cm}
   \begin{remarkbox}\centering
@@ -84,8 +79,6 @@
   \end{remarkbox}
 \end{frame}
 
-
-% ============================================================
 \begin{frame}{The Man Who Saved the World}
   \begin{itemize}\setlength\itemsep{0.25cm}
     \item October 1962. A Soviet submarine is trapped underwater near Cuba, under attack from US forces. No contact with Moscow for days.
@@ -99,8 +92,6 @@
   \end{remarkbox}
 \end{frame}
 
-
-% ============================================================
 \begin{frame}{Unanimity Rule: $N=3$}
   \begin{itemize}
     \item Defendant is convicted if \ul{all} jurors convict; defendant acquitted otherwise
@@ -109,220 +100,204 @@
   \vspace{8cm}
 \end{frame}
 
-
-% ============================================================
 \begin{frame}{Unanimity Rule: Summary}
   \renewcommand{\arraystretch}{1.6}
   \setlength{\tabcolsep}{6pt}
   \begin{center}
-  \begin{tabular}{
+    \begin{tabular}{
       >{\raggedright\arraybackslash}p{6.5cm}
       >{\centering\arraybackslash}p{5.0cm}
-    }
-    & \textit{Formula} \\
-    \midrule
-    $\prob\!\left(\substack{\text{defendant is}\\\text{acquitted}} \mid \bmgreen{I}\right)$
-      & $1 - (1-p)^3$ \\
-    $\prob\!\left(\substack{\text{defendant is}\\\text{convicted}} \mid \bmred{G}\right)$
-      & $p^3$ \\
-    $\prob(\text{Correct Decision})$
-      & $\tfrac{1}{2}\bigl[1-(1-p)^3\bigr] + \tfrac{1}{2}\,p^3$ \\
-    \midrule
-    $\prob\!\left(\substack{\text{defendant is}\\\text{convicted}} \mid \bmgreen{I}\right)$
-      & $(1-p)^3$ \\
-    $\prob\!\left(\substack{\text{defendant is}\\\text{acquitted}} \mid \bmred{G}\right)$
-      & $1 - p^3$ \\
-    $\prob(\text{Mistake})$
-      & $\tfrac{1}{2}(1-p)^3 + \tfrac{1}{2}(1-p^3)$ \\
-    \arrayrulecolor{black}\bottomrule
-  \end{tabular}
+      }
+       & \textit{Formula}                                        \\
+      \midrule
+      $\prob\!\left(\substack{\text{defendant is}                \\\text{acquitted}} \mid \bmgreen{I}\right)$
+       & $1 - (1-p)^3$                                           \\
+      $\prob\!\left(\substack{\text{defendant is}                \\\text{convicted}} \mid \bmred{G}\right)$
+       & $p^3$                                                   \\
+      $\prob(\text{Correct Decision})$
+       & $\tfrac{1}{2}\bigl[1-(1-p)^3\bigr] + \tfrac{1}{2}\,p^3$ \\
+      \midrule
+      $\prob\!\left(\substack{\text{defendant is}                \\\text{convicted}} \mid \bmgreen{I}\right)$
+       & $(1-p)^3$                                               \\
+      $\prob\!\left(\substack{\text{defendant is}                \\\text{acquitted}} \mid \bmred{G}\right)$
+       & $1 - p^3$                                               \\
+      $\prob(\text{Mistake})$
+       & $\tfrac{1}{2}(1-p)^3 + \tfrac{1}{2}(1-p^3)$             \\
+      \arrayrulecolor{black}\bottomrule
+    \end{tabular}
   \end{center}
 \end{frame}
 
-
-% ============================================================
 \begin{frame}{Two Types of Error}
   \begin{itemize}\setlength\itemsep{0.5cm}
     \item Not all mistakes are equal. We distinguish two:
-    \begin{itemize}\setlength\itemsep{0.4cm}
-      \item \textbf{Type I error} \hfill {\it (false positive)}
-        \[
-          \prob\!\left(\substack{\text{defendant is}\\\text{convicted}} \mid \bmgreen{I}\right)
-        \]
-      \item \textbf{Type II error} \hfill {\it (false negative)}
-        \[
-          \prob\!\left(\substack{\text{defendant is}\\\text{acquitted}} \mid \bmred{G}\right)
-        \]
-    \end{itemize}
+          \begin{itemize}\setlength\itemsep{0.4cm}
+            \item \textbf{Type I error} \hfill {\normalfont\itshape (false positive)}
+                  \[
+                    \prob\!\left(\substack{\text{defendant is}\\\text{convicted}} \mid \bmgreen{I}\right)
+                  \]
+            \item \textbf{Type II error} \hfill {\normalfont\itshape (false negative)}
+                  \[
+                    \prob\!\left(\substack{\text{defendant is}\\\text{acquitted}} \mid \bmred{G}\right)
+                  \]
+          \end{itemize}
   \end{itemize}
 \end{frame}
 
-
-% ============================================================
 \begin{frame}{Simple Majority vs Unanimity: $N=3$}
 
   \renewcommand{\arraystretch}{2.5}
   \setlength{\tabcolsep}{6pt}
 
   \noindent\resizebox{\linewidth}{!}{%
-  \begin{tabular}{
+    \begin{tabular}{
       >{\raggedright\arraybackslash}p{4.8cm}
       >{\centering\arraybackslash}p{4.6cm}
       >{\centering\arraybackslash}p{5.2cm}
-    }
-    \multicolumn{1}{c}{}
-      & \textit{Simple Majority}
-      & \textit{Unanimity} \\
-    \midrule
-    $\prob\!\left(\substack{\text{defendant is}\\\text{acquitted}} \mid \bmgreen{I}\right)$
-      & $3p^2 - 2p^3$
-      & $1-(1-p)^3$ \\
+      }
+      \multicolumn{1}{c}{}
+       & \textit{Simple Majority}
+       & \textit{Unanimity}                        \\
+      \midrule
+      $\prob\!\left(\substack{\text{defendant is}  \\\text{acquitted}} \mid \bmgreen{I}\right)$
+       & $3p^2 - 2p^3$
+       & $1-(1-p)^3$                               \\
 
-    $\prob\!\left(\substack{\text{defendant is}\\\text{convicted}} \mid \bmred{G}\right)$
-      & $3p^2 - 2p^3$
-      & $p^3$ \\
+      $\prob\!\left(\substack{\text{defendant is}  \\\text{convicted}} \mid \bmred{G}\right)$
+       & $3p^2 - 2p^3$
+       & $p^3$                                     \\
 
-    $\prob(\text{Correct Decision})$
-      & $3p^2 - 2p^3$
-      & $\tfrac{1}{2}\bigl[p^3 + 1-(1-p)^3\bigr]$ \\
-    \hline
-    $\prob\!\left(\substack{\text{defendant is}\\\text{convicted}} \mid \bmgreen{I}\right)$
-      & $1-(3p^2-2p^3)$
-      & $(1-p)^3$ \\
+      $\prob(\text{Correct Decision})$
+       & $3p^2 - 2p^3$
+       & $\tfrac{1}{2}\bigl[p^3 + 1-(1-p)^3\bigr]$ \\
+      \hline
+      $\prob\!\left(\substack{\text{defendant is}  \\\text{convicted}} \mid \bmgreen{I}\right)$
+       & $1-(3p^2-2p^3)$
+       & $(1-p)^3$                                 \\
 
-    $\prob\!\left(\substack{\text{defendant is}\\\text{acquitted}} \mid \bmred{G}\right)$
-      & $1-(3p^2-2p^3)$
-      & $1-p^3$ \\
+      $\prob\!\left(\substack{\text{defendant is}  \\\text{acquitted}} \mid \bmred{G}\right)$
+       & $1-(3p^2-2p^3)$
+       & $1-p^3$                                   \\
 
-    $\prob(\text{Mistake})$
-      & $1-(3p^2-2p^3)$
-      & $\tfrac{1}{2}\bigl[(1-p)^3 + 1-p^3\bigr]$ \\
-    \arrayrulecolor{black}\bottomrule
-  \end{tabular}%
+      $\prob(\text{Mistake})$
+       & $1-(3p^2-2p^3)$
+       & $\tfrac{1}{2}\bigl[(1-p)^3 + 1-p^3\bigr]$ \\
+      \arrayrulecolor{black}\bottomrule
+    \end{tabular}%
   }
 \end{frame}
 
-
-% ============================================================
 \begin{frame}{Simple Majority vs Unanimity: $N=3$, $p=0.6$}
   \renewcommand{\arraystretch}{2.5}
   \setlength{\tabcolsep}{6pt}
 
   \noindent\resizebox{\linewidth}{!}{%
-  \begin{tabular}{
+    \begin{tabular}{
       >{\raggedright\arraybackslash}p{4.8cm}
       >{\centering\arraybackslash}p{4.6cm}
       >{\centering\arraybackslash}p{5.2cm}
-    }
-    \multicolumn{1}{c}{}
-      & \textit{Simple Majority}
-      & \textit{Unanimity} \\
-    \midrule
-    $\prob\!\left(\substack{\text{defendant is}\\\text{acquitted}} \mid \bmgreen{I}\right)$
-      & $64.8\%$
-      & $93.6\%$ \\
+      }
+      \multicolumn{1}{c}{}
+       & \textit{Simple Majority}
+       & \textit{Unanimity}                       \\
+      \midrule
+      $\prob\!\left(\substack{\text{defendant is} \\\text{acquitted}} \mid \bmgreen{I}\right)$
+       & $64.8\%$
+       & $93.6\%$                                 \\
 
-    $\prob\!\left(\substack{\text{defendant is}\\\text{convicted}} \mid \bmred{G}\right)$
-      & $64.8\%$
-      & $21.6\%$ \\
+      $\prob\!\left(\substack{\text{defendant is} \\\text{convicted}} \mid \bmred{G}\right)$
+       & $64.8\%$
+       & $21.6\%$                                 \\
 
-    $\prob(\text{Correct Decision})$
-      & $64.8\%$
-      & $57.6\%$ \\
-    \hline
-    $\prob\!\left(\substack{\text{defendant is}\\\text{convicted}} \mid \bmgreen{I}\right)$
-      & $35.2\%$
-      & $6.4\%$ \\
+      $\prob(\text{Correct Decision})$
+       & $64.8\%$
+       & $57.6\%$                                 \\
+      \hline
+      $\prob\!\left(\substack{\text{defendant is} \\\text{convicted}} \mid \bmgreen{I}\right)$
+       & $35.2\%$
+       & $6.4\%$                                  \\
 
-    $\prob\!\left(\substack{\text{defendant is}\\\text{acquitted}} \mid \bmred{G}\right)$
-      & $35.2\%$
-      & $78.4\%$ \\
+      $\prob\!\left(\substack{\text{defendant is} \\\text{acquitted}} \mid \bmred{G}\right)$
+       & $35.2\%$
+       & $78.4\%$                                 \\
 
-    $\prob(\text{Mistake})$
-      & $35.2\%$
-      & $42.4\%$ \\
-    \arrayrulecolor{black}\bottomrule
-  \end{tabular}%
+      $\prob(\text{Mistake})$
+       & $35.2\%$
+       & $42.4\%$                                 \\
+      \arrayrulecolor{black}\bottomrule
+    \end{tabular}%
   }
 \end{frame}
 
-
-% ============================================================
 \begin{frame}{Simple Majority vs Unanimity: Priorities}
   \begin{itemize}
     \item \ul{Unanimity} treats Type~I and Type~II errors \textbf{asymmetrically}
-      \begin{itemize}\setlength\itemsep{0.2cm}
-        \item Drives Type~I (false conviction) to near zero: $6.4\%$
-        \item Accepts very high Type~II (false acquittal): $78.4\%$
-      \end{itemize}
-    \vspace{0.3cm}
+          \begin{itemize}\setlength\itemsep{0.2cm}
+            \item Drives Type~I (false conviction) to near zero: $6.4\%$
+            \item Accepts very high Type~II (false acquittal): $78.4\%$
+          \end{itemize}
+          \vspace{0.3cm}
     \item \ul{Simple majority} treats Type~I and Type~II errors \textbf{symmetrically}
-      \begin{itemize}\setlength\itemsep{0.2cm}
-        \item Both errors equally likely at $35.2\%$
-        \item Minimizes total mistakes: $35.2\%$ vs $42.4\%$
-      \end{itemize}
-    \vspace{0.3cm}
+          \begin{itemize}\setlength\itemsep{0.2cm}
+            \item Both errors equally likely at $35.2\%$
+            \item Minimizes total mistakes: $35.2\%$ vs $42.4\%$
+          \end{itemize}
+          \vspace{0.3cm}
     \item \textbf{Which rule is better?} There is no objective answer --- it depends on which error your society considers worse
   \end{itemize}
 \end{frame}
 
-
-% ============================================================
 \begin{frame}{Real-World Voting Rules}
   \renewcommand{\arraystretch}{1.4}
   \setlength{\tabcolsep}{4pt}
 
   \noindent\resizebox{\textwidth}{!}{%
-  \begin{tabular}{@{}l@{\hspace{0.8cm}}l@{}}
-    %--- left block ---
-    \begin{tabular}[t]{
+    \begin{tabular}{@{}l@{\hspace{0.8cm}}l@{}}
+      \begin{tabular}[t]{
         >{\raggedright\arraybackslash}p{1.9cm}
         >{\centering\arraybackslash}p{1.7cm}
         >{\raggedright\arraybackslash}p{3.6cm}
-      }
-      \multicolumn{3}{@{}l@{}}{\textbf{Unanimity / supermajority}} \\[0.12cm]
-      \toprule
-      \textit{Institution} & \textit{Rule} & \textit{Priority} \\
-      \midrule
-      US Criminal Jury     & 12--0            & Never convict the innocent \\
-      \hline
-      UN Security Council  & P5 veto          & Never act without great-power consent \\
-      \hline
-      European Council     & All 27 states    & Every state keeps a veto on major decisions \\
-      \hline
-      US Const.\ Amendment & 2/3 + 3/4 states & Constitutional mistakes are nearly impossible to fix \\
-      \bottomrule
-    \end{tabular}
-    &
-    %--- right block ---
-    \begin{tabular}[t]{
+        }
+        \multicolumn{3}{@{}l@{}}{\textbf{Unanimity / supermajority}}                                   \\[0.12cm]
+        \toprule
+        \textit{Institution} & \textit{Rule}    & \textit{Priority}                                    \\
+        \midrule
+        US Criminal Jury     & 12--0            & Never convict the innocent                           \\
+        \hline
+        UN Security Council  & P5 veto          & Never act without great-power consent                \\
+        \hline
+        European Council     & All 27 states    & Every state keeps a veto on major decisions          \\
+        \hline
+        US Const.\ Amendment & 2/3 + 3/4 states & Constitutional mistakes are nearly impossible to fix \\
+        \bottomrule
+      \end{tabular}
+       &
+      \begin{tabular}[t]{
         >{\raggedright\arraybackslash}p{4.0cm}
-      }
-      \multicolumn{1}{@{}l@{}}{\textbf{Simple majority}} \\[0.12cm]
-      \toprule
-      \textit{Institution} \\
-      \midrule
-      US House of Representatives \\
-      \hline
-      US Senate \\
-      \hline
-      US Supreme Court \\
-      \hline
-      UK House of Commons \\
-      \hline
-      Corporate shareholder votes \\
-      \hline
-      Most referenda \\
-      \hline
-      Most elections \\
-      \bottomrule
-    \end{tabular}
-  \end{tabular}%
+        }
+        \multicolumn{1}{@{}l@{}}{\textbf{Simple majority}} \\[0.12cm]
+        \toprule
+        \textit{Institution}                               \\
+        \midrule
+        US House of Representatives                        \\
+        \hline
+        US Senate                                          \\
+        \hline
+        US Supreme Court                                   \\
+        \hline
+        UK House of Commons                                \\
+        \hline
+        Corporate shareholder votes                        \\
+        \hline
+        Most referenda                                     \\
+        \hline
+        Most elections                                     \\
+        \bottomrule
+      \end{tabular}
+    \end{tabular}%
   }
 \end{frame}
 
-
-% ============================================================
 \begin{frame}{Conclusion}
 
   \textbf{Minimize Type~I} $\;\longrightarrow\;$ unanimity
@@ -349,6 +324,5 @@
   \end{questionbox}
 
 \end{frame}
-
 
 \end{document}

@@ -8,248 +8,210 @@
 
 \begin{document}
 
-% ============================================================
-% Title
-% ============================================================
-
 \begin{frame}
   \titlepage
 \end{frame}
 
-% ============================================================
 \section{Motivation}
-% ============================================================
 
-% ------------------------------------------------------------
 \begin{frame}{Does One Vote Matter?}
 
-\begin{itemize}
+  \begin{itemize}
     \item Two candidates: $D$ and $R$ --- $N$ voters (odd) --- simple majority
     \item Assume every other voter votes $D$ with prob. $1/2$ and $R$ with prob. $1/2$
-    
+
     \item How likely is it that \textbf{your vote} changes the outcome?
-    \begin{itemize}
-        \item If $N = 3$, ...
-    \end{itemize}
-\end{itemize}
-\vspace{6cm}
+          \begin{itemize}
+            \item If $N = 3$, ...
+          \end{itemize}
+  \end{itemize}
+  \vspace{6cm}
 \end{frame}
 
 \begin{frame}{Does One Vote Matter?}
-    if $N=5$, ... \vspace{10cm}
+  if $N=5$, ... \vspace{10cm}
 \end{frame}
 
-% ------------------------------------------------------------
 \begin{frame}{Large Elections}
 
-\begin{itemize}
+  \begin{itemize}
     \item $N=1{,}000$ $\Rightarrow$ tie $\approx 2.5\%$
-    
+
     \item $N=10{,}000{,}000$ $\Rightarrow$ tie $\approx 0.025\%$
 
+          \vspace{1.5em}
 
-\vspace{1.5em}
+          \begin{itembox}\centering
+            In large elections, one vote almost never matters
+          \end{itembox}
 
-\begin{itembox}\centering
-In large elections, one vote almost never matters
-\end{itembox}
-
-\vspace{1.5em}
-
+          \vspace{1.5em}
 
     \item If one vote rarely matters, why does democracy work?
 
-    \begin{itembox}\centering
-Maybe democracy works because voters have information
-\end{itembox}
+          \begin{itembox}\centering
+            Maybe democracy works because voters have information
+          \end{itembox}
 
-\end{itemize}
+  \end{itemize}
 
 \end{frame}
 
-% ============================================================
 \section{Uncertainty}
-% ============================================================
 
 \begin{transframe}
-    Uncertainty, Information and Learning
+  Uncertainty, Information and Learning
 \end{transframe}
 
-% ------------------------------------------------------------
-% ------------------------------------------------------------
 \begin{frame}{Uncertainty and Information}
 
-\begin{itemize}
-    
+  \begin{itemize}
+
     \item Now we introduce \textbf{learning}
-    
+
     \item Key objects:
-    \begin{itemize}
-        \item \ul{state of the world} --- something true but unknown
-        \item \ul{prior belief} --- probability before receiving signal
-        \item \ul{signal} --- new information
-        \item \ul{posterior belief} --- probability after receiving signal
-    \end{itemize}
-    
-    \vspace{0.6cm}
-    
-\end{itemize}
+          \begin{itemize}
+            \item \ul{state of the world} --- something true but unknown
+            \item \ul{prior belief} --- probability before receiving signal
+            \item \ul{signal} --- new information
+            \item \ul{posterior belief} --- probability after receiving signal
+          \end{itemize}
+
+          \vspace{0.6cm}
+
+  \end{itemize}
 
 \end{frame}
 
-% ------------------------------------------------------------
-% ------------------------------------------------------------
 \begin{wideframe}[Learning is Everywhere]
 
+  \begin{itemize}\setlength\itemsep{1.2em}
 
-\begin{itemize}\setlength\itemsep{1.2em}
-
-\item \textbf{state of the world}
-    \[
-    \text{prior belief}
-    \;\rightarrow\;
-    \text{signal}
-    \;\rightarrow\;
-    \text{posterior belief}
-    \]
+    \item \textbf{state of the world}
+          \[
+            \text{prior belief}
+            \;\rightarrow\;
+            \text{signal}
+            \;\rightarrow\;
+            \text{posterior belief}
+          \]
 
     \item \textbf{restaurant quality}
-    \[
-    \text{...}
-    \;\rightarrow\;
-    \text{online review}
-    \;\rightarrow\;
-    \text{...}
-    \]
+          \[
+            \text{...}
+            \;\rightarrow\;
+            \text{online review}
+            \;\rightarrow\;
+            \text{...}
+          \]
 
     \item \textbf{will this startup succeed?}
-    \[
-    \text{...}
-    \;\rightarrow\;
-    \text{quarterly earnings}
-    \;\rightarrow\;
-    \text{...}
-    \]
-
+          \[
+            \text{...}
+            \;\rightarrow\;
+            \text{quarterly earnings}
+            \;\rightarrow\;
+            \text{...}
+          \]
 
     \item \textbf{will this person be a good president?}
-    \[
-    \text{...}
-    \;\rightarrow\;
-    \text{debate / news / TikTok}
-    \;\rightarrow\;
-    \text{...}
-    \]
+          \[
+            \text{...}
+            \;\rightarrow\;
+            \text{debate / news / TikTok}
+            \;\rightarrow\;
+            \text{...}
+          \]
 
-\end{itemize}
+  \end{itemize}
 
 \end{wideframe}
 
-
-
-
-% ------------------------------------------------------------
 \begin{frame}{Learning from Signals}
 
-\begin{itemize}
-    \item Consider a {\bf juror}
-    
-    \vspace{0.4cm}
-    
-    \item The true \ul{state of the world} is $\bmgreen{I}$ or $\bmred{G}$
-where
-\begin{itemize}
-    \item $\bmgreen{I}$: defendant is innocent
-    \item $\bmred{G}$: defendant is guilty
-\end{itemize}
+  \begin{itemize}
+    \item Consider a {\normalfont\bfseries juror}
 
-    \vspace{0.6cm}
-    
+          \vspace{0.4cm}
+
+    \item The true \ul{state of the world} is $\bmgreen{I}$ or $\bmred{G}$
+          where
+          \begin{itemize}
+            \item $\bmgreen{I}$: defendant is innocent
+            \item $\bmred{G}$: defendant is guilty
+          \end{itemize}
+
+          \vspace{0.6cm}
+
     \item In the beginning, juror has a \ul{prior belief}:
-\[
-\prob(\bmgreen{I}) = \prob(\bmred{G}) = \tfrac12
-\]
-\end{itemize}
+          \[
+            \prob(\bmgreen{I}) = \prob(\bmred{G}) = \tfrac12
+          \]
+  \end{itemize}
 
 \end{frame}
 
-
-
-
-% ============================================================
 \section{Private Signals}
-% ============================================================
 
-% ------------------------------------------------------------
-% ------------------------------------------------------------
 \begin{frame}{Signals}
 
-\begin{itemize}
-    \item Juror receives a \ul{signal}: 
-    
-    \begin{itemize}
-        \item If the true state is $\bmred{G}$:
-        \begin{itemize}
-            \item Signal is $g$ with probability $p > \tfrac12$
-            \item Signal is $i$ with probability $1-p < \tfrac12$
-        \end{itemize}
-        
-        \vspace{0.4cm}
-        
-        \item If the true state is $\bmgreen{I}$:
-        \begin{itemize}
-            \item Signal is $i$ with probability $p > \tfrac12$
-            \item Signal is $g$ with probability $1-p < \tfrac12$
-        \end{itemize}
-    \end{itemize}
-\end{itemize}
-\vspace{0.6cm}
-\begin{remarkbox}\centering
+  \begin{itemize}
+    \item Juror receives a \ul{signal}:
+
+          \begin{itemize}
+            \item If the true state is $\bmred{G}$:
+                  \begin{itemize}
+                    \item Signal is $g$ with probability $p > \tfrac12$
+                    \item Signal is $i$ with probability $1-p < \tfrac12$
+                  \end{itemize}
+
+                  \vspace{0.4cm}
+
+            \item If the true state is $\bmgreen{I}$:
+                  \begin{itemize}
+                    \item Signal is $i$ with probability $p > \tfrac12$
+                    \item Signal is $g$ with probability $1-p < \tfrac12$
+                  \end{itemize}
+          \end{itemize}
+  \end{itemize}
+  \vspace{0.6cm}
+  \begin{remarkbox}\centering
     If state is $\bmred{G}$, then signal $g$ is more likely than signal $i$, but both are possible
-\end{remarkbox}
+  \end{remarkbox}
 
 \end{frame}
-
 
 \begin{frame}{Visualization of Signals}
-    
+
 \end{frame}
 
-% ------------------------------------------------------------
 \begin{frame}{Bayesian Updating}
 
-\begin{itemize}
+  \begin{itemize}
     \item Suppose juror observes signal $g$
-    
+
     \item What is
-\[
-\prob(\bmred{G} \mid g) \ ?
-\]
-\end{itemize}
+          \[
+            \prob(\bmred{G} \mid g) \ ?
+          \]
+  \end{itemize}
 
-\vspace{6cm}
-
-
+  \vspace{6cm}
 
 \end{frame}
 
-% ------------------------------------------------------------
 \begin{frame}{Bayes' Rule}
 
-\[
-\prob(\bmred{G} \sep g)=\frac{\prob(g \sep \bmred{G}) \prob(\bmred{G})}{\prob(g \sep \bmred{G}) \prob(\bmred{G}) + \prob(g \sep \bmgreen{I}) \prob(\bmgreen{I})} = \boxed{p}
-\]
+  \[
+    \prob(\bmred{G} \sep g)=\frac{\prob(g \sep \bmred{G}) \prob(\bmred{G})}{\prob(g \sep \bmred{G}) \prob(\bmred{G}) + \prob(g \sep \bmgreen{I}) \prob(\bmgreen{I})} = \boxed{p}
+  \]
 
-\vspace{2cm}
+  \vspace{2cm}
 
-\[
-\prob(\bmred{G} \sep i)=\frac{\prob(i \sep \bmred{G}) \prob(\bmred{G})}{\prob(i \sep \bmred{G}) \prob(\bmred{G}) + \prob(i \sep \bmgreen{I}) \prob(\bmgreen{I})} = \boxed{1-p}
-\]
+  \[
+    \prob(\bmred{G} \sep i)=\frac{\prob(i \sep \bmred{G}) \prob(\bmred{G})}{\prob(i \sep \bmred{G}) \prob(\bmred{G}) + \prob(i \sep \bmgreen{I}) \prob(\bmgreen{I})} = \boxed{1-p}
+  \]
 
 \end{frame}
-
-
-
-
 
 \end{document}

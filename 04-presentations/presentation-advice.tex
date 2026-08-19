@@ -1,62 +1,28 @@
-% Options for packages loaded elsewhere
-\PassOptionsToPackage{unicode}{hyperref}
 \PassOptionsToPackage{hyphens}{url}
-%
-\documentclass[
-]{article}
+\documentclass{article}
+
 \usepackage{amsmath,amssymb}
-\usepackage{iftex}
-\ifPDFTeX
-  \usepackage[T1]{fontenc}
-  \usepackage[utf8]{inputenc}
-  \usepackage{textcomp} % provide euro and other symbols
-\else % if luatex or xetex
-  \usepackage{unicode-math} % this also loads fontspec
-  \defaultfontfeatures{Scale=MatchLowercase}
-  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
-\fi
-\ifPDFTeX\else
-  % xetex/luatex font selection
-\fi
-% Use upquote if available, for straight quotes in verbatim environments
-\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
-\IfFileExists{microtype.sty}{% use microtype if available
-  \usepackage[]{microtype}
-  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
-}{}
-\makeatletter
-\@ifundefined{KOMAClassName}{% if non-KOMA class
-  \IfFileExists{parskip.sty}{%
-    \usepackage{parskip}
-  }{% else
-    \setlength{\parindent}{0pt}
-    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
-}{% if KOMA class
-  \KOMAoptions{parskip=half}}
-\makeatother
-\usepackage{xcolor}
-\setlength{\emergencystretch}{3em} % prevent overfull lines
+\usepackage{microtype}
+\UseMicrotypeSet[protrusion]{basicmath}
+\usepackage{parskip}
+\usepackage{xurl}
+\usepackage{../shared/econ4230-article}
+\usepackage{needspace}
+
+\setlength{\emergencystretch}{3em}
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
-\ifLuaTeX
-  \usepackage{selnolig}  % disable illegal ligatures
-\fi
-\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
-\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\setcounter{secnumdepth}{-\maxdimen}
 \urlstyle{same}
 \hypersetup{
   pdftitle={Group Presentation Advice},
   pdfauthor={Maria “Masha” Titova},
-  hidelinks,
-  pdfcreator={LaTeX via pandoc}}
+  hidelinks}
 
 \title{Group Presentation Advice}
 \author{Maria “Masha” Titova}
 \date{Spring 2026}
 
-\usepackage{../shared/econ4230-article}
-\usepackage{needspace}
 \let\econsection\section
 \renewcommand{\section}{\Needspace{6\baselineskip}\econsection}
 
@@ -65,111 +31,111 @@
 \enlargethispage{3\baselineskip}
 
 \hypertarget{general}{%
-\section{General}\label{general}}
+  \section{General}\label{general}}
 
 \begin{itemize}
-\tightlist
-\item
-  Try to identify the main point that the authors are trying to make and
-  focus your presentation on communicating that point to your audience.
-\item
-  Do not be intimidated by the math. Some papers are A LOT more
-  technical than others. You are not required to understand all the
-  math, and you are definitely not required to look at the appendix. The
-  best presentations of theoretical papers have minimal math on the
-  slides and focus on the intuition for how and why their equations can
-  be used to answer questions in political economy.
+  \tightlist
+  \item
+        Try to identify the main point that the authors are trying to make and
+        focus your presentation on communicating that point to your audience.
+  \item
+        Do not be intimidated by the math. Some papers are A LOT more
+        technical than others. You are not required to understand all the
+        math, and you are definitely not required to look at the appendix. The
+        best presentations of theoretical papers have minimal math on the
+        slides and focus on the intuition for how and why their equations can
+        be used to answer questions in political economy.
 \end{itemize}
 
 \hypertarget{slides}{%
-\section{Slides}\label{slides}}
+  \section{Slides}\label{slides}}
 
 \begin{itemize}
-\tightlist
-\item
-  For examples of slides, I encourage you to go to the personal pages of
-  economists and political scientists (e.g.~the authors of listed
-  papers). Some of them publish slides for the projects they are
-  currently working on (I do). You would usually find the slides for
-  talks lasting an hour or more, so yours will be a lot shorter.
-\item
-  Do not overwhelm your slides with too much information. Think of a
-  time when a professor put too much stuff on a slide, and you didn't
-  know where to look. My advisor Renee Bowen would tell me to put three
-  sentences maximum---a rule I aspire to follow but violate regularly.
-\item
-  The general structure should be Introduction $\rightarrow$ Model
-  $\rightarrow$ Analysis $\rightarrow$ Conclusion.
-
-  \begin{itemize}
   \tightlist
   \item
-    \textbf{Introduction:} What question does the paper ask, and why? This is
-    arguably the most important part of the entire presentation: if you
-    don't excite your audience, no one will care.
+        For examples of slides, I encourage you to go to the personal pages of
+        economists and political scientists (e.g.~the authors of listed
+        papers). Some of them publish slides for the projects they are
+        currently working on (I do). You would usually find the slides for
+        talks lasting an hour or more, so yours will be a lot shorter.
   \item
-    \textbf{Model:} Describe the game (players, strategies, payoffs,
-    information) and what kind of solution is being pursued (e.g.~Nash
-    equilibrium or something fancier).
+        Do not overwhelm your slides with too much information. Think of a
+        time when a professor put too much stuff on a slide, and you didn't
+        know where to look. My advisor Renee Bowen would tell me to put three
+        sentences maximum---a rule I aspire to follow but violate regularly.
   \item
-    \textbf{Analysis:} Give the answer to the question posed in the introduction. Some
-    authors also do a lot of extra stuff and it's up to you what to
-    include.
-  \item
-    \textbf{Conclusion:} Summarize what we have learned.
-\end{itemize}
-\item
-  Include your evaluation of the paper:
+        The general structure should be Introduction $\rightarrow$ Model
+        $\rightarrow$ Analysis $\rightarrow$ Conclusion.
 
-  \begin{itemize}
-  \tightlist
+        \begin{itemize}
+          \tightlist
+          \item
+                \textbf{Introduction:} What question does the paper ask, and why? This is
+                arguably the most important part of the entire presentation: if you
+                don't excite your audience, no one will care.
+          \item
+                \textbf{Model:} Describe the game (players, strategies, payoffs,
+                information) and what kind of solution is being pursued (e.g.~Nash
+                equilibrium or something fancier).
+          \item
+                \textbf{Analysis:} Give the answer to the question posed in the introduction. Some
+                authors also do a lot of extra stuff and it's up to you what to
+                include.
+          \item
+                \textbf{Conclusion:} Summarize what we have learned.
+        \end{itemize}
   \item
-    I want to hear your opinion about the paper. Is the question
-    important? Does the approach make sense? Is the answer satisfying?
-  \item
-    You can have a separate evaluation section or embed your comments
-    throughout the presentation. Please make sure it is clear which
-    opinions are yours and which are the authors'.
-  \item
-    I encourage you to think about how your paper is connected to the
-    real world (some are more disconnected than others) and to the
-    things we learned in class, and how it helped (or didn't help) you
-    analyze elections.
-  \end{itemize}
+        Include your evaluation of the paper:
+
+        \begin{itemize}
+          \tightlist
+          \item
+                I want to hear your opinion about the paper. Is the question
+                important? Does the approach make sense? Is the answer satisfying?
+          \item
+                You can have a separate evaluation section or embed your comments
+                throughout the presentation. Please make sure it is clear which
+                opinions are yours and which are the authors'.
+          \item
+                I encourage you to think about how your paper is connected to the
+                real world (some are more disconnected than others) and to the
+                things we learned in class, and how it helped (or didn't help) you
+                analyze elections.
+        \end{itemize}
 \end{itemize}
 
 \hypertarget{time-management}{%
-\section{Time Management}\label{time-management}}
+  \section{Time Management}\label{time-management}}
 
 \begin{itemize}
-\tightlist
-\item
-  Practice your talk beforehand.
-\item
-  Aim for 11--13 minutes of pure talking time to leave some time to
-  answer audience questions.
-\item
-  Pay attention to your pace: resist the urge to talk too fast or too
-  slowly.
-\item
-  Know your slides and know who's speaking when.
+  \tightlist
+  \item
+        Practice your talk beforehand.
+  \item
+        Aim for 11--13 minutes of pure talking time to leave some time to
+        answer audience questions.
+  \item
+        Pay attention to your pace: resist the urge to talk too fast or too
+        slowly.
+  \item
+        Know your slides and know who's speaking when.
 \end{itemize}
 
 \hypertarget{handling-questions-from-the-audience}{%
-\section{Handling Questions from the
-Audience}\label{handling-questions-from-the-audience}}
+  \section{Handling Questions from the
+    Audience}\label{handling-questions-from-the-audience}}
 
 \begin{itemize}
-\tightlist
-\item
-  Be prepared for clarifying questions. Do not treat them as a sign that
-  your talk isn't going well. Often, people ask questions because they
-  are interested and want to know more.
-\item
-  Answer to the best of your knowledge; admit it if you don't know the
-  answer, and offer your opinion.
-\item
-  Any member of the presenting group can answer questions.
+  \tightlist
+  \item
+        Be prepared for clarifying questions. Do not treat them as a sign that
+        your talk isn't going well. Often, people ask questions because they
+        are interested and want to know more.
+  \item
+        Answer to the best of your knowledge; admit it if you don't know the
+        answer, and offer your opinion.
+  \item
+        Any member of the presenting group can answer questions.
 \end{itemize}
 
 \end{document}

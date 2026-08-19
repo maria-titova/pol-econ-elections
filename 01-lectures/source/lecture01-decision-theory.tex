@@ -1,700 +1,415 @@
 \documentclass[aspectratio=169]{beamer}
 
-% Your edited header (theme, colors, lists, title page, etc.)
 \usepackage{econ4230-lectures}
 
-% Metadata from YAML
 \title{Political Economy of Elections}
 \author{Maria “Masha” Titova}
 \date{Spring 2026}
 
 \begin{document}
 
-% Title slide (uses your custom title template from header_rm.tex)
 \begin{frame}
   \titlepage
 \end{frame}
 
-% (Optional) speaker-only comment from markdown
-% models are really repetitive; just go with [-1,1] policy space everywhere
-
-% =========================================================
-% Course Overview
-% =========================================================
 \section{Course Overview}
 
 \begin{frame}{This Course}
-\begin{itemize}
-  \item Political economy of elections
   \begin{itemize}
-    \item \textbf{political economy} = \textbf{economics} + \textbf{political science}: analyzing politics using tools borrowed from economics
+    \item Political economy of elections
+          \begin{itemize}
+            \item \textbf{political economy} = \textbf{economics} + \textbf{political science}: analyzing politics using tools borrowed from economics
+          \end{itemize}
+    \item In this course, we will look at \textbf{models (theories) of elections}
+          \begin{itemize}
+            \item Models: (very) simplified descriptions of reality
+            \item Tools: decision theory and game theory (math / econ theory)
+          \end{itemize}
   \end{itemize}
-  \item In this course, we will look at \textbf{models (theories) of elections}
-  \begin{itemize}
-    \item Models: (very) simplified descriptions of reality
-    \item Tools: decision theory and game theory (math / econ theory)
-  \end{itemize}
-\end{itemize}
 \end{frame}
-
-\note{
-Let me start by explaining what this course is really about.
-
-When we say political economy of elections, we mean that we’re going to study politics using the tools of economics. We’ll borrow ideas from political science as well, but our main approach will be theoretical and model-based.
-
-Throughout the course, we’ll work with models of elections. These models are deliberately simplified—they leave out many real-world details—but that’s intentional. The goal is to isolate key forces and understand incentives clearly.
-
-To do this, we’ll rely mostly on decision theory and game theory. I’ll introduce all the tools you need as we go, and I won’t assume prior exposure beyond basic math comfort. If some of this feels unfamiliar at first, that’s completely normal.
-}
-
 
 \begin{frame}{Our Goals}
-\begin{itemize}
-  \item Understand electoral politics
   \begin{itemize}
-    \item We will do this \textbf{in theory}
+    \item Understand electoral politics
+          \begin{itemize}
+            \item We will do this \textbf{in theory}
+          \end{itemize}
+    \item Answer core questions:
+          \begin{itemize}
+            \item How do politicians improve their odds of getting elected?
+            \item When does your vote matter and who should you vote for?
+            \item \textbf{big picture}: are current election ``rules'' good for society?
+          \end{itemize}
   \end{itemize}
-  \item Answer core questions: % these questions are kind of arbitrary, we answer many more, also we answer the last one first
-  \begin{itemize}
-    \item How do politicians improve their odds of getting elected?
-    \item When does your vote matter and who should you vote for?
-    \item \textbf{big picture}: are current election ``rules'' good for society?
-  \end{itemize}
-\end{itemize}
 \end{frame}
-
-\note{
-The main objective of the course is to understand electoral politics, and we will do this in theory. Rather than focusing on specific elections or countries, the goal is to identify general mechanisms that apply across many electoral environments.
-
-The questions listed here are examples of what these models help us think through. We will study how politicians choose platforms or strategies to improve their chances of getting elected, and when individual votes actually matter for electoral outcomes.
-
-The final question is the broader motivation for the course: whether the rules used to run elections lead to outcomes that are good for society. We will not always arrive at definitive answers, but we will develop tools for analyzing these questions in a disciplined and systematic way.
-}
-
-
-
-
 
 \begin{frame}{Tentative Course Outline}
-\begin{itemize}
-  \item Weeks 1--2: theory of decisions and social choice
-  \item Weeks 3--4: median voter theorem, game theory
-  \item Week 5: \textbf{review + Midterm 1}
-  \vspace{0.3em}
-  \item Weeks 6--7: electoral competition, uncertainty
-  \item Week 8: non-democracies
-  \item Week 9: \textbf{review + Midterm 2}
-  \vspace{0.3em}
-  \item Week 10: information in elections
-  \item Weeks 11--12: political advertising campaigns
-\end{itemize}
+  \begin{itemize}
+    \item Weeks 1--2: theory of decisions and social choice
+    \item Weeks 3--4: median voter theorem, game theory
+    \item Week 5: \textbf{review + Midterm 1}
+          \vspace{0.3em}
+    \item Weeks 6--7: electoral competition, uncertainty
+    \item Week 8: non-democracies
+    \item Week 9: \textbf{review + Midterm 2}
+          \vspace{0.3em}
+    \item Week 10: information in elections
+    \item Weeks 11--12: political advertising campaigns
+  \end{itemize}
 \end{frame}
-
-\note{
-This outline gives a rough sense of how the course will progress over the semester.
-
-We start by building the core tools: decision theory and social choice, followed by the median voter theorem and basic game-theoretic models of elections. These first weeks are foundational, and everything later in the course builds on them.
-
-After the first midterm, we move to models of electoral competition under uncertainty and then step outside standard democratic settings to think about non-democracies.
-
-The second half of the course focuses on information in elections, including how voters learn and how political advertising works. The schedule is tentative, but this is the broad roadmap.
-}
-
-
 
 \begin{frame}{How To Do Well in This Course}
-\begin{itemize}
-  \item Attend lectures and ask questions
   \begin{itemize}
-    \item Lectures are \textbf{self-contained}: we learn the tools we need
-    \item After lectures I will upload \textbf{lecture notes} $\longleftarrow$ make sure you understand \emph{everything}
+    \item Attend lectures and ask questions
+          \begin{itemize}
+            \item Lectures are \textbf{self-contained}: we learn the tools we need
+            \item After lectures I will upload \textbf{lecture notes} $\longleftarrow$ make sure you understand \emph{everything}
+          \end{itemize}
+    \item Come to office hours
+    \item Solve practice problems
+    \item Read the book (not required but very useful)
   \end{itemize}
-  \item Come to office hours
-  \item Solve practice problems
-  \item Read the book (not required but very useful)
-\end{itemize}
 \end{frame}
-
-\note{
-The most important advice I can give you is to come to lecture and engage with the material as we go.
-
-The lectures are designed to be self-contained, so everything you need to understand the models will be introduced in class. After each lecture, I’ll upload notes, and it’s important that you go through them carefully and make sure you understand all the steps.
-
-Office hours are there for asking questions, clarifying points, or just talking through ideas that feel confusing at first. Solving practice problems is also crucial—this is where the material really starts to click.
-
-The book is not required, but many students find it helpful as a complementary perspective, especially when reviewing.
-}
-
-
-
-
-
-
-
 
 \begin{frame}{Your Grade}
-\begin{itemize}
-  \item 5\% attendance
-  \item 20\% Midterm 1 (February 5; review in class on February 3)
-  \item 20\% Midterm 2 (March 5; review in class on March 3)
-  \item 20\% group presentation (last 2 weeks)
-  \item 35\% (cumulative) final exam (date in syllabus; review in class on April 16)
-\end{itemize}
+  \begin{itemize}
+    \item 5\% attendance
+    \item 20\% Midterm 1 (February 5; review in class on February 3)
+    \item 20\% Midterm 2 (March 5; review in class on March 3)
+    \item 20\% group presentation (last 2 weeks)
+    \item 35\% (cumulative) final exam (date in syllabus; review in class on April 16)
+  \end{itemize}
 \end{frame}
-
-\note{
-Here is how your final grade will be determined.
-
-Attendance counts for a small portion of the grade, but the bulk comes from exams and the group presentation. The two midterms are spaced throughout the semester, and we’ll always have an in-class review before each exam.
-
-The group presentation takes place during the last two weeks and is meant to be collaborative and applied—it’s an opportunity to engage more deeply with one of the course topics.
-
-The final exam covers the entire course, and the exact date is listed in the syllabus. I’ll also set aside class time for a comprehensive review before the final.
-}
-
-
-
 
 \begin{frame}{Required Math (Overviewed in Course)}
-% probably not needed
-\begin{itemize}
-  \item Decision theory (preferences, rationality, utility maximization)
-  \item Uncertainty (probability, Bayes' rule, expected utility)
-  \item Game theory (game specification, best response, Nash equilibrium)
-\end{itemize}
+  \begin{itemize}
+    \item Decision theory (preferences, rationality, utility maximization)
+    \item Uncertainty (probability, Bayes' rule, expected utility)
+    \item Game theory (game specification, best response, Nash equilibrium)
+  \end{itemize}
 \end{frame}
 
-\note{
-I want to emphasize that you are not expected to come in already knowing all of this material.
-
-Everything listed here will be introduced and developed in the course, step by step. We will start from basic definitions and build up gradually, especially for decision theory and game theory.
-
-If you have seen some of these concepts before, that’s great—it may make things feel more familiar. If not, that’s completely fine. The goal is to make sure everyone is comfortable with the tools by the time we use them in applications to elections.
-}
-
-
-
-% =========================================================
-% Crash Course in Decision Theory
-% =========================================================
 \section{Crash Course in Decision Theory}
 \frame{\sectionpage}
 
-
 \begin{frame}{Choices and Preferences}
-% slide felt good
-\begin{itemize}
-  \item Decision theory starts with a set of possible options
   \begin{itemize}
-    \item This set is called the \textbf{choice set} $X$
+    \item Decision theory starts with a set of possible options
+          \begin{itemize}
+            \item This set is called the \textbf{choice set} $X$
+          \end{itemize}
+    \item An agent has preferences over \emph{all} elements of $X$
+    \item Preferences describe how the agent would rank any two options
   \end{itemize}
-  \item An agent has preferences over \emph{all} elements of $X$
-  \item Preferences describe how the agent would rank any two options
-\end{itemize}
 
-\begin{examplebox}
-Suppose a voter faces three candidates:
-\[
-X = \{A,B,C\}.
-\]
-Having preferences means the voter can compare any two candidates and say which one they like better.
-\end{examplebox}
+  \begin{examplebox}
+    Suppose a voter faces three candidates:
+    \[
+      X = \{A,B,C\}.
+    \]
+    Having preferences means the voter can compare any two candidates and say which one they like better.
+  \end{examplebox}
 \end{frame}
-
-\note{
-This is where we set up the basic object of decision theory.
-
-We start with a set of possible options, which we call the choice set. The key point is that we are not yet talking about what someone actually chooses—we are talking about everything they could choose.
-
-An agent is assumed to have preferences over all elements of this set. That means the agent can compare any two options in the set and say which one they prefer.
-
-In the example, the voter may ultimately vote for only one candidate, but the assumption is that they could still compare any pair of candidates if asked. That full ranking is what we mean by preferences, and it’s what later allows us to study voting rules and aggregation.
-}
-
 
 \begin{frame}{Preference Relations}
-% slide felt good
-\begin{itemize}
-  \item Preferences are represented by a \textbf{single relation} $\succsim$
-  \item For any $x,y \in X$, $x \succsim y$ means the agent likes $x$ at least as much as $y$
-  \item From $\succsim$, we define:
   \begin{itemize}
-    \item $x \succ y$ if $x \succsim y$ but not $y \succsim x$
-    \item $x \sim y$ if $x \succsim y$ and $y \succsim x$
+    \item Preferences are represented by a \textbf{single relation} $\succsim$
+    \item For any $x,y \in X$, $x \succsim y$ means the agent likes $x$ at least as much as $y$
+    \item From $\succsim$, we define:
+          \begin{itemize}
+            \item $x \succ y$ if $x \succsim y$ but not $y \succsim x$
+            \item $x \sim y$ if $x \succsim y$ and $y \succsim x$
+          \end{itemize}
   \end{itemize}
-\end{itemize}
 
-\begin{questionbox}
-Suppose $X=\{A,B,C\}$ and we know that
-\[
-A \succsim B,\quad B \not\succsim A,\qquad
-B \succsim C,\quad C \succsim B.
-\]
-What does the agent’s ranking look like?
-\end{questionbox}
+  \begin{questionbox}
+    Suppose $X=\{A,B,C\}$ and we know that
+    \[
+      A \succsim B,\quad B \not\succsim A,\qquad
+      B \succsim C,\quad C \succsim B.
+    \]
+    What does the agent’s ranking look like?
+  \end{questionbox}
 \end{frame}
-
-\note{
-The goal of this slide is to be very precise about what we mean by “preferences.”
-
-In decision theory, we represent an agent’s preferences using a single object, called a relation and denoted by $\succsim$. This relation compares any two options in the choice set.
-
-When I write $x \succsim y$, I mean that the agent likes $x$ at least as much as $y$. This is intentionally weak: it allows for the possibility that the agent likes $x$ strictly more than $y$, or that the agent is exactly indifferent between them.
-
-From this one relation, we define two others. We say that $x$ is strictly preferred to $y$, written $x \succ y$, if the agent likes $x$ at least as much as $y$, but does not like $y$ at least as much as $x$. We say that the agent is indifferent between $x$ and $y$, written $x \sim y$, if both comparisons hold.
-
-So everything comes from $\succsim$. Once we know which weak comparisons hold, the strict and indifference relations are determined automatically.
-
-Now let’s work through the question at the bottom together. We are told that $A \succsim B$ but not $B \succsim A$. By definition, that means the agent strictly prefers $A$ to $B$.
-
-We are also told that $B \succsim C$ and that $C \succsim B$. When both directions hold, that means the agent is indifferent between $B$ and $C$.
-
-Putting these pieces together, the agent’s ranking is $A \succ B \sim C$.
-}
-
-
-
-
 
 \begin{frame}{Preferences Are Not Facts}
 
-\begin{keyidea}
-Preferences describe opinions or values, not facts about the world.
-\end{keyidea}
+  \begin{keyidea}
+    Preferences describe opinions or values, not facts about the world.
+  \end{keyidea}
 
-\begin{itemize}
-  \item Preference relations use mathematical notation, but are \textbf{not} mathematical facts
   \begin{itemize}
-    \item $\succsim$ looks like $\geq$, but it does not describe objective truth
+    \item Preference relations use mathematical notation, but are \textbf{not} mathematical facts
+          \begin{itemize}
+            \item $\succsim$ looks like $\geq$, but it does not describe objective truth
+          \end{itemize}
+    \item Preferences reflect taste, values, or moral judgments
+          \begin{itemize}
+            \item For {\normalfont\bfseries example}, voters may disagree about
+                  \begin{promptbox}[2cm]
+                  \end{promptbox}
+          \end{itemize}
   \end{itemize}
-  \item Preferences reflect taste, values, or moral judgments
-  \begin{itemize}
-    \item For {\bf example}, voters may disagree about
-    \begin{promptbox}[2cm]
-    % slide felt good but theres a bit of discontinuity when we switch to voters. works fine when you explain it tho
-    \end{promptbox}
-  \end{itemize}
-\end{itemize}
 
 \end{frame}
-
-\note{
-Preferences should not be confused with facts.
-
-Although we use mathematical notation to describe preferences, preference statements are not claims about objective truth. Writing $x \succsim y$ does not mean that $x$ is better than $y$ in a factual or universal sense. It means only that a particular agent evaluates $x$ at least as favorably as $y$.
-
-This distinction matters because preferences reflect taste, values, or moral judgments. In politics especially, people can look at the same set of policies and disagree about which ones are desirable, even when they agree on all relevant facts. For example, voters may disagree about redistribution, regulation, or social policy not because one side is mistaken, but because they hold different values.
-
-Decision theory treats these differences as fundamental. It does not ask whether an agent’s preferences are correct or justified. Instead, it takes preferences as given and studies how choices and outcomes follow from them.
-}
-
-
 
 \begin{frame}{Rationality: What We Assume}
-% felt fine but is rationality really that much criticized?
-\begin{itemize}
-  \item Economic models assume \textbf{rationality}
-
-\vspace{0.6em}
-\item[]
-\begin{warningbox}
-is to interpret rationality as assuming that:
-\begin{itemize}
-  \item People are selfish or overly calculating
-  \item People never make mistakes
-  \item Models describe how people \emph{should} behave
-\end{itemize}
-\end{warningbox}
-
-
-  \item Instead, rationality has two distinct components:
   \begin{itemize}
-    \item Rationality in actions
-    \item Rationality in preferences
+    \item Economic models assume \textbf{rationality}
+
+          \vspace{0.6em}
+    \item[]
+          \begin{warningbox}
+            is to interpret rationality as assuming that:
+            \begin{itemize}
+              \item People are selfish or overly calculating
+              \item People never make mistakes
+              \item Models describe how people \emph{should} behave
+            \end{itemize}
+          \end{warningbox}
+
+    \item Instead, rationality has two distinct components:
+          \begin{itemize}
+            \item Rationality in actions
+            \item Rationality in preferences
+          \end{itemize}
   \end{itemize}
-\end{itemize}
 \end{frame}
-
-\note{
-Economic models often assume rationality, and this assumption is frequently misunderstood outside of economics.
-
-A common mistake is to interpret rationality as saying that people are selfish, overly calculating, or incapable of making mistakes, or as claiming that models describe how people ought to behave. None of these interpretations are correct.
-
-In this course, rationality is not a moral or psychological claim. It does not say that people are good, selfish, smart, or flawless, and it does not prescribe how anyone should act. Instead, rationality is a modeling assumption that helps us organize and analyze behavior.
-
-Importantly, rationality has two distinct components, which we will treat separately. One concerns how agents choose among available options, given what they want. The other concerns the structure we assume for preferences themselves.
-
-Separating these two ideas will be crucial for understanding later models of voting, strategic behavior, and social choice.
-}
-
-
-
 
 \begin{frame}{Rationality in Actions}
-\begin{itemize}
-  \item \textbf{rationality in actions} means:
   \begin{itemize}
-    \item Given the \cblue{choice set} and their \cgreen{preferences}, agents choose the best available option
-  \end{itemize}
-  \item This assumption imposes \ul{no restrictions} on preferences
-  \begin{itemize}
-    \item Agents may be selfish, altruistic, ideological, moral, or hateful
-  \end{itemize}
+    \item \textbf{rationality in actions} means:
+          \begin{itemize}
+            \item Given the \cblue{choice set} and their \cgreen{preferences}, agents choose the best available option
+          \end{itemize}
+    \item This assumption imposes \ul{no restrictions} on preferences
+          \begin{itemize}
+            \item Agents may be selfish, altruistic, ideological, moral, or hateful
+          \end{itemize}
 
-% slide felt good, except the gap between all of rationality and functions we actually assume could be made bigger since it is big
-\vspace{2em}
-  
-  \item For various reasons, we {\it often} make simplifying assumptions about preferences
-  \begin{itemize}
-    \item Politicians want to win elections
-    \item Voters want to elect their preferred candidates or policies
+          \vspace{2em}
+
+    \item For various reasons, we {\normalfont\itshape often} make simplifying assumptions about preferences
+          \begin{itemize}
+            \item Politicians want to win elections
+            \item Voters want to elect their preferred candidates or policies
+          \end{itemize}
   \end{itemize}
-\end{itemize}
 \end{frame}
 
-\note{
-Rationality in actions is an assumption about how choices are made, not about what agents value.
-
-Given a set of available options—the choice set—and an agent’s preferences over those options, rationality in actions means that the agent chooses the option they prefer most. The word “best” is always relative to the agent’s own preferences and to the options that are actually available.
-
-This assumption places no restrictions on preferences themselves. Agents may care about material outcomes, ideology, morality, fairness, group identity, or even spite. Rationality does not rule out any of these motives.
-
-However, to make models tractable and informative, we often impose additional simplifying assumptions about preferences. In political economy, a common assumption is that politicians care about winning elections, while voters care about electing candidates or policies they prefer.
-
-These simplifying assumptions are not claims about human nature. They are modeling choices that allow us to focus on specific strategic forces. Later in the course, we will examine when these assumptions matter and when they can be relaxed.
-}
-
-
 \begin{frame}{Rationality in Preferences}
-% good
-\begin{itemize}
-  \item {\bf rationality in preferences} is a technical assumption
-  \item A preference relation $\succsim$ is called \ul{rational} if it satisfies:
   \begin{itemize}
-    \item Completeness
-    \item Reflexivity
-    \item Transitivity
-  \end{itemize}
+    \item {\normalfont\bfseries rationality in preferences} is a technical assumption
+    \item A preference relation $\succsim$ is called \ul{rational} if it satisfies:
+          \begin{itemize}
+            \item Completeness
+            \item Reflexivity
+            \item Transitivity
+          \end{itemize}
   \end{itemize}
 
   \bigskip
-  
-\begin{remarkbox}
-We do not impose completeness, reflexivity, or transitivity separately on
-$\succ$ or $\sim$. These relations are derived from the weak preference
-relation $\succsim$.
-\end{remarkbox}
+
+  \begin{remarkbox}
+    We do not impose completeness, reflexivity, or transitivity separately on
+    $\succ$ or $\sim$. These relations are derived from the weak preference
+    relation $\succsim$.
+  \end{remarkbox}
 
 \end{frame}
-
-
-
-\note{
-Rationality in preferences is a technical assumption about the structure of preferences, not a claim about whether preferences are reasonable, moral, or realistic.
-
-The assumption is imposed on the weak preference relation $\succsim$. We say that $\succsim$ is rational if it satisfies completeness, reflexivity, and transitivity. These properties impose basic consistency requirements on how an agent ranks options.
-
-We do not impose these properties separately on strict preference $\succ$ or indifference $\sim$. Instead, their behavior follows from the properties of $\succsim$. For example, if the weak preference relation is transitive, then the induced strict preference and indifference relations are transitive as well.
-
-These assumptions allow us to represent preferences cleanly and to analyze choice behavior using formal tools. The goal is tractability and clarity, not realism in every detail.
-}
-
-
-
 
 \begin{frame}{Rationality in Preferences: Completeness and Reflexivity}
-% good
-\begin{dfnbox}
-A preference relation $\succsim$ on $X$ is \textbf{complete} if for any $x,y \in X$,
-\[
-x \succsim y \quad \text{or} \quad y \succsim x.
-\]
-\end{dfnbox}
-\begin{itemize}
-  \item Interpretation: the agent can always compare two options
-\end{itemize}
+  \begin{dfnbox}
+    A preference relation $\succsim$ on $X$ is \textbf{complete} if for any $x,y \in X$,
+    \[
+      x \succsim y \quad \text{or} \quad y \succsim x.
+    \]
+  \end{dfnbox}
+  \begin{itemize}
+    \item Interpretation: the agent can always compare two options
+  \end{itemize}
 
-\vspace{0.8em}
+  \vspace{0.8em}
 
-\begin{dfnbox}
-A preference relation $\succsim$ is \textbf{reflexive} if for any $x \in X$,
-\[
-x \succsim x.
-\]
-\end{dfnbox}
-\begin{itemize}
-  \item Interpretation: every option is at least as good as itself
-\end{itemize}
+  \begin{dfnbox}
+    A preference relation $\succsim$ is \textbf{reflexive} if for any $x \in X$,
+    \[
+      x \succsim x.
+    \]
+  \end{dfnbox}
+  \begin{itemize}
+    \item Interpretation: every option is at least as good as itself
+  \end{itemize}
 
 \end{frame}
-
-\note{A preference relation is a way of describing how an agent ranks options. Two basic properties are almost always assumed and are usually not controversial.
-
-Completeness means that the agent can compare any two options. Given any pair of alternatives, the agent has an opinion about which one is at least as good as the other. This does not mean the agent has strong feelings or precise rankings—only that they are able to make a comparison rather than saying “I don’t know.”
-
-Reflexivity is even more minimal. It simply says that any option is at least as good as itself. Choosing an option over itself never makes the agent worse off. This condition is largely technical and is almost never violated in applications.
-
-Both assumptions are standard in economic models and are typically taken for granted. They serve as basic consistency conditions that allow us to describe preferences in a clean, formal way before introducing stronger or more substantive assumptions later.}
-
-
-
 
 \begin{frame}{Rationality in Preferences: Transitivity}
 
-% changed this from what was taught to adress prev issues. looks good now
+  \begin{dfnbox}
+    A preference relation $\succsim$ is \textbf{transitive} if for any $x,y,z \in X$,
+    \[
+      x \succsim y \ \text{and}\ y \succsim z \quad \Rightarrow \quad x \succsim z.
+    \]
+  \end{dfnbox}
 
-\begin{dfnbox}
-A preference relation $\succsim$ is \textbf{transitive} if for any $x,y,z \in X$,
-\[
-x \succsim y \ \text{and}\ y \succsim z \quad \Rightarrow \quad x \succsim z.
-\]
-\end{dfnbox}
-
-\begin{itemize}
-  \item \textbf{Interpretation:}
   \begin{itemize}
-    \item Preferences form a consistent ranking
-    \item There are \ul{no cycles} in pairwise comparisons
-  \end{itemize}
+    \item \textbf{Interpretation:}
+          \begin{itemize}
+            \item Preferences form a consistent ranking
+            \item There are \ul{no cycles} in pairwise comparisons
+          \end{itemize}
   \end{itemize}
 
   \medskip
-\begin{remarkbox}
-\begin{itemize}
-  \item If $\succsim$ is transitive, then $\succ$ and $\sim$ are both transitive.
-  \item If $\succ$ is not transitive or $\sim$ is not transitive, then $\succsim$ is not transitive.
-\end{itemize}
-\end{remarkbox}
-
+  \begin{remarkbox}
+    \begin{itemize}
+      \item If $\succsim$ is transitive, then $\succ$ and $\sim$ are both transitive.
+      \item If $\succ$ is not transitive or $\sim$ is not transitive, then $\succsim$ is not transitive.
+    \end{itemize}
+  \end{remarkbox}
 
 \end{frame}
-
 
 \begin{frame}{Rationality in Preferences: Transitivity (Example)}
 
-\begin{examplebox}
-Consider three political candidates: \emph{Smith}, \emph{Lee}, and \emph{Garcia}.
-\end{examplebox}
+  \begin{examplebox}
+    Consider three political candidates: \emph{Smith}, \emph{Lee}, and \emph{Garcia}.
+  \end{examplebox}
 
-\begin{itemize}
-  \item \textbf{Transitive ranking:}
+  \begin{itemize}
+    \item \textbf{Transitive ranking:}
 
+          \vspace{1.7cm}
+    \item \textbf{Non-transitive ranking (cycle):}
 
-  \vspace{1.7cm}
-  \item \textbf{Non-transitive ranking (cycle):}
-
-\end{itemize}
+  \end{itemize}
 
 \end{frame}
 
-
-
-\note{
-Transitivity rules out cyclical comparisons. If an agent regards one option as at least as good as a second, and the second as at least as good as a third, then consistency requires that the first be regarded as at least as good as the third as well.
-
-In the candidate example, a transitive ranking is something like Smith is preferred to Lee, and Lee is preferred to Garcia, which implies Smith is preferred to Garcia. This produces a single, coherent ordering of the candidates.
-
-A non-transitive ranking instead forms a cycle. For instance, the agent prefers Smith to Lee, prefers Lee to Garcia, but prefers Garcia to Smith. In that case, there is no overall ranking of the three candidates, and choice behavior can become unstable.
-
-This condition is important because many results in social choice and electoral theory rely on preferences forming a consistent ordering. When transitivity fails, collective decisions can cycle and become highly sensitive to procedure or agenda.
-}
-
-
-
 \begin{frame}{Transitivity Can Fail}
-% setup is fine -- motivation could be rewritten (we further assume rationality (and hence transitivity) but here is an example of reasonable prefs that violates it so our models wouldnt be able to explain this person. however, it fails here because options are very close. so as long as we dont consider those situations we're prob ok)
-\begin{itemize}
-  \item Transitivity may seem innocuous, but it can be violated even by reasonable preferences
-\end{itemize}
+  \begin{itemize}
+    \item Transitivity may seem innocuous, but it can be violated even by reasonable preferences
+  \end{itemize}
 
-\begin{examplebox}[Thought experiment]
-Consider a choice set $X$ of $1000$ cups of coffee:
-\begin{itemize}
-  \item $c_1$: $1$ drop of coffee replaced with water
-  \item $c_2$: $2$ drops replaced
-  \item $\dots$
-  \item $c_{1000}$: $1000$ drops replaced
-\end{itemize}
-\end{examplebox}
-
+  \begin{examplebox}[Thought experiment]
+    Consider a choice set $X$ of $1000$ cups of coffee:
+    \begin{itemize}
+      \item $c_1$: $1$ drop of coffee replaced with water
+      \item $c_2$: $2$ drops replaced
+      \item $\dots$
+      \item $c_{1000}$: $1000$ drops replaced
+    \end{itemize}
+  \end{examplebox}
 
 \end{frame}
 
 \begin{frame}{Transitivity Can Fail (Continued)}
 
-\begin{itemize}
-  \item Unless one has exceptional taste buds:
-\vspace{0.6em}
-  \begin{center}
-    {\large $c_1 \sim c_2,\quad c_2 \sim c_3,\ \dots,\quad c_{999} \sim c_{1000}$}
-  \end{center}
-  \vspace{0.4em}
+  \begin{itemize}
+    \item Unless one has exceptional taste buds:
+          \vspace{0.6em}
+          \begin{center}
+            {\large $c_1 \sim c_2,\quad c_2 \sim c_3,\ \dots,\quad c_{999} \sim c_{1000}$}
+          \end{center}
+          \vspace{0.4em}
 
-  
-\item \emph{if} the person’s preferences are transitive, then:
-\begin{itemize}
-  \item $c_1 \sim c_{1000}$
-\end{itemize}
+    \item \emph{if} the person’s preferences are transitive, then:
+          \begin{itemize}
+            \item $c_1 \sim c_{1000}$
+          \end{itemize}
 
-\end{itemize}
+  \end{itemize}
 
-\begin{questionbox}
-Do you think this is true for you?
-\end{questionbox}
+  \begin{questionbox}
+    Do you think this is true for you?
+  \end{questionbox}
 
 \end{frame}
-
-% this was a bit weird in class -- the question is never actually asked
-
-
-\note{
-This example illustrates why transitivity is a substantive assumption rather than an innocuous one.
-
-The idea is that very small differences between options may be hard to perceive, so a person may judge neighboring options as effectively the same. In the coffee example, each successive cup differs only slightly from the previous one, making it reasonable to be indifferent between adjacent cups.
-
-If preferences are transitive, however, these local indifferences must be chained together. Doing so implies indifference between the first and the last cup, even though they are very different in substance.
-
-The point is not that such preferences are unreasonable or confused in everyday life. Instead, the example shows that transitivity can fail even when each individual comparison seems sensible. This is why transitivity is a nontrivial assumption in decision theory, and why it matters for later results in social choice and political economy.
-}
-
-
-
-
 
 \begin{frame}{Utility Functions}
 
-\begin{dfnbox}
-A \textbf{utility function} is a function $u:X\to\mathbb{R}$ that \emph{represents}
-a preference relation $\succsim$ if, for any $x,y\in X$,
-\[
-x \succsim y \iff u(x) \ge u(y).
-\]
-\end{dfnbox}
+  \begin{dfnbox}
+    A \textbf{utility function} is a function $u:X\to\mathbb{R}$ that \emph{represents}
+    a preference relation $\succsim$ if, for any $x,y\in X$,
+    \[
+      x \succsim y \iff u(x) \ge u(y).
+    \]
+  \end{dfnbox}
 
-\begin{itemize}
-  \item If a preference relation $\succsim$ is rational, then there exists a utility function $u$ that represents it % -- this should probably be way bigger as thats the main point of almost the entire lecture
-  \item Assuming rationality allows us to describe behavior as \textbf{utility maximization}
-  \item Throughout the course, we assume that agents have rational preferences and choose actions that maximize utility
-\end{itemize}
+  \begin{itemize}
+    \item If a preference relation $\succsim$ is rational, then there exists a utility function $u$ that represents it
+    \item Assuming rationality allows us to describe behavior as \textbf{utility maximization}
+    \item Throughout the course, we assume that agents have rational preferences and choose actions that maximize utility
+  \end{itemize}
 
 \end{frame}
-
-\note{
-A utility function is simply a way of assigning numbers to options so that higher numbers correspond to more preferred options. The numbers themselves have no intrinsic meaning; what matters is how they compare across choices.
-
-The key result is that if preferences satisfy our rationality assumptions—completeness, reflexivity, and transitivity—then it is always possible to find a utility function that represents those preferences. This allows us to translate qualitative rankings into a numerical framework.
-
-Once preferences are represented by a utility function, choice behavior can be described as utility maximization: agents choose the option that gives them the highest utility among the available alternatives. Throughout the course, we adopt this framework because it gives us a clean and tractable way to analyze individual and strategic behavior in political and economic models.
-}
-
-
 
 \begin{frame}{Utility Functions: Politicians}
-% this slide was great
-\begin{itemize}
-  \item One common assumption: politicians are \textbf{office-motivated}
   \begin{itemize}
-    \item The set of outcomes is
-    \[
-      X=\{A \text{ wins},\, B \text{ wins}\}
-    \]
-    \item Candidate $A$ receives utility $1$ if she wins and $0$ if she loses
-    \item The utility function for candidate $A$ is
-    \[
-      u_A(A \text{ wins}) = 1,
-      \qquad
-      u_A(B \text{ wins}) = 0
-    \]
+    \item One common assumption: politicians are \textbf{office-motivated}
+          \begin{itemize}
+            \item The set of outcomes is
+                  \[
+                    X=\{A \text{ wins},\, B \text{ wins}\}
+                  \]
+            \item Candidate $A$ receives utility $1$ if she wins and $0$ if she loses
+            \item The utility function for candidate $A$ is
+                  \[
+                    u_A(A \text{ wins}) = 1,
+                    \qquad
+                    u_A(B \text{ wins}) = 0
+                  \]
+          \end{itemize}
+          \bigskip
+    \item Other possible objectives for politicians:
+          \begin{promptbox}[2cm]
+          \end{promptbox}
   \end{itemize}
-\bigskip
-  \item Other possible objectives for politicians:
-  \begin{promptbox}[2cm]
-  \end{promptbox}
-\end{itemize}
 
 \end{frame}
-
-\note{
-Here we formalize a very simple way of thinking about what politicians care about. One common assumption in political economy is that politicians are office-motivated: they care about winning elections, and nothing else enters their objective.
-
-In this example, there are only two possible outcomes—either candidate $A$ wins or candidate $B$ wins. Candidate $A$ assigns utility $1$ to the outcome where she wins and utility $0$ to the outcome where she loses. This utility function simply encodes the idea that winning is better than losing.
-
-The specific numbers do not matter. What matters is the ranking they imply: winning is preferred to losing. Any other numerical representation that preserves this ordering would describe the same preferences.
-
-This example is deliberately stark. Its role is to illustrate how we translate informal ideas about political motives into precise mathematical objects. From here, we can consider richer and more realistic objectives—such as caring about policy outcomes, ideology, or future reputation—and represent those goals in exactly the same framework.
-}
-
 
 \begin{frame}{Utility Functions: Voters}
-% this slide was ok
-\begin{itemize}
-  \item It is common to assume that voters have {\bf spatial preferences}
   \begin{itemize}
-    \item Set of policies (outcomes) is $X = [-1,1]$, where $0$ is \cblue{left} and $1$ is \cred{right}
-    \item The voter has an ideal policy / bliss point $v \in X$
-    \item The voter prefers policies closer to $v$
-    \item One possible utility representation is
-    \[
-      u_v(x) = -|x - v|
-    \]
+    \item It is common to assume that voters have {\normalfont\bfseries spatial preferences}
+          \begin{itemize}
+            \item Set of policies (outcomes) is $X = [-1,1]$, where $0$ is \cblue{left} and $1$ is \cred{right}
+            \item The voter has an ideal policy / bliss point $v \in X$
+            \item The voter prefers policies closer to $v$
+            \item One possible utility representation is
+                  \[
+                    u_v(x) = -|x - v|
+                  \]
+          \end{itemize}
+
+          \bigskip
+    \item Other possible objectives for voters:
+          \begin{promptbox}[1.75cm]
+          \end{promptbox}
   \end{itemize}
 
-\bigskip
-  \item Other possible objectives for voters:
-  \begin{promptbox}[1.75cm]
-  \end{promptbox}
-\end{itemize}
-
 \end{frame}
-
-\note{
-A common modeling choice in political economy is to assume that voters have spatial preferences over policies. The idea is that policies can be represented as points on a one-dimensional line—here from $-1$ to $1$—interpreted as a left–right policy spectrum.
-
-Each voter has an ideal policy, also called a bliss point, which represents the policy they like best. The key assumption is that the voter prefers policies that are closer to this ideal point, and likes policies less as they move farther away from it in either direction.
-
-One convenient way to represent these preferences is with a utility function that decreases in the distance between the chosen policy and the voter’s ideal point, such as $u_v(x) = -|x - v|$. This functional form is simple and captures the idea that distance matters, but it is not unique—many other utility functions could represent the same ranking.
-
-This assumption will play a central role later in the course, especially in spatial models of elections. At the same time, it is only one way to model voter objectives, and part of the discussion is about what other motivations voters might plausibly have beyond pure proximity to an ideal policy.
-}
-
-
 
 \begin{frame}{Utility Maximization}
-% never made it to this slide but its self explanatory
-\begin{itemize}
-  \item What does it mean to \textbf{maximize utility}?
   \begin{itemize}
-    \item Choose the option in the choice set that yields the highest utility
-  \end{itemize}
+    \item What does it mean to \textbf{maximize utility}?
+          \begin{itemize}
+            \item Choose the option in the choice set that yields the highest utility
+          \end{itemize}
 
-\bigskip
-  \item Agents are typically \textbf{constrained}
-  \begin{itemize}
-    \item Consumers: budget constraints
-    \item Firms: technology or cost constraints
-    \item Workers: time constraints (e.g.\ 24 hours in a day)
-  \end{itemize}
+          \bigskip
+    \item Agents are typically \textbf{constrained}
+          \begin{itemize}
+            \item Consumers: budget constraints
+            \item Firms: technology or cost constraints
+            \item Workers: time constraints (e.g.\ 24 hours in a day)
+          \end{itemize}
 
-\bigskip
-  \item In political settings, choices are also constrained
-  \begin{promptbox}[1.75cm]
-  \end{promptbox}
-\end{itemize}
+          \bigskip
+    \item In political settings, choices are also constrained
+          \begin{promptbox}[1.75cm]
+          \end{promptbox}
+  \end{itemize}
 
 \end{frame}
-
-\note{
-Utility maximization means that, given an agent’s preferences and the set of options they can choose from, the agent selects the option that gives them the highest utility. This is a direct implication of rationality in actions.
-
-Importantly, agents almost never choose freely among all imaginable options. Their choices are constrained. In economics, these constraints take many forms: budgets limit what consumers can buy, technology limits what firms can produce, and time limits how much people can work or relax.
-
-The same logic applies in political environments. Voters cannot choose any policy they like—they choose among candidates or platforms that are available. Politicians cannot implement arbitrary policies—they face institutional rules, electoral competition, legal limits, and informational constraints.
-
-Thinking carefully about what constrains agents in elections will be essential later in the course, because equilibrium behavior depends not only on preferences, but also on which choices are actually feasible.
-}
-
-
-
-
 
 \end{document}

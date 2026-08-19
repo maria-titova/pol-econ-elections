@@ -1,70 +1,40 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{econ4230-lectures}[2026/08/19 ECON 4230 lecture style]
 
-% Shared Beamer setup. Compile with XeLaTeX or LuaLaTeX for best typography;
-% pdfLaTeX is supported as a portable fallback.
-
-% ---------- Core packages ----------
 \PassOptionsToPackage{unicode}{hyperref}
-\usepackage{hyperref}
+\RequirePackage{hyperref}
 
-\usepackage{dsfont}
-\usepackage{bbm}
-\usepackage{bm}
-
-\usepackage{array}
-\usepackage{multirow}
-
-
-\usepackage{tikz}
+\RequirePackage{bbm}
+\RequirePackage{bm}
+\RequirePackage{array}
+\RequirePackage{multirow}
+\RequirePackage{tikz}
 \usetikzlibrary{arrows,shapes,fit,calc}
 \usetikzlibrary{patterns,decorations.pathreplacing,decorations.pathmorphing,positioning}
-\usepackage{verbatim}
+\RequirePackage{soul}
+\RequirePackage{environ}
+\RequirePackage{changepage}
 
-\usepackage{soul}
-\usepackage{setspace}
-\usepackage{framed}
-\usepackage{environ}
-\usepackage{changepage}
-
-% NOTE on captions/subfigures in Beamer:
-% Beamer has its own caption handling. If you need subfigures, uncomment subcaption ONLY.
-% \usepackage{subcaption}
-
-% ---------- Wider margins ----------
 \setbeamersize{text margin left=3mm, text margin right=3mm}
 
-% ---------- Fonts (best with XeLaTeX/LuaLaTeX) ----------
-\usepackage{iftex}
+\RequirePackage{iftex}
 \ifPDFTeX
-  % pdfLaTeX fallback
-  \usepackage[T1]{fontenc}
-  \usepackage{lmodern}
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage{lmodern}
 \else
-  % XeLaTeX/LuaLaTeX: clean sans for slides
-  \usepackage{fontspec}
+  \RequirePackage{fontspec}
   \defaultfontfeatures{Ligatures=TeX}
-  % Safe, widely-available on Overleaf:
   \setsansfont{TeX Gyre Heros}
   \setmainfont{TeX Gyre Heros}
   \setmonofont{Inconsolata}
 \fi
 
-% Beamer font choice: sans everywhere; keep math readable
 \usefonttheme{professionalfonts}
 \usefonttheme[sans]{serif}
 
-% ---------- Small math/text helpers ----------
 \newcommand{\sep}{\;|\;}
-\newcommand{\btw}{\text{{\normalfont btw}\;}}
-\newcommand{\conv}{\text{{\normalfont conv}\;}}
 \newcommand{\prob}{\text{{\normalfont Prob}\;}}
-\DeclareMathOperator{\supp}{supp}
 
-\newcommand{\tikzmark}[1]{%
-  \tikz[overlay,remember picture,baseline] \node [anchor=base] (#1) {};}
-
-% ---------- Color palette ----------
 \definecolor{MyBlue}{RGB}{0,91,148}
 \definecolor{MyRed}{RGB}{200,15,62}
 \definecolor{MyGreen}{RGB}{10,120,90}
@@ -73,48 +43,21 @@
 \definecolor{MyDarkBlue}{RGB}{0,71,133}
 \definecolor{BGcolor}{RGB}{255,255,243}
 
-% Optional accent for math/callouts
-\definecolor{theme_mahogany}{rgb}{0.6,0.15,0.0}
-
-% ---------- Safer color macros (work in text and math) ----------
 \newcommand{\cgreen}[1]{\textcolor{MyGreen}{\textbf{#1}}}
 \newcommand{\clgreen}[1]{\textcolor{MyGreen}{#1}}
-\newcommand{\bmgreen}[1]{\textcolor{MyGreen}{\mathbf{#1}}}
-\renewcommand{\bmgreen}[1]{\textcolor{MyGreen}{\bm{#1}}}
+\newcommand{\bmgreen}[1]{\textcolor{MyGreen}{\bm{#1}}}
 
 \newcommand{\cred}[1]{\textcolor{MyRed}{\textbf{#1}}}
 \newcommand{\clred}[1]{\textcolor{MyRed}{#1}}
-\newcommand{\bmred}[1]{\textcolor{MyRed}{\mathbf{#1}}}
-\renewcommand{\bmred}[1]{\textcolor{MyRed}{\bm{#1}}}
+\newcommand{\bmred}[1]{\textcolor{MyRed}{\bm{#1}}}
 
 \newcommand{\cblue}[1]{\textcolor{MyBlue}{\textbf{#1}}}
 \newcommand{\clblue}[1]{\textcolor{MyBlue}{#1}}
-\newcommand{\bmblue}[1]{\textcolor{MyBlue}{\mathbf{#1}}}
-\renewcommand{\bmblue}[1]{\textcolor{MyBlue}{\bm{#1}}}
+\newcommand{\bmblue}[1]{\textcolor{MyBlue}{\bm{#1}}}
 
-
-
-% If you want colored math occasionally:
-\newcommand{\mathcol}[1]{\textcolor{theme_mahogany}{#1}}
-
-% Pandoc compatibility (harmless if unused)
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-
-
-% ---------- Appendix numbering ----------
-\usepackage{appendixnumberbeamer}
-\renewcommand\appendixname{Appendix}
-
-% ---------- Lists: consistent spacing + your symbols ----------
-\usepackage{enumitem}
+\RequirePackage{enumitem}
 
 \setlist[enumerate]{label=\arabic*.}
-
-
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-
 
 \setbeamercolor{itemize item}{fg=theme_red}
 
@@ -139,7 +82,6 @@
   label=\textcolor{theme_red}{\tiny\raisebox{0.5ex}{$\bullet$}},
 }
 
-% ---------- Wide frame env without margins ----------
 \NewEnviron{wideframe}[1][]{%
   \begin{frame}{#1}
     \begin{adjustwidth}{-1.00em}{-1.00em}
@@ -148,10 +90,8 @@
   \end{frame}
 }
 
-% ---------- Theorem / callout boxes ----------
-\usepackage[framemethod=TikZ]{mdframed}
+\RequirePackage[framemethod=TikZ]{mdframed}
 
-% Base style for mdframed boxes (coherent look)
 \mdfdefinestyle{rmBox}{
   innerleftmargin=7.5pt,
   innerrightmargin=7.5pt,
@@ -163,49 +103,51 @@
   skipbelow=6pt,
 }
 
-% Theorem-like box with title
-\newenvironment{theo}[1][]{
+\newenvironment{theo}[1][]
+{
   \mdfsetup{
     style=rmBox,
     linecolor=black,
     backgroundcolor=white,
     frametitleaboveskip=\dimexpr-\ht\strutbox\relax,
     frametitle={
-      \tikz[baseline=(current bounding box.east), outer sep=0pt]
-      \node[
-        rectangle,
-        inner xsep=10pt,
-        anchor=east,
-        fill=white,
-        draw=black,
-        line width=0.6pt
-      ]{\strut #1};
-    }
+        \tikz[baseline=(current bounding box.east),outer sep=0pt]
+        \node[
+          rectangle,
+          inner xsep=10pt,
+          anchor=east,
+          fill=white,
+          draw=black,
+          line width=0.6pt
+        ]{\strut #1};
+      }
   }
   \begin{mdframed}
-}{
+}
+{
   \end{mdframed}
 }
 
-% Teaching callouts
-\newenvironment{keyidea}[1][Key idea]{
-  \begin{mdframed}[style=rmBox, linecolor=MyBlue, backgroundcolor=white]
-  \textbf{\clblue{#1}}
-}{
+\newenvironment{keyidea}[1][Key idea]
+{
+  \begin{mdframed}[style=rmBox,linecolor=MyBlue,backgroundcolor=white]
+    \textbf{\clblue{#1}}
+}
+{
   \end{mdframed}
 }
 
-
-% ---------- Example box with optional title ----------
-\newenvironment{examplebox}[1][Example]{
-  \begin{mdframed}[style=rmBox, linecolor=MyGreen, backgroundcolor=white]
-  \textbf{\clgreen{#1.} }
-}{
+\newenvironment{examplebox}[1][Example]
+{
+  \begin{mdframed}[style=rmBox,linecolor=MyGreen,backgroundcolor=white]
+    \textbf{\clgreen{#1.} }
+}
+{
   \end{mdframed}
 }
 
-% ---------- Remark / note box ----------
-\newenvironment{remarkbox}{
+\newenvironment{remarkbox}
+{
   \begin{mdframed}[
     style=rmBox,
     linecolor=black!40,
@@ -215,31 +157,31 @@
     innerbottommargin=6pt,
   ]
   \itshape
-}{
+}
+{
   \end{mdframed}
 }
 
-
-\newenvironment{warningbox}[1][Common mistake]{
-  \begin{mdframed}[style=rmBox, linecolor=MyRed, backgroundcolor=white]
-  \textbf{\clred{#1}}
-}{
+\newenvironment{warningbox}[1][Common mistake]
+{
+  \begin{mdframed}[style=rmBox,linecolor=MyRed,backgroundcolor=white]
+    \textbf{\clred{#1}}
+}
+{
   \end{mdframed}
 }
 
-
-
-% ---------- Question to class ----------
-\newenvironment{questionbox}{
-  \begin{mdframed}[style=rmBox, linecolor=MyBlue, backgroundcolor=white]
-  \textbf{\cblue{Question: }}
-}{
+\newenvironment{questionbox}
+{
+  \begin{mdframed}[style=rmBox,linecolor=MyBlue,backgroundcolor=white]
+    \textbf{\cblue{Question: }}
+}
+{
   \end{mdframed}
 }
 
-
-% ---------- Inline prompt box (parameterized height) ----------
-\newenvironment{promptbox}[1][1cm]{%
+\newenvironment{promptbox}[1][1cm]
+{%
   \begin{mdframed}[
     style=rmBox,
     linecolor=MyBlue,
@@ -249,25 +191,27 @@
     innerbottommargin=4pt,
   ]
   \vspace{#1}
-}{%
+}
+{%
   \end{mdframed}
 }
 
-% ---------- Definition box ----------
-\newenvironment{dfnbox}{
-  \begin{mdframed}[%
+\newenvironment{dfnbox}
+{
+  \begin{mdframed}[
     style=rmBox,
     linecolor=black,
     backgroundcolor=white,
     linewidth=0.8pt
   ]
   \textbf{Definition. }
-}{
+}
+{
   \end{mdframed}
 }
 
-% ---------- Boxed item for itemize ----------
-\newenvironment{itembox}{
+\newenvironment{itembox}
+{
   \begin{mdframed}[
     style=rmBox,
     linecolor=MyBlue,
@@ -279,48 +223,46 @@
     innertopmargin=8pt,
     innerbottommargin=8pt,
   ]
-}{
+}
+{
   \end{mdframed}
 }
 
-
-
-\newenvironment{definitionbox}{
-  \begin{mdframed}[%
+\newenvironment{definitionbox}
+{
+  \begin{mdframed}[
     style=rmBox,
     linecolor=black,
     backgroundcolor=white,
     linewidth=0.8pt
   ]
   \textbf{Definition. }
-}{
+}
+{
   \end{mdframed}
 }
 
 \NewEnviron{transframe}[1][]{%
   \begin{frame}[plain,noframenumbering]
     \makebox[\textwidth][c]{
-    \begin{tikzpicture}
-      % set up the entire slide as the canvas
-      \useasboundingbox (0,0) rectangle(\the\paperwidth,\the\paperheight);
-      \node[
-        fill = MyDarkBlue,
-        text width = \paperwidth-3ex,
-        inner sep = 2ex,
-        align = center,
-      ] at (0.5\paperwidth, 0.5\paperheight) {\color{white}\Large {\sc \BODY} };
+      \begin{tikzpicture}
+        \useasboundingbox (0,0) rectangle(\the\paperwidth,\the\paperheight);
+        \node[
+          fill = MyDarkBlue,
+          text width = \paperwidth-3ex,
+          inner sep = 2ex,
+          align = center,
+        ] at (0.5\paperwidth, 0.5\paperheight) {\color{white}\Large {\normalfont\scshape \BODY} };
 
-    \end{tikzpicture}
-  }
+      \end{tikzpicture}
+    }
   \end{frame}
 }
 
-% ---------- Background + frame titles ----------
 \setbeamercolor{background canvas}{fg=black, bg=BGcolor}
 \setbeamertemplate{headline}{}
 \setbeamercolor{frametitle}{fg=black, bg=white}
 
-% Frametime look (yours, lightly tightened)
 \setbeamertemplate{frametitle}{
   \vskip-2pt
   \makebox[\textwidth][c]{%
@@ -328,40 +270,38 @@
       \node (ft) [
         anchor=north west,
         inner sep=1.3ex,
-      ] {\color{black}{\sc \large \insertframetitle}};
+      ] {\color{black}{\normalfont\scshape \large \insertframetitle}};
     \end{tikzpicture}
   }
   \vskip-7.5pt
 }
 
-% ---------- Title page (yours, unchanged) ----------
 \setbeamertemplate{title page}{
   \makebox[\textwidth][c]{
     \begin{tikzpicture}
       \useasboundingbox (0,0) rectangle(\the\paperwidth,\the\paperheight);
 
       \fill[color=MyDarkBlue] (0,\the\paperheight)
-        rectangle(\the\paperwidth,\the\paperheight*0.4);
+      rectangle(\the\paperwidth,\the\paperheight*0.4);
 
       \node[above, text width=\textwidth, align=center]
-        at (0.5\paperwidth, 0.45\paperheight) {
-          \color{white}\Large{\sc \inserttitle}\par\vspace{0.5cm}
-          \normalsize{\sc \insertsubtitle}
+      at (0.5\paperwidth, 0.45\paperheight) {
+        \color{white}\Large{\normalfont\scshape \inserttitle}\par\vspace{0.5cm}
+        \normalsize{\normalfont\scshape \insertsubtitle}
       };
 
       \node at (0.5\paperwidth, 0.3\paperheight)
-        {\color{black}\normalsize{\sc \insertauthor}};
+      {\color{black}\normalsize{\normalfont\scshape \insertauthor}};
 
       \node at (0.5\paperwidth, 0.2375\paperheight)
-        {\color{black}\footnotesize{\sc \insertinstitute}};
+      {\color{black}\footnotesize{\normalfont\scshape \insertinstitute}};
 
       \node[above] at(0.5\paperwidth,0.1\paperheight)
-        {\color{black}\footnotesize{\sc \insertdate}};
+      {\color{black}\footnotesize{\normalfont\scshape \insertdate}};
     \end{tikzpicture}
   }
 }
 
-% ---------- Section page (yours, unchanged) ----------
 \setbeamertemplate{section page}{
   \makebox[\textwidth][c]{
     \begin{tikzpicture}
@@ -372,21 +312,8 @@
         inner sep=2ex,
         align=center
       ] at (0.5\paperwidth, 0.5\paperheight) {
-        \color{white}\Large {\sc \insertsection}
+        \color{white}\Large {\normalfont\scshape \insertsection}
       };
     \end{tikzpicture}
   }
 }
-
-% Optional: auto-insert section title slides
-% Uncomment if you want them:
-% \AtBeginSection{\frame{\sectionpage}}
-
-% ---------- (Optional) footer: frame numbers only ----------
-% Clean, non-distracting; uncomment if you want it.
-% \setbeamertemplate{footline}{
-%   \hfill\usebeamerfont{page number in head/foot}
-%   \usebeamercolor[fg]{page number in head/foot}
-%   \insertframenumber/\inserttotalframenumber\hspace{1em}\vspace{0.3em}
-% }
-% \setbeamertemplate{navigation symbols}{}
