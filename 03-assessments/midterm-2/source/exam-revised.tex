@@ -1,0 +1,400 @@
+\documentclass[12pt, fleqn]{article}
+
+% Fonts, margins, language
+\usepackage[english]{babel} 
+\usepackage{amsmath, amsfonts, amssymb}
+\usepackage[utf8]{inputenc} 
+\usepackage[left=2cm, right=2cm, top=1.75cm, bottom=1.75cm]{geometry}
+% Alternative script fonts (\mathscr{}):
+% \usepackage[mathscr]{euscript}
+% \usepackage{mathrsfs}
+\usepackage{graphicx} % Insert pdf and png files
+
+% Indentation
+\usepackage{indentfirst} % First paragraph indent
+\setlength\parindent{0pt} % Indentation throughout the document
+\newcommand{\sep}[0]{ \; |\; }
+% New commands
+\def \eps{\varepsilon}
+\def \P{\mathbb{P}}
+\def \E{\mathbb{E}}
+\def \V{\mathbb{V}}
+\def \Cov{\mathbb{C}\text{ov}}
+\def \Rbb{\mathbb{R}}
+
+\newcommand{\intl}{\int\limits}
+\newcommand{\iintl}{\iint\limits}
+\newcommand{\better}{\succcurlyeq}
+\newcommand{\worse}{\preccurlyeq}
+\usepackage{accents}
+\newcommand{\ubar}[1]{\underaccent{\bar}{#1}}
+
+% Theorems and proofs
+\usepackage{amsthm} 
+% renewcommand\qedsumbol{$\blacksquare$}, or QED
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{problem}{Problem}
+\newtheorem{example}{Example}[section]
+% \theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corrolary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}{Proposition}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+\newtheorem{claim}{Claim}[section]
+
+
+% Colors
+\usepackage{color}
+\usepackage[usenames, dvipsnames, svgnames, table, rgb]{xcolor}
+
+% Tables
+\usepackage{caption}
+\usepackage[justification=centering]{caption}
+\usepackage{float}
+\usepackage{multicol}
+\usepackage{longtable} 
+\usepackage{multirow} 
+\captionsetup{
+    font={footnotesize},
+    labelfont={bf,sf},
+    singlelinecheck=false,
+    format=plain,
+    labelsep=period,
+}
+
+\newcommand{\prob}{\text{{\normalfont Prob}\;}}
+
+\usepackage{subfigure}
+% References
+\usepackage{hyperref}
+\hypersetup{
+colorlinks = true,
+linkcolor = MidnightBlue,
+urlcolor = [rgb]{0,0,0.4},
+citecolor = NavyBlue
+}
+
+\usepackage{enumitem, soul}
+
+% Tikz
+\usepackage{tikz}
+\usetikzlibrary{intersections}
+\usetikzlibrary{arrows}
+\usetikzlibrary{patterns}
+
+\usepackage{parskip}
+
+\usepackage{../../../shared/econ4230-article}
+
+\begin{document}
+
+\begin{center}\Large
+  {\sc ECON 4230 / PSCI 3400 Midterm 2} \\
+  \large Thursday, March 5, 2026
+\end{center}
+
+~\\~\\
+
+{\sc instructions}:
+\begin{itemize}
+    \item You have 75 minutes to complete this exam.
+    \item Partial credit will be awarded, so please show your work.
+    \item You may use a one-page handwritten cheat sheet.
+\end{itemize}
+
+{\sc good luck!}
+
+~\\[3cm]
+
+{\sc name}:
+
+\clearpage
+
+
+
+
+\textbf{Problem 1 (Learning and Decisions)} (50 points)
+
+A recruiter wants to hire a candidate who is good enough for the job. The candidate could be good ($\mathbf{G}$) or bad ($\mathbf{B}$) for the job. The recruiter does not observe whether the candidate is good or bad. The recruiter's prior belief is $\prob(\mathbf{G}) = 0.5$ and $\prob(\mathbf{B}) = 0.5$.
+
+
+The recruiter observes a signal about the quality of the candidate. Specifically, there are two \ul{signal values}, $HIGH$ and $LOW$. The signal value is correlated with the quality of the candidate as follows:
+\begin{align*}
+    \prob(HIGH \sep \mathbf{G}) = 0.8, \quad \prob(LOW \sep \mathbf{G}) = 0.2, \\
+    \prob(HIGH \sep \mathbf{B}) = 0.4, \quad \prob(LOW \sep \mathbf{B}) = 0.6.
+\end{align*}
+
+
+The recruiter decides whether to {\it hire} or {\it pass} based on her posterior belief after observing the signal. Specifically, her decision rule when she receives signal $s \in \{ HIGH, LOW \}$ is:
+\begin{align*}
+    \textit{hire } \text{ if } \prob(\mathbf{G} \sep s) > q, \\
+    \textit{pass } \text{ if } \prob(\mathbf{G} \sep s) \leq q,
+\end{align*}
+and the recruiter is {\it indifferent} (in which case she passes) if $\prob(\mathbf{G} \sep s) = q$.
+
+{\it For each of your answers, show your calculations and explain how you obtained the answer.}
+
+\vspace{1cm}
+
+
+
+
+\begin{enumerate}[label=(\Alph*),start=1]
+    \item (8 pts) Calculate the following posterior beliefs of the recruiter:
+    \begin{align*}
+        \prob(\mathbf{G} \sep HIGH) = 
+    \end{align*}
+\vspace{3.5cm}
+    \begin{align*}
+        \prob(\mathbf{G} \sep LOW) = 
+    \end{align*}
+\vspace{2cm}
+\end{enumerate}
+
+\clearpage
+
+\noindent\fbox{%
+    \parbox{\textwidth}{%
+        \textbf{Part I: $q = 0.3$ (lenient recruiter)}
+    }%
+}
+
+\begin{enumerate}[label=(\Alph*),start=2]
+
+\item (3 pts) Which decision does the recruiter take depending on the signal she receives?
+    \begin{align*}
+        \text{If the signal is } HIGH \text{, the recruiter } \underline{\hspace{3cm}}
+    \end{align*}
+\vspace{2cm}
+    \begin{align*}
+        \text{If the signal is } LOW \text{, the recruiter } \underline{\hspace{3cm}}
+    \end{align*}
+\vspace{2cm}
+
+\item (3 pts) Calculate the probability that the recruiter hires a good candidate:
+\begin{align*}
+    \prob(\textit{hire} \sep \mathbf{G}) = 
+\end{align*}
+\vspace{2cm}
+
+\item (3 pts) Calculate the probability that the recruiter passes on a bad candidate:
+\begin{align*}
+    \prob(\textit{pass} \sep \mathbf{B}) = 
+\end{align*}
+\vspace{2cm}
+
+\item (5 pts) Calculate the total probability that the recruiter makes a correct decision. A correct decision is hiring a good candidate or passing on a bad one.
+\begin{align*}
+    \prob(\textit{correct decision}) = 
+\end{align*}
+\vspace{2cm}
+
+\end{enumerate}
+
+\clearpage
+\noindent\fbox{%
+    \parbox{\textwidth}{%
+        \textbf{Part II: $q = 0.75$ (strict recruiter)}
+    }%
+}
+
+
+
+\begin{enumerate}[label=(\Alph*),start=6]
+
+\item (3 pts) Which decision does the recruiter take depending on the signal she receives?
+    \begin{align*}
+        \text{If the signal is } HIGH \text{, the recruiter } \underline{\hspace{3cm}}
+    \end{align*}
+\vspace{2cm}
+    \begin{align*}
+        \text{If the signal is } LOW \text{, the recruiter } \underline{\hspace{3cm}}
+    \end{align*}
+\vspace{2cm}
+
+\item (3 pts) Calculate the probability that the recruiter hires a good candidate:
+\begin{align*}
+    \prob(\textit{hire} \sep \mathbf{G}) = 
+\end{align*}
+\vspace{2cm}
+
+\item (3 pts) Calculate the probability that the recruiter passes on a bad candidate:
+\begin{align*}
+    \prob(\textit{pass} \sep \mathbf{B}) = 
+\end{align*}
+\vspace{2cm}
+
+\item (5 pts) Calculate the total probability that the recruiter makes a correct decision. A correct decision is hiring a good candidate or passing on a bad one.
+\begin{align*}
+    \prob(\textit{correct decision}) = 
+\end{align*}
+\vspace{2cm}
+
+\end{enumerate}
+
+\clearpage
+\noindent\fbox{%
+    \parbox{\textwidth}{%
+        \textbf{Part III: Analysis of the Decision Threshold $q$}
+    }%
+}
+
+\begin{enumerate}[label=(\Alph*),start=10]
+    \item (6 pts) Using your calculations in parts (C)--(E) and (G)--(I), explain how the change in the recruiter's strictness shifted her overall probability of a correct decision.
+
+    \vspace{6cm}
+
+\item (3 pts) Determine the specific value $q^*$ for which the recruiter is \ul{indifferent} between hiring and passing after receiving a $HIGH$ signal. 
+
+    \vspace{6cm}
+
+    \item (5 pts) Suppose the recruiter's threshold $q$ is strictly greater than the $q^*$ you found in part (K). For that $q$, what is the total probability that the recruiter makes a correct decision? 
+    
+    \vspace{6cm}
+\end{enumerate}
+
+
+\clearpage
+
+
+
+
+\textbf{Problem 2 (Electoral Competition)} (50 points)
+
+\paragraph{Players}: Candidates A and B
+
+\paragraph{Actions}: candidate $i \in \{ A,B \}$ chooses policy $x_i \in \mathbb{R}$
+
+\paragraph{Voters}: there are four voters with bliss points $v_1 = -1$, $v_2 = -0.5$, $v_3 = 0.5$, $v_4 = 1$. Voters have symmetric single-peaked preferences: each voter votes for the candidate whose policy is closest; if candidates’ policies are equidistant from the voter's bliss point, then the voter gives $0.5$ of her vote to each candidate.
+
+{\it Example}: if $x_A = 0$ and $x_B = -1$, then $A$ gets $2.5$ votes and $B$ gets $1.5$ votes:
+
+\begin{center}
+\begin{tikzpicture}[x=\textwidth/3]
+    % Main Number Line
+    \draw[thick, <->] (-1.5, 0) -- (1.5, 0);
+    
+    % Voter Ticks (The actual physical markers on the line)
+    \foreach \x in {-1, -0.5, 0.5, 1}
+        \draw[thick] (\x, 0.1) -- (\x, -0.1);
+
+    % Candidates (Offset ABOVE the line)
+    % Using a "pin" style or just a raised dot
+    \fill (-1, 0.2) circle (3pt) node[above=3pt] {$x_B = -1$};
+    \draw[thin] (-1, 0.2) -- (-1, 0); % Lead line to the coordinate
+    
+    \fill (0, 0.2) circle (3pt) node[above=3pt] {$x_A = 0$};
+    \draw[thin] (0, 0.2) -- (0, 0); % Lead line to the coordinate
+
+    % Voters (Below the line)
+    % Level 1: Labels
+    \node[below=8pt] at (-1, 0)   {$v_1 = -1$};
+    \node[below=8pt] at (-0.5, 0) {$v_2 = -0.5$};
+    \node[below=8pt] at (0.5, 0)  {$v_3 = 0.5$};
+    \node[below=8pt] at (1, 0)    {$v_4 = 1$};
+    
+    % Level 2: Vote counts (Further down to prevent crowding)
+    \node[below=22pt] at (-1, 0)   {\small votes $B$};
+    \node[below=22pt] at (-0.5, 0) {\small $0.5$ vote to each};
+    \node[below=22pt] at (0.5, 0)  {\small votes $A$};
+    \node[below=22pt] at (1, 0)    {\small votes $A$};
+\end{tikzpicture}
+\end{center}
+
+
+\paragraph{Electoral Outcome and Payoffs}: 
+\begin{itemize}
+    \item If $A$ receives strictly more than $2$ votes (e.g., 2.5, 3 or 4), $A$ wins and payoffs are $(1,0)$.
+    \item If the vote is split 2--2, then there is a tie; payoffs are $(0.5,0.5)$.
+    \item If $A$ receives strictly fewer than $2$ votes, $A$ loses, $B$ wins, and payoffs are $(0,1)$.
+\end{itemize}
+
+
+\begin{enumerate}[label=(\Alph*),start=1,itemsep=4cm]
+\item Calculate $A$’s best response for each of the following $x_B$. 
+
+{\it Hint: for each $x_B$ given below, identify whether it is possible for $A$ to win. If $A$ can win, then her best response is \ul{all} the policies for which she wins. If $A$ cannot win, then $A$'s best response is \ul{all} the policies for which there is a tie.}
+\begin{enumerate}[label=(\alph*),start=1,itemsep=4cm]
+    \item (4 pts) If $x_B = -1$, then A’s best response is …
+    \item (3 pts) If $x_B = -0.5$, then A’s best response is …
+    \clearpage
+    \item (3 pts) If $x_B = 0$, then A’s best response is …
+\end{enumerate}
+
+\item For each action profile below:
+\begin{itemize}
+    \item Identify the electoral outcome and write down the candidates' payoffs.
+    \item Identify whether it is a Nash equilibrium. {\it If your answer is YES, you need to verify that neither candidate has a profitable deviation. If your answer is NO, you need to provide a specific deviation for one of the players that results in a strictly higher payoff.}
+\end{itemize}
+
+\begin{enumerate}[label=(\alph*),start=1,itemsep=5cm]
+    \item (4 pts) $x_A = -0.5$ and $x_B = -1$
+    \item (4 pts) $x_A = 0.5$ and $x_B = -0.5$ 
+    \item (4 pts) $x_A = -1$ and $x_B = 1$ 
+
+\end{enumerate}
+
+
+\end{enumerate}
+
+\clearpage
+PART II  --- the model of electoral competition is the same as above, except:
+\paragraph{Electoral Outcome and Payoffs}: 
+\begin{itemize}
+    \item If $B$ receives $3$ or more votes (e.g., 3, 3.5, or 4), $B$ wins and payoffs are $(0,1)$.
+    \item In \ul{all other cases}, $A$ wins and payoffs are $(1,0)$.
+\end{itemize}
+
+\begin{enumerate}[label=(\Alph*),start=3,itemsep=4.3cm]
+
+\item Calculate $A$’s best response for each of the following $x_B$. 
+
+\begin{enumerate}[label=(\alph*),start=1,itemsep=4.3cm]
+    \item (3 pts) If $x_B = 0$, then A’s best response is …
+    \item (3 pts) If $x_B = 0.5$, then A’s best response is …
+\end{enumerate}
+
+\item Calculate $B$’s best response for each of the following $x_A$. 
+\begin{enumerate}[label=(\alph*),start=1,itemsep=4.3cm]
+    \item (3 pts) If $x_A = -1$, then B’s best response is …
+    \item (4 pts) If $x_A = 0$, then B’s best response is …
+\end{enumerate}
+
+\item For each action profile below:
+\begin{itemize}
+    \item Identify the electoral outcome and write down the candidates' payoffs.
+    \item Identify whether it is a Nash equilibrium. {\it If your answer is YES, you need to verify that neither candidate has a profitable deviation. If your answer is NO, you need to provide a specific deviation for one of the players that results in a strictly higher payoff.}
+\end{itemize}
+
+\begin{enumerate}[label=(\alph*),start=1,itemsep=6cm]
+    \item (5 pts) $x_A = -0.5$ and $x_B = -1$
+    \item (5 pts) $x_A = 0.5$ and $x_B = -0.5$ 
+    \item (5 pts) $x_A = -1$ and $x_B = 1$ 
+
+\end{enumerate}
+
+
+\end{enumerate}
+
+
+
+
+
+\clearpage
+
+
+
+
+
+
+\center{{\sc scratch paper}}
+
+
+\clearpage 
+\center{{\sc scratch paper}}
+
+
+\end{document}

@@ -1,0 +1,196 @@
+\documentclass{beamer}
+
+\usepackage{econ4230-lectures}
+
+\title{Political Persuasion}
+\author{Maria “Masha” Titova}
+\date{Spring 2026}
+
+\begin{document}
+
+% ============================================================
+% Title
+% ============================================================
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+
+% ============================================================
+% Bridge from Lecture 15
+% ============================================================
+
+\begin{frame}{Where We Left Off}
+  \begin{itemize}\setlength\itemsep{0.45cm}
+    \item We studied elections as information aggregation devices
+      \begin{itemize}
+        \item Signals came from \textbf{nature}: each juror received a noisy but
+              unmanipulated draw correlated with the true state
+        \item The question was how to aggregate those signals into a decision
+      \end{itemize}
+    \item Now: the information channel is controlled by a
+          \textbf{strategic actor with his own agenda}
+      \begin{itemize}
+        \item A politician \textit{chooses} what to reveal about himself
+        \item He wants to win --- not to inform
+      \end{itemize}
+  \end{itemize}
+
+  \vspace{0.4cm}
+  \begin{remarkbox}
+    When the sender of information is strategic, the receiver
+    must think not just about \textit{what} was said,
+    but \textit{why} it was said --- and what was left unsaid.
+  \end{remarkbox}
+\end{frame}
+
+
+% ============================================================
+% Real-world motivation
+% ============================================================
+
+\begin{frame}{Political Persuasion in Practice}
+  \begin{itemize}\setlength\itemsep{0.5cm}
+    \item \textbf{1960 --- Kennedy's ``blue bomb''}: two million pamphlets on civil rights
+          distributed privately across African American churches
+    \item \textbf{2004 --- Bush direct mail}: traditional family values messaging
+          sent specifically to evangelical Christians
+    \item \textbf{2016 --- Cambridge Analytica}: micro-targeted ads for the Brexit
+          referendum and the Trump campaign
+  \end{itemize}
+  \vspace{0.3cm}
+  \begin{remarkbox}\centering
+    Today: one voter. After that: targeted advertising.
+  \end{remarkbox}
+\end{frame}
+
+
+% ============================================================
+% PART I: Model Setup
+% ============================================================
+
+\begin{transframe}
+  The Model
+\end{transframe}
+
+
+% ============================================================
+% Players
+% ============================================================
+
+\begin{frame}{Timeline and Players}
+  \begin{itemize}\setlength\itemsep{0.4cm}
+    \item \textbf{Challenger}: knows his policy $x \in [-1,1]$;
+          sends a message to the voter; wants to win
+    \item \textbf{Voter}: does not know $x$;
+          chooses to \textbf{approve} or \textbf{reject} challenger
+    \item Challenger gets payoff $1$ if approved, $0$ if rejected
+  \end{itemize}
+
+  \vspace{0.35cm}
+  \centering
+  \begin{tikzpicture}[
+      box/.style={draw, rounded corners=3pt, fill=MyBlue!12,
+                  text width=2.3cm, align=center, minimum height=0.85cm,
+                  font=\small\bfseries},
+      arr/.style={->, thick, MyDarkBlue}
+    ]
+    \node[box] (a) at (0,0)   {Challenger\\ learns $x$};
+    \node[box] (b) at (3.3,0) {Challenger\\ sends a\\ message};
+    \node[box] (c) at (6.6,0) {Voter\\ approves\\ or rejects};
+    \draw[arr] (a) -- (b);
+    \draw[arr] (b) -- (c);
+  \end{tikzpicture}
+
+  \vspace{0.35cm}
+  \begin{remarkbox}\centering
+    If voter rejects, incumbent wins; his \ul{status quo} policy~$0$. \\
+    Incumbent is \ul{not} a strategic player.
+  \end{remarkbox}
+\end{frame}
+
+
+% ============================================================
+% Prior Information
+% ============================================================
+
+\begin{frame}{Prior Information}
+  \begin{itemize}\setlength\itemsep{0.5cm}
+    \item Challenger's policy $x$ is the \ul{state of the world} (from the voter's point of view)
+    \begin{itemize}
+      \item There is {\bf informational asymmetry}: challenger knows his policy and voter does not
+    \end{itemize}
+    \item Voter's prior belief is $x \sim U[-1,1]$
+  \end{itemize}
+\end{frame}
+
+
+% ============================================================
+% Voter's Preferences
+% ============================================================
+
+\begin{frame}{Voter's Preferences}
+  \begin{itemize}\setlength\itemsep{0.5cm}
+    \item Voter has \textbf{bliss point} $v \in [-1,1]$
+    \item Voter's payoffs:
+      \[
+        u_v(\text{approve},\, x) = -|v - x|,
+        \qquad
+        u_v(\text{reject}) = -|v|
+      \]
+    \item \textbf{Net payoff from approval}:
+      \[
+        -|v-x| - (-|v|) = |v| - |v-x|
+      \]
+  \end{itemize}
+  \vspace{3cm}
+\end{frame}
+
+
+% ============================================================
+% Communication
+% ============================================================
+
+\begin{frame}{Communication}
+  \begin{itemize}\setlength\itemsep{0.45cm}
+    \item Knowing $x$, the challenger sends a \textbf{message} to the voter
+    \item A message $m$ is a \textbf{subset of $[-1,1]$ that contains $x$}
+      \begin{itemize}
+        \item Challenger can be vague, but cannot lie \ul{by commission}
+      \end{itemize}
+    \item Examples:
+      \begin{itemize}\setlength\itemsep{1cm}
+        \item $m = [-1/2,\; 0]$
+        \item $m = [-1/4,\; 1/4]$
+        \item $m = [-1,\; 1]$
+      \end{itemize}
+  \end{itemize}
+  \vspace{1cm}
+\end{frame}
+
+
+% ============================================================
+% Persuasion / Objective
+% ============================================================
+
+\begin{frame}{Persuasion}
+  \begin{itemize}\setlength\itemsep{0.45cm}
+    \item We are interested in the \textbf{limits to persuasion}:
+          how does the challenger maximize his probability of approval?
+  \end{itemize}
+
+  \vspace{0.5cm}
+  \begin{itemize}
+    \item Check the assumptions -- can you think of other applications?
+      \begin{itemize}\setlength\itemsep{0.2cm}
+        \item Sender is informed, receiver is not
+        \item Sender's payoff depends only on the receiver's \textit{action},\\
+              not on the state of the world
+        \item Receiver chooses between two actions
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+
+\end{document}

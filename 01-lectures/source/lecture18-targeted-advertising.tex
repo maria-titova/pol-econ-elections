@@ -1,0 +1,157 @@
+\documentclass{beamer}
+
+\usepackage{econ4230-lectures}
+
+\title{Targeted Advertising}
+\author{Maria “Masha” Titova}
+\date{Spring 2026}
+
+\begin{document}
+
+% ============================================================
+% Title
+% ============================================================
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+
+% ============================================================
+% Bridge from Lecture 17
+% ============================================================
+
+\begin{frame}{Where We Left Off}
+  \begin{itemize}\setlength\itemsep{0.45cm}
+    \item One challenger, one voter with bliss point $v$
+    \item Challenger sends message $m$ such that $x \in m$ --- cannot lie by commission,
+          can lie by \textbf{omission}
+    \item Optimal strategy: \textbf{strategic vagueness}
+
+    \vspace{2cm}
+
+  \end{itemize}
+
+  \vspace{0.4cm}
+  \begin{remarkbox}
+    Today: one challenger, \textbf{two voters} with \textit{different} bliss points.
+
+    The challenger can send a \textbf{different} message to each.
+
+    This is \textbf{targeted advertising}.
+  \end{remarkbox}
+\end{frame}
+
+
+% ============================================================
+% Model Setup
+% ============================================================
+
+\begin{frame}{Model Setup}
+  \begin{itemize}\setlength\itemsep{0.45cm}
+    \item Players:
+      \begin{itemize}\setlength\itemsep{0.2cm}
+        \item \textbf{challenger} (sender)
+        \item \textbf{2 voters} (receivers)
+      \end{itemize}
+    \item Uncertainty:
+      \begin{itemize}
+        \item Unknown \textit{state of the world}: challenger's policy (as before)
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+
+% ============================================================
+% Prior Information
+% ============================================================
+
+\begin{frame}{Prior Information}
+  \begin{itemize}\setlength\itemsep{0.45cm}
+    \item Incumbent's status quo policy is $0$ $\leftarrow$ fixed and known
+    \item Challenger's policy is $x \in [-1,1]$
+      \begin{itemize}\setlength\itemsep{0.2cm}
+        \item Known only to him
+        \item Voters have uncertainty; prior belief is $x \sim U[-1,1]$
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+
+% ============================================================
+% Preferences
+% ============================================================
+
+\begin{frame}{Preferences}
+  \begin{itemize}\setlength\itemsep{0.45cm}
+    \item 2 voters, $L < 0$ and $R > 0$ (previously just one voter $v$)
+    \item Voters' net payoff from approving:
+      \begin{itemize}\setlength\itemsep{0.2cm}
+        \item $f_L(x) = |L| - |L-x|$
+        \item $f_R(x) = |R| - |R-x|$
+      \end{itemize}
+    \item Challenger gets $1$ if both $L$ and $R$ approve;
+          challenger gets $0$ otherwise
+    \item {\bf targeted advertising}: challenger sends messages $m_L$ and $m_R$
+    \begin{itemize}
+      \item $m_L$ and $m_R$ must contain challenger's actual policy like before
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+
+
+% ============================================================
+% Unbeatable Incumbent
+% ============================================================
+
+\begin{frame}{Unbeatable Incumbent}
+
+  \vspace{8cm}
+
+\end{frame}
+
+
+% ============================================================
+% Persuading 2 Voters
+% ============================================================
+
+\begin{frame}{Persuading 2 Voters}
+
+  \vspace{8cm}
+
+\end{frame}
+
+
+% ============================================================
+% Optimal Targeted Advertising
+% ============================================================
+
+\begin{frame}{Optimal Targeted Advertising}
+
+  \vspace{8cm}
+
+\end{frame}
+
+
+% ============================================================
+% Conclusion
+% ============================================================
+
+\begin{frame}{Takeaways}
+  \begin{itemize}\setlength\itemsep{0.5cm}
+    \item A challenger can appeal to a left voter and a right voter
+          \textbf{at the same time} --- by sending each a different message
+    \item This is only possible because voters \textbf{do not compare notes}:
+          each sees only her own message
+  \end{itemize}
+
+  \vspace{0.35cm}
+  \begin{remarkbox}
+    Kennedy's ``blue bomb,'' Bush's evangelical mailers, Cambridge Analytica ---
+    all exploit the same logic: voters with different bliss points
+    each receive a message tailored to make \emph{them} approve.
+  \end{remarkbox}
+\end{frame}
+
+
+\end{document}

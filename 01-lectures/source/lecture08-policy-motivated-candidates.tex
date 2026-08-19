@@ -1,0 +1,201 @@
+\documentclass[aspectratio=169]{beamer}
+
+% Your edited header (theme, colors, lists, title page, etc.)
+\usepackage{econ4230-lectures}
+
+% Metadata from YAML
+\title{Models of Electoral Competition}
+\author{Maria “Masha” Titova}
+\date{Spring 2026}
+
+\begin{document}
+
+
+% ============================================================
+% Models of Electoral Competition
+% ============================================================
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+
+
+% ============================================================
+% Version 2: Policy-Motivated Candidates
+% ============================================================
+
+\section{Second Model: Policy-Motivated Candidates}
+
+\begin{transframe}
+    Second Model: Policy-Motivated Candidates
+\end{transframe}
+
+\begin{frame}{Second Model: Everything but Payoffs}
+    \begin{itemize}
+    \item[] \textbf{Players}: two candidates, $\{ D,R \}$
+
+    \vspace{0.2em}
+
+    \item[] \textbf{Actions}: candidate $i \in \{ D,R \}$ chooses a policy $x_i \in \mathbb{R}$
+
+    \vspace{0.3em}
+
+    \item[] \textbf{Electoral outcome}:
+    \begin{itemize}
+        \item Voters have symmetric single-peaked preferences
+        \item Electorate is $\{ v_1, \ldots, v_N \}$, $N$ is odd
+        \item Winner is determined via \ul{simple majority}
+    \end{itemize}
+    \end{itemize}
+    
+\vspace{0.5cm}
+
+\begin{remarkbox}
+    \centering This part is exactly the same as in the first model, except we renamed the candidates
+\end{remarkbox}
+    
+\end{frame}
+
+\begin{frame}{Policy-Motivated Candidates}
+    \begin{itemize}
+        \item[]
+    \begin{itembox}
+        \textbf{Payoffs}: a \ul{policy-motivated candidate} cares about the implemented policy
+\[
+u_i(x_D,x_R) =
+\begin{cases}
+- |x_D - z_i| & \text{if } D \text{ wins} \\[0.6em]
+
+- |x_R - z_i| & \text{if } R \text{ wins} \\[0.6em]
+
+- \dfrac{1}{2}|x_D - z_i| 
+- \dfrac{1}{2}|x_R - z_i| 
+& \text{if there is a tie}
+\end{cases}
+\]
+    \end{itembox}
+    \end{itemize}
+
+\vspace{2.5em}
+
+\begin{remarkbox}
+\begin{itemize}
+    \item[] Candidate $i$ has a bliss point $z_i$ and wants the winning policy to be closest to it.
+    \item[] We assume that $\bmblue{z_D} < \bmgreen{v^M} < \bmred{z_R}$ ($D$ is the "left" candidate).
+\end{itemize}
+\end{remarkbox}
+
+\end{frame}
+
+\begin{frame}{Second Model: Electoral Outcome}
+    \begin{itemize}
+        \item Electoral outcomes are determined exactly as before:
+        \vspace{1em}
+\[
+\begin{array}{rcl}
+\text{D wins} 
+& \Longleftrightarrow &
+|x_D - \bmgreen{v^M}| < |x_R - \bmgreen{v^M}| \\[0.6em]
+
+\text{Tie} 
+& \Longleftrightarrow &
+|x_D - \bmgreen{v^M}| = |x_R - \bmgreen{v^M}| \\[0.6em]
+
+\text{R wins} 
+& \Longleftrightarrow &
+|x_D - \bmgreen{v^M}| > |x_R - \bmgreen{v^M}|
+\end{array}
+\]
+
+        \item What changes is how candidates \ul{evaluate} these outcomes
+    \end{itemize}
+
+\vspace{1.6em}
+
+\begin{warningbox}[Warning:]
+Even though electoral outcomes depend only on distance to the median voter,
+candidate incentives now depend on \ul{candidates' own bliss points}.
+\end{warningbox}
+
+\end{frame}
+
+
+\begin{frame}{Exercise: Electoral Outcome and Implemented Policy}
+
+\end{frame}
+
+
+
+\begin{frame}{Second Model: Best Responses}
+    \begin{itemize}
+        \item Fix $x_R$ --- what is $D$'s best response?
+        \vspace{15em}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Second Model: Nash Equilibria}
+        \begin{itemize}
+            \item Chosen positions are $x_D < \bmgreen{v^M} < x_R$
+        \vspace{3.5em}
+            \item Chosen positions are $x_D = \bmgreen{v^M} < x_R$
+        \vspace{3.5em}
+            \item Chosen positions are $x_D = \bmgreen{v^M} = x_R$
+        \vspace{3.5em}
+    \end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{Second Model: Intuition}
+
+\begin{itemize}\setlength\itemsep{1.1em}
+
+    \item Candidates are \ul{purely policy-motivated}
+    \begin{itemize}
+        \item They do not directly value holding office
+        \item They only care about the implemented policy
+    \end{itemize}
+
+    \item The only way to influence policy is to \ul{win the election}
+
+    \item Winning under simple majority requires locating at the \ul{median voter’s bliss point}
+
+\end{itemize}
+
+\vspace{0.5cm}
+
+\begin{center}
+    The model with {\bf policy-motivated candidates} also predicts {\bf full convergence.}
+\end{center}
+
+\end{frame}
+
+\begin{wideframe}[Non-Convergence IRL]
+\begin{itemize}\setlength\itemsep{0.75em} 
+
+    \item US: The "Policy Gap" on Healthcare and Climate (2010s) 
+    \begin{itemize} 
+    \item D ←: "Medicare for All"; student debt cancellation; Green New Deal; federal marijuana legalization; minimum wage; tax the billionaires
+    \item R →: immigration, withdrawal from climate pacts, no more free trade
+    \end{itemize}
+
+    \item UK in 2015--2019
+    \begin{itemize}
+        \item Conservatives $\rightarrow$: hard Brexit (bye bye EU), slash immigration, Human Rights Act $\to$ British Bill of Rights (what?), more power to the police \& longer sentences
+        \item Labour $\leftarrow$: let's nationalize everything (rail, mail, water, energy), tax the rich, welfare
+    \end{itemize}
+
+    \item France since 2022
+    \begin{itemize}
+        \item LFI $\leftarrow$: repeal of pension reforms, massive increase to minimum wage, tax the rich
+        \item RN (Le Pen) $\rightarrow$: national preference for French people, Frexit, mass deportations 
+    \end{itemize}
+\end{itemize}
+
+\end{wideframe}
+
+
+
+
+\end{document}

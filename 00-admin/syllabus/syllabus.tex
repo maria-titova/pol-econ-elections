@@ -1,0 +1,463 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{4pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage{longtable,booktabs,array}
+\usepackage{multirow}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\ifLuaTeX
+  \usepackage{luacolor}
+  \usepackage[soul]{lua-ul}
+\else
+  \usepackage{soul}
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={ECON 4230 / PSCI 3400: Political Economy of Elections},
+  pdfauthor={Maria “Masha” Titova},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{ECON 4230 / PSCI 3400: Political Economy of Elections}
+\author{Maria “Masha” Titova}
+\date{Vanderbilt University, Spring 2026}
+
+\usepackage{../../shared/econ4230-article}
+\usepackage{needspace}
+\let\econsection\section
+\renewcommand{\section}{\Needspace{6\baselineskip}\econsection}
+\let\econsubsection\subsection
+\renewcommand{\subsection}{\Needspace{5\baselineskip}\econsubsection}
+
+\begin{document}
+\maketitle
+
+\section*{Course Objectives}
+
+\begin{quote}
+Political economy applies economic analysis, especially from
+microeconomics and game theory, to analyze political institutions. This
+course focuses on economic theories of elections. We will examine
+different models of how parties and candidates choose their positions;
+why people vote in the first place; how candidates choose campaign
+messages, and how voters process this information.
+\end{quote}
+
+\section*{Prerequisites}
+
+\begin{quote}
+Intermediate Microeconomics (ECON 3012) OR Political Strategy and Game
+Theory (PSCI 2259).
+\end{quote}
+
+\section*{Your Grade}
+
+\begin{itemize}
+\item
+  \textbf{5\% attendance}: after each lecture, I will post a short
+  reflection note that you have 24 hours to submit to get full
+  participation credit. You are allowed to miss 3 reflection notes
+  without affecting your participation grade, no questions asked.
+\item
+  \textbf{20\% Midterm 1}
+\item
+  \textbf{20\% Midterm 2}
+\item
+  \textbf{20\% Group Presentation}
+\item
+  \textbf{35\% Final Exam}
+\end{itemize}
+
+\section*{Textbook}
+
+\begin{quote}
+The primary reference for this course is available on Brightspace. It is
+\end{quote}
+
+\begin{itemize}
+\item
+  \emph{Political Economy} by Mattias K. Polborn
+\end{itemize}
+
+\begin{quote}
+For additional references, I recommend
+\end{quote}
+
+\begin{itemize}
+\item
+  \href{https://www.economics.utoronto.ca/osborne/mpe/index.html}{Models
+  in Political Economy} (manuscript in progress) by Martin Osborne
+\item
+  \href{https://www.economics.utoronto.ca/osborne/igt/}{An Introduction
+  to Game Theory} by Martin Osborne
+\end{itemize}
+
+\section*{Other Course Materials}
+
+\begin{quote}
+All relevant course materials will be posted on Brightspace.
+
+\Needspace{5\baselineskip}
+\emph{Lectures}
+
+All lectures are scheduled to take place in person in
+\textbf{\ul{Buttrick Hall 306}}. I will upload slides before and notes
+after each lecture.
+
+\Needspace{5\baselineskip}
+\emph{Practice Problems and Office Hours}
+
+I will post practice problems on Brightspace. These problem sets will
+be UNGRADED and are for your practice only. If you have any questions
+about the problem sets, lectures, or course, please come to my office
+hours.
+
+\Needspace{5\baselineskip}
+\emph{Exam Review}
+
+We will hold midterm review sessions on 2/3 and 3/3 and a final review
+session on 4/16, as well as additional office hours in those weeks if
+requested.
+
+\Needspace{5\baselineskip}
+\emph{Course Website}
+
+I created a course website last year; here is the link:
+\url{https://www.maria-titova.com/courses/political-economy-elections}.
+I will be updating it with this year's materials as the semester
+progresses. It contains most of the materials covered in lectures and is
+intended to be accessible on cellphones. Please let me know if you find
+any errors or inconsistencies!
+\end{quote}
+
+\section*{Administrative Issues}
+
+\begin{quote}
+\Needspace{5\baselineskip}
+\emph{Americans with Disabilities Act (ADA) Policy Statement}
+
+If you are a student with a physical, medical and/or psychiatric
+disability and feel that you may need a reasonable accommodation to
+fulfill the essential functions of this course, please contact Student
+Access Services at (615) 343-9727 located in 108 Baker Building 108.
+
+\Needspace{5\baselineskip}
+\emph{Academic Integrity Statement}
+
+By enrolling in this course, you agree to
+\end{quote}
+
+\begin{itemize}
+\item
+  complete all tests and assignments on your own, unless collaboration
+  on an assignment is explicitly permitted;
+\item
+  rely solely on your own work in connection with all assessments,
+  problems, homework and assignments (unless collaboration is expressly
+  permitted);
+\item
+  acknowledge any and all external sources used in your work;
+\item
+  not let anyone else use your username and/or password;
+\item
+  not engage in any activity that would dishonestly improve your
+  results, or improve or hurt the results of others;
+\item
+  not post answers to problems that are being used to assess learner
+  performance.
+\end{itemize}
+
+\begin{quote}
+Academic dishonesty will not be tolerated. Violations of the honor code
+will result in a grade of 0 on that exam or assignment and a referral to
+the Honor System Office. See
+\url{https://www.vanderbilt.edu/student_handbook/the-honor-system/} for
+more information.
+\end{quote}
+
+\section*{Course Calendar}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5128}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2821}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2051}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Week 1}: intro; crash course in decision theory & \textbf{1/6} &
+\textbf{1/8} \\
+\textbf{Week 2}: social choice theory & \textbf{1/13} & \textbf{1/15} \\
+\textbf{Week 3}: median voter theorem & \textbf{1/20} & \textbf{1/22} \\
+\textbf{Week 4}: game theory & \textbf{1/27} & \textbf{1/29} \\
+\textbf{Week 5}: & \textbf{2/3}
+
+\textbf{REVIEW} & \textbf{2/5}
+
+\textbf{MIDTERM 1} \\
+\textbf{Week 6}: electoral competition & \textbf{2/10} &
+\textbf{2/12} \\
+\textbf{Week 7:} electoral choice under uncertainty & \textbf{2/17} &
+\textbf{2/19} \\
+\textbf{Week 8}: learning and information & \textbf{2/24} &
+\textbf{2/26} \\
+\textbf{Week 9}: & \textbf{3/3}
+
+\textbf{REVIEW} & \textbf{3/5}
+
+\textbf{MIDTERM 2} \\
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{1.0000} + 4\tabcolsep}@{}}{%
+\textbf{SPRING BREAK}} \\
+\textbf{Week 10}: information aggregation in elections & \textbf{3/17} &
+\textbf{3/19} \\
+\textbf{Week 11:} persuasion of voters & \textbf{3/24} &
+\textbf{3/26} \\
+\textbf{Week 12}: advertising in campaigns & \textbf{3/31} &
+\textbf{4/2} \\
+\textbf{Week 13}: GROUP PRESENTATIONS & \textbf{4/7}
+
+topic: voters & \textbf{4/9}
+
+topic: protests \\
+\textbf{Week 14}: GROUP PRESENTATIONS & \textbf{4/14}
+
+topic: information & \textbf{4/16}
+
+\textbf{REVIEW} \\
+\textbf{FINAL EXAM} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4872} + 2\tabcolsep}@{}}{%
+Wednesday, 4/29 at 9am (9:30am section)
+
+Thursday, 4/23 at 3pm (11am section)} \\
+\end{longtable}
+
+\section*{The List of Papers}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  {[}I{]} Alonso, Ricardo, and Odilon Câmara. 2016. ``\textbf{Persuading
+  Voters}.'' \emph{American Economic Review} 106, no. 11 (2016):
+  3590-3605
+\item
+  {[}V{]} Ashworth, Scott, Ethan Bueno de Mesquita, and Amanda
+  Friedenberg. "\textbf{Accountability and Information in Elections}."
+  \emph{American Economic Journal: Microeconomics}, 9, no. 2 (2017):
+  95-138
+\item
+  {[}P{]} Battaglini, Marco. ``\textbf{Public Protests and Policy
+  Making},'' \emph{Quarterly Journal of Economics} 132, no. 1 (2017):
+  485-549
+\item
+  {[}V{]} Calvert, Randall L. ``\textbf{The Value of Biased Information:
+  A Rational Choice Model of Political Advice}.'' \emph{The Journal of
+  Politics} 47, no. 2 (1985): 530--55
+\item
+  {[}P{]} Edmond, Chris. ``\textbf{Information Manipulation,
+  Coordination, and Regime Change}.'' \emph{Review of Economic Studies}
+  80 no. 4 (2013): 1422-1458
+\item
+  {[}P*{]} Egorov, Georgy, and Konstantin Sonin. ``\textbf{Elections in
+  Non-Democracies}.'' \emph{Economic Journal} 131, no. 636 (2020):
+  1682--1716
+\item
+  {[}I*{]} Gehlbach Scott and Konstantin Sonin. ``\textbf{Government
+  Control of the Media}.'' \emph{Journal of Public Economics} 118
+  (2014): 163-171
+\item
+  {[}I{]} Gentzkow, Matthew, and Jesse M. Shapiro. ``\textbf{Media Bias
+  and Reputation}.'' \emph{Journal of Political Economy} 114, no. 2
+  (2006): 280--316
+\item
+  {[}V{]} Harstad, Bard. ``\textbf{Majority Rules and Incentives}.''
+  \emph{The Quarterly Journal of Economics} 120, no. 4 (2005): 535--568
+\item
+  {[}P*{]} Hollyer, James, B. Peter Rosendorff and James Raymond
+  Vreeland. "\textbf{Transparency, Protest, and Autocratic
+  Instability}." \emph{American Political Science Review} 109, no. 4
+  (2015): 764--784
+\item
+  {[}I{]} Maskin, Eric, and Jean Tirole. ``\textbf{Pandering and
+  Pork-Barrel Politics}.'' \emph{Journal of Public Economics} 176
+  (2019): 79-93
+\item
+  {[}P{]} Meirowitz, Adam, and Joshua A. Tucker. ``\textbf{People Power
+  or a One-Shot Deal? A Dynamic Model of Protest}.'' American Journal of
+  Political Science 57, no. 2 (2013): 478--90
+\item
+  {[}V{]} Prato, Carlo, and Stephane Wolton. ``\textbf{Rational
+  Ignorance, Populism, and Reform}.'' \emph{European Journal of
+  Political Economy} 55 (2018): 119--35
+\item
+  {[}V{]} Razin, Ronny. ``\textbf{Signaling and Election Motivations in
+  a Voting Model with Common Values and Responsive Candidates}.''
+  \emph{Econometrica} 71, no. 4 (2003): 1083--1119
+\item
+  {[}I{]} Schnakenberg, Keith E. ``\textbf{Expert Advice to a Voting
+  Body}.'' \emph{Journal of Economic Theory} 160 (2015): 102-113
+\end{enumerate}
+
+\emph{I: information transmission TO voters (e.g. political ads, media,
+govt manipulation of media)}
+
+\emph{P: protests}
+
+\emph{V: voters' side (e.g. why vote, how to vote, how to use
+information, how voters inform politicians)}
+
+\emph{* marks the papers studying non-democracies}
+
+\section*{Group Presentation Information}
+
+\textbf{Preliminary---watch for Brightspace announcements!}
+
+\subsection*{Choosing the group (by February 28)}
+
+\begin{itemize}
+\item
+  Form groups using the Google Doc link posted on Brightspace.
+
+  \begin{itemize}
+  \item
+    Once you assemble a group of 3 or 4 members, please enter your names
+    and indicate your paper and teammate preferences.
+  \item
+    If you are by yourself or only have one teammate, add yourselves to the free
+    agents section.
+  \item
+    Complete your group by contacting other free agents or groups.
+  \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+\item
+  After the deadline, I will assign those of you who did not find a
+  match to incomplete groups.
+\end{itemize}
+
+\subsection*{Paper selection (starting March 3 at 3 PM)}
+
+\begin{itemize}
+\item
+  Available papers are listed on the Google Doc page ``Papers'' and
+  in the syllabus below.
+\item
+  Presentation dates are tied to the topic of the paper. We will
+  cover V(oters) on 4/7, P(rotests) on 4/9, and I(nformation) on 4/14.
+\item
+  You may place your group number next to any paper that is still
+  available.
+\item
+  Each topic is capped at 4 papers.
+\end{itemize}
+
+\subsection*{Logistics for the presentation weeks}
+
+\begin{itemize}
+\item
+  We will have 4 groups presenting each day.
+\item
+  You can use PowerPoint, LaTeX, or your software of choice to produce
+  the slides for your presentation. \ul{The resulting file should be in
+  PDF format.}
+\item
+  You are free to choose who presents the paper in front of the class.
+\item
+  Questions from the audience are allowed and encouraged.
+\item
+  Each group will have 16 minutes total (hard deadline).
+\item
+  After each lecture, I will ask you to anonymously evaluate your peers'
+  work (both content and presentation) via the reflection notes.
+\end{itemize}
+
+~
+
+\subsection*{Grading}
+
+\begin{itemize}
+\item
+  Every member of the group will receive the same grade.
+\item
+  You will receive your grade along with the feedback a few days after
+  your presentation.
+\item
+  Rubric:
+
+  \begin{itemize}
+  \item
+    30 points: communicating the paper's question, approach, and answer.
+  \item
+    20 points: slides (Are they informative and easy to follow? Do they
+    complement what the presenter is saying?)
+  \item
+    20 points: peer review grade.
+  \item
+    10 points: time management.
+  \item
+    10 points: handling questions from the audience.
+  \item
+    10 points: connection to the course and real-life events (What did we
+    learn from the group members rather than the authors?)
+  \end{itemize}
+\end{itemize}
+
+\emph{You can find the Guidelines for a Good Presentation on
+Brightspace.}
+
+\end{document}

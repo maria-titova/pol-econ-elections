@@ -1,0 +1,479 @@
+\documentclass[aspectratio=169]{beamer}
+
+% Your edited header (theme, colors, lists, title page, etc.)
+\usepackage{econ4230-lectures}
+
+% Metadata from YAML
+\title{Political Economy of Elections}
+\author{Maria “Masha” Titova}
+\date{Spring 2026}
+
+\begin{document}
+
+% ============================================================
+% Aggregating Preferences: From Intuition to Impossibility
+% ============================================================
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+
+%------------------------------------------------
+\begin{frame}{What is Game Theory?}
+\begin{itemize}
+  \item Roger Myerson:
+  \begin{itemize}
+    \item Game theory studies mathematical models of conflict and cooperation
+    \item Actors are rational decision-makers whose choices influence one another
+  \end{itemize}
+  \item Key ingredients:
+  \begin{itemize}
+    \item {\bf rationality}: actors maximize their own utility
+    \item {\bf strategic interaction}: payoffs depend on what others do
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Elements of a Game: Timing and Information}
+\begin{itemize}
+  \item Timing:
+  \begin{itemize}
+    \item {\bf static}: all players move simultaneously
+    \item {\bf dynamic}: players move in some order
+  \end{itemize}
+  \item Information:
+  \begin{itemize}
+    \item {\bf complete}: all aspects of the game are common knowledge
+    \item {\bf incomplete or imperfect}: some players lack information about payoffs, identities of other players, or available actions and outcomes
+  \end{itemize}
+\end{itemize}
+\vspace{1cm}
+\begin{remarkbox}\centering
+    In this lecture, we only cover \ul{static} games of \ul{complete information}.
+\end{remarkbox}
+\end{frame}
+
+
+%------------------------------------------------
+\begin{frame}{Definition of a Static Game}
+\begin{itemize}
+  \item Players:
+  \begin{itemize}
+    \item $N=\{1,\dots,n\}$ is the set of players
+    \item $i\in N$ denotes an individual player
+  \end{itemize}
+  \item Actions:
+  \begin{itemize}
+    \item Player $i$ chooses an action $a_i\in A_i$
+    \item Action profile $(a_1,\dots,a_n)$ specifies all players' actions
+  \end{itemize}
+  \item Payoffs:
+  \begin{itemize}
+    \item Player $i$'s utility is given by $u_i(a_i,a_{-i})$
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+%------------------------------------------------
+\begin{frame}{First Example: Prisoner’s Dilemma}
+Two suspects are arrested for a serious crime and questioned in separate rooms. They are not allowed to communicate with one another.
+
+\vspace{0.5cm}
+
+Each suspect must decide whether to remain silent or to testify against the other suspect.
+
+\vspace{0.5cm}
+
+If both suspects remain silent, the police lack strong evidence and both receive a sentence of 2 years in prison. If one suspect testifies while the other remains silent, the suspect who testifies is released immediately, while the silent suspect receives a sentence of 20 years in prison. If both suspects testify against each other, each of them receives a sentence of 5 years in prison.
+\end{frame}
+
+
+%------------------------------------------------
+\begin{frame}{Prisoner’s Dilemma: Matrix Representation}
+
+\begin{itemize}
+    \item Both silent: $-2$ (years) each
+    \item Both testify: $-5$ each
+    \item One testifies, the other silent: $0$ to former, $-20$ to latter
+\end{itemize}
+
+\vspace{0.5cm}
+
+\centering
+\renewcommand{\arraystretch}{2}
+
+\begin{tabular}{c c|m{3.5cm}|m{3.5cm}|}
+ &  & \multicolumn{2}{c|}{\textbf{Suspect 2}} \\
+ &  & \multicolumn{1}{c|}{Remain Silent} & \multicolumn{1}{c|}{Testify} \\
+\hline
+\multirow{2}{*}{\textbf{Suspect 1}}
+ & Remain Silent &  &  \\
+\cline{2-4}
+ & Testify &  &  \\
+\hline
+\end{tabular}
+\end{frame}
+
+
+\begin{frame}{Best Response: Definition}
+
+\begin{definitionbox}
+Given an action profile $a_{-i}$ of the other players, an action $a_i^* \in A_i$ is a \emph{best response to $a_{-i}$} for player $i$ if
+\[
+u_i(a_i^*, a_{-i}) \ge u_i(a_i, a_{-i})
+\quad \text{for all } a_i \in A_i.
+\]
+\end{definitionbox}
+
+\vspace{0.5cm}
+
+Intuition:
+\begin{itemize}
+  \item[1.] Fix \ul{player $i$} and fix the \ul{actions of all other players} ($a_{-i}$)
+  \begin{itemize}
+      \item We are looking for player $i$’s best response \emph{to $a_{-i}$}
+  \end{itemize}
+  \item[2.] Consider each action $a_i \in A_i$ that player $i$ could take
+  \item[3.] $a_i^*$ is the action that yields the \ul{highest payoff to player $i$}, given $a_{-i}$
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Best Response: Example}
+
+\centering
+\renewcommand{\arraystretch}{2}
+
+\begin{tabular}{c c|>{\centering\arraybackslash}m{3.5cm}|>{\centering\arraybackslash}m{3.5cm}|}
+ &  & \multicolumn{2}{c|}{\textbf{Suspect 2}} \\
+ &  & \multicolumn{1}{c|}{Remain Silent} & \multicolumn{1}{c|}{Testify} \\
+\hline
+\multirow{2}{*}{\textbf{Suspect 1}}
+ & Remain Silent & $(-2,-2)$ & $(-20,0)$ \\
+\cline{2-4}
+ & Testify & $(0,-20)$ & $(-5,-5)$ \\
+\hline
+\end{tabular}
+
+\vspace{1cm}
+
+\begin{itemize}
+    \item Suppose \ul{suspect 2 remains silent} -- what should \ul{suspect 1} do?
+    \item Suppose \ul{suspect 2 testifies} -- what should \ul{suspect 1} do?
+\end{itemize}
+
+\end{frame}
+
+
+%------------------------------------------------
+\begin{frame}{Nash Equilibrium}
+
+\begin{definitionbox}
+An action profile $(a_1^*,\dots,a_n^*)$ is a \emph{Nash equilibrium} if, for every player $i$,
+\[
+a_i^* \text{ is a best response to } a_{-i}^*,
+\]
+which is the same as
+\[
+u_i(a_i^*,a_{-i}^*) \ge u_i(a_i,a_{-i}^*)
+\quad \text{for all } a_i \in A_i.
+\]
+\end{definitionbox}
+
+
+\vspace{0.5cm}
+
+Intuition:
+\begin{itemize}
+  \item Each player is choosing a best response to what the others are doing
+  \item No player can gain by changing her action unilaterally
+\end{itemize}
+
+\end{frame}
+
+
+%------------------------------------------------
+\begin{frame}{Nash Equilibrium: Example}
+
+\centering
+\renewcommand{\arraystretch}{2}
+
+\begin{tabular}{c c|>{\centering\arraybackslash}m{3.5cm}|>{\centering\arraybackslash}m{3.5cm}|}
+ &  & \multicolumn{2}{c|}{\textbf{Suspect 2}} \\
+ &  & \multicolumn{1}{c|}{Remain Silent} & \multicolumn{1}{c|}{Testify} \\
+\hline
+\multirow{2}{*}{\textbf{Suspect 1}}
+ & Remain Silent & $(-2,-2)$ & $(-20,0)$ \\
+\cline{2-4}
+ & Testify & $(0,-20)$ & $(-5,-5)$ \\
+\hline
+\end{tabular}
+
+\vspace{2.5cm}
+
+\end{frame}
+
+
+
+
+
+
+\begin{frame}{Game Example: Fighting Countries}
+
+\begin{columns}[T]
+    % Left column: text
+    \begin{column}{0.65\textwidth}
+
+
+        Consider two countries $A$ and $B$ involved in a territorial dispute
+        (for example, over Antarctic territory). Countries $A$ and $B$ must simultaneously
+        decide whether to fight.
+
+        \vspace{1em}
+
+        A country that does not fight always receives a payoff of $0$.
+
+
+
+        \vspace{1em}
+
+        If only one country decides to fight, that country obtains the
+        territory. The payoff from obtaining the territory is $3$ for country
+        $A$ and $2$ for country $B$.
+
+        \vspace{1em}
+
+        If both countries decide to fight, a war breaks out and the cost of war
+        is greater than the value of the territory. In this case, both countries
+        receive a utility loss of $-1$.
+
+        
+    \end{column}
+
+    % Right column: empty 2x2 table
+    \begin{column}{0.35\textwidth}
+    \end{column}
+\end{columns}
+
+\end{frame}
+
+
+\begin{frame}{Coordination Game: Joining a Protest}
+
+\begin{columns}[T]
+    % Left column: text
+    \begin{column}{0.65\textwidth}
+
+        Consider two individuals deciding whether to join a political protest.
+        Each individual must simultaneously choose whether to
+        \textit{Protest} or \textit{Stay Home}.
+
+        \vspace{1em}
+
+        If both individuals join the protest, participation is large enough to
+        be effective. Each individual receives a payoff of $2$ from changing
+        the regime.
+
+        \vspace{1em}
+
+        If an individual stays home, they receive a payoff of $0$.
+
+        \vspace{1em}
+
+        If only one individual joins the protest, participation is too small to
+        matter. The lone protester is punished and receives a payoff of $-10$.
+
+    \end{column}
+
+    % Right column: (left empty for now, matrix can be added later)
+    \begin{column}{0.35\textwidth}
+    \end{column}
+\end{columns}
+
+\end{frame}
+
+
+\begin{frame}{Example: More than $2$ Actions}
+
+\centering
+
+{
+\setlength{\tabcolsep}{18pt} % more horizontal whitespace
+\renewcommand{\arraystretch}{1.4} % mild extra vertical whitespace (safe here)
+
+\begin{tabular}{c|c|c|c}
+      & left & middle & right \\
+\hline
+top    & \rule{0pt}{3.2ex}$2,0$ & \rule{0pt}{3.2ex}$1,1$ & \rule{0pt}{3.2ex}$4,2$ \\
+\hline
+center & \rule{0pt}{3.2ex}$3,4$ & \rule{0pt}{3.2ex}$1,2$ & \rule{0pt}{3.2ex}$2,3$ \\
+\hline
+bottom & \rule{0pt}{3.2ex}$1,3$ & \rule{0pt}{3.2ex}$0,2$ & \rule{0pt}{3.2ex}$3,0$ \\
+\hline
+\end{tabular}
+}
+
+
+\end{frame}
+
+
+\begin{frame}{Example: Matching Pennies}
+
+\centering
+
+{
+\renewcommand{\arraystretch}{2}
+
+\begin{tabular}{c c|>{\centering\arraybackslash}m{3.5cm}|>{\centering\arraybackslash}m{3.5cm}|}
+ &  & \multicolumn{2}{c|}{\textbf{Player $B$}} \\
+ &  & \multicolumn{1}{c|}{Heads} & \multicolumn{1}{c|}{Tails} \\
+\hline
+\multirow{2}{*}{\textbf{Player $A$}}
+ & Heads & $(-1,1)$ & $(1,-1)$ \\
+\cline{2-4}
+ & Tails & $(1,-1)$ & $(-1,1)$ \\
+\hline
+\end{tabular}
+}
+
+\end{frame}
+
+
+\begin{frame}{Nash Equilibrium: the Good and the Bad}
+
+\begin{itemize}
+    \item \textbf{A Self-Enforcing Prediction}
+    \begin{itemize}
+        \item Each player forms a conjecture about what others are playing
+        \item These conjectures are correct
+        \item Given correct conjectures, rationality implies a Nash equilibrium
+    \end{itemize}
+
+    \vspace{0.6em}
+
+    \item \textbf{Some Limitations} {\it (which motivate research on Game Theory to this day)}
+    \begin{itemize}
+        \item When multiple Nash equilibria exist, it is unclear which one should be expected
+        \item The concept provides no explanation of \emph{how} players reach a Nash equilibrium
+    \end{itemize}
+\end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{Continuous Action Spaces}
+
+\begin{itemize}
+    \item In many economic and political settings, players choose from a continuum of actions
+    \begin{itemize}
+        \item Firms choosing price
+        \item Workers choosing hours
+        \item Politicians choosing policy platforms
+        \item 
+    \end{itemize}
+
+    \vspace{0.5em}
+
+    \item When a player’s action space is continuous, we cannot represent it in matrix form
+
+    \vspace{0.5em}
+
+    \item The solution concept remains Nash equilibrium, and we still look for best responses
+\end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{Public Goods Game: The Story}
+
+Consider two individuals deciding how much to contribute to a shared public good,
+such as a neighborhood park or a public service.
+
+\vspace{1.3em}
+
+Each individual has a total budget of \$20 and must decide how much to keep for
+private consumption and how much to contribute to the public good.
+
+\vspace{1.3em}
+
+Money kept privately benefits only the individual, while contributions to the
+public good benefit everyone.
+
+\vspace{1.3em}
+
+Contributions to the public good are amplified: each \$1 contributed generates
+\$1.5 of total benefit, which is shared equally between individuals.
+
+\end{frame}
+
+
+
+
+\begin{frame}{Public Goods Game: Formalization}
+
+\begin{itemize}
+    \item \textbf{Players}: Person $A$ and person $B$, each with a budget of \$20
+
+    \vspace{0.4em}
+
+    \item \textbf{Actions}: each person $i$ chooses a contribution
+    \(
+        x_i \in [0,20]
+    \)
+    to a \emph{public good}
+    \begin{itemize}
+        \item The remaining balance, $(20 - x_i)$, is consumed privately
+    \end{itemize}
+
+    \vspace{0.6em}
+
+    \item \textbf{Payoff}: the utility of person $i$ is given by
+    \[
+        u_i(x_A,x_B)
+        = (20 - x_i)
+        + 1.5 \times \left( \frac{x_A + x_B}{2} \right)
+    \]
+\end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{Solving the Public Goods Game}
+    
+\end{frame}
+
+
+\begin{frame}{Algorithm for Solving Static Games of Complete Information}
+
+\begin{itemize}
+    \item \textbf{Step 0}: Identify players, action sets, and payoff functions
+
+    \vspace{0.4em}
+
+    \item \textbf{Step 1}: Identify best responses $a_i^*(a_{-i})$
+    \begin{itemize}
+        \item Given the actions of all other players $a_{-i}$, what should player $i$ do?
+        \item In finite (matrix) games:
+        \begin{itemize}
+            \item Fix a column and choose the row player’s action with the highest payoff
+            \item Fix a row and choose the column player’s best action
+        \end{itemize}
+        \item With continuous action spaces:
+        \begin{itemize}
+            \item Player $i$’s best response is a function of $a_{-i}$
+        \end{itemize}
+    \end{itemize}
+
+    \vspace{0.6em}
+
+    \item \textbf{Step 2}: A Nash equilibrium is an \emph{intersection of best responses}
+\end{itemize}
+
+\end{frame}
+
+
+
+\end{document}

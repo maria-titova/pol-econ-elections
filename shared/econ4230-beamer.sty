@@ -1,0 +1,55 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{econ4230-beamer}[2026/08/19 ECON 4230 public review-deck style]
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage{mathpazo}
+\RequirePackage{microtype}
+\RequirePackage{xcolor}
+
+\definecolor{EconNavy}{HTML}{17324D}
+\definecolor{EconBlue}{HTML}{2F5D7C}
+\definecolor{EconGold}{HTML}{B38A3E}
+\definecolor{EconInk}{HTML}{20262E}
+\definecolor{EconMuted}{HTML}{66717D}
+\definecolor{EconPale}{HTML}{F3F6F8}
+
+\usefonttheme{professionalfonts}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=EconInk,bg=white}
+\setbeamercolor{structure}{fg=EconNavy}
+\setbeamercolor{title}{fg=EconNavy}
+\setbeamercolor{frametitle}{fg=white,bg=EconNavy}
+\setbeamercolor{alerted text}{fg=EconGold}
+\setbeamercolor{block title}{fg=white,bg=EconBlue}
+\setbeamercolor{block body}{fg=EconInk,bg=EconPale}
+\setbeamercolor{author in head/foot}{fg=white,bg=EconNavy}
+\setbeamercolor{page number in head/foot}{fg=white,bg=EconNavy}
+
+\setbeamerfont{title}{series=\bfseries,size=\Large}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamerfont{block title}{series=\bfseries}
+\setbeamersize{text margin left=0.8cm,text margin right=0.8cm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{EconGold}\raise0.15ex\hbox{\small$\blacktriangleright$}}
+\setbeamertemplate{itemize subitem}{\color{EconBlue}\raise0.15ex\hbox{\scriptsize$\blacktriangleright$}}
+\setbeamertemplate{enumerate item}{\color{EconNavy}\insertenumlabel.}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.78cm,dp=0.24cm,leftskip=0.8cm,rightskip=0.8cm]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}%
+}
+
+\setbeamertemplate{footline}{%
+  \leavevmode
+  \hbox{%
+    \begin{beamercolorbox}[wd=.82\paperwidth,ht=2.6ex,dp=1.1ex,leftskip=.8cm]{author in head/foot}%
+      \color{white}\scriptsize ECON 4230 / PSCI 3400 \enspace\textcolor{EconGold}{\textbullet}\enspace Spring 2026
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.18\paperwidth,ht=2.6ex,dp=1.1ex,rightskip=.8cm plus1fil]{page number in head/foot}%
+      \color{white}\scriptsize\hfill\insertframenumber/\inserttotalframenumber
+    \end{beamercolorbox}%
+  }
+}

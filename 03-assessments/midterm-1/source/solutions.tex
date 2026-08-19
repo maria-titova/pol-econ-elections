@@ -1,0 +1,477 @@
+\documentclass[12pt]{article}
+
+% Fonts, margins, language
+\usepackage[english]{babel} 
+\usepackage{amsmath, amsfonts, amssymb}
+\usepackage[utf8]{inputenc} 
+\usepackage[left=2.5cm, right=2.5cm, top=1.75cm, bottom=1.75cm]{geometry}
+% Alternative script fonts (\mathscr{}):
+% \usepackage[mathscr]{euscript}
+% \usepackage{mathrsfs}
+\usepackage{graphicx} % Insert pdf and png files
+
+% Indentation
+\usepackage{indentfirst} % First paragraph indent
+\setlength\parindent{0pt} % Indentation throughout the document
+
+% New commands
+\def \eps{\varepsilon}
+\def \P{\mathbb{P}}
+\def \E{\mathbb{E}}
+\def \V{\mathbb{V}}
+\def \Cov{\mathbb{C}\text{ov}}
+\def \Rbb{\mathbb{R}}
+\DeclareMathOperator*{\argmin}{argmin}
+\DeclareMathOperator*{\argmax}{argmax}
+\newcommand{\intl}{\int\limits}
+\newcommand{\iintl}{\iint\limits}
+\newcommand{\better}{\succcurlyeq}
+\newcommand{\worse}{\preccurlyeq}
+\usepackage{accents}
+\newcommand{\ubar}[1]{\underaccent{\bar}{#1}}
+
+% Theorems and proofs
+\usepackage{amsthm} 
+% renewcommand\qedsumbol{$\blacksquare$}, or QED
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{problem}{Problem}
+\newtheorem{example}{Example}[section]
+% \theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corrolary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}{Proposition}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+\newtheorem{claim}{Claim}[section]
+
+\usepackage{mdframed}
+\newenvironment{solution}
+{\begin{mdframed}[linecolor=black,linewidth=.5pt]\textbf{Solution:}}
+{\end{mdframed}}
+
+% Colors
+\usepackage{color}
+\usepackage[usenames, dvipsnames, svgnames, table, rgb]{xcolor}
+
+% Tables
+\usepackage{caption}
+\usepackage[justification=centering]{caption}
+\usepackage{float}
+\usepackage{multicol}
+\usepackage{longtable} 
+\usepackage{multirow} 
+\captionsetup{
+    font={footnotesize},
+    labelfont={bf,sf},
+    singlelinecheck=false,
+    format=plain,
+    labelsep=period,
+}
+
+\usepackage{subfigure}
+% References
+\usepackage{hyperref}
+\hypersetup{
+colorlinks = true,
+linkcolor = MidnightBlue,
+urlcolor = [rgb]{0,0,0.4},
+citecolor = NavyBlue
+}
+
+\usepackage{enumitem, soul}
+\usepackage{needspace}
+
+% Tikz
+\usepackage{tikz}
+\usetikzlibrary{intersections}
+\usetikzlibrary{arrows}
+\usetikzlibrary{patterns}
+
+
+
+\usepackage{../../../shared/econ4230-article}
+
+\begin{document}
+
+\begin{center}\Large
+  {\sc ECON 4230 / PSCI 3400 Midterm 1} \\
+  \large Solutions \\[0.25em]
+  \normalsize Maria ``Masha'' Titova
+\end{center}
+
+\vspace{0.5cm}
+
+\textbf{Problem 1.} (33 points)
+
+There are three voters --- Alice, Bob, and Candice --- and a finite set of at least
+three alternatives.
+Each voter has a strict and rational preference ordering over the alternatives.
+
+Consider the following preference aggregation rule (\emph{average-of-ranks}):
+
+\begin{itemize}
+    \item For each alternative $x$, let $r_i(x)$ denote the rank of $x$ in voter $i$'s
+    preference ordering, where $1$ denotes the top-ranked alternative.
+    
+    \item Define the \emph{average rank} of $x$ by
+    \[
+        \bar r(x) = \frac{1}{3}\sum_{i \in \{\text{Alice, Bob, Candice}\}} r_i(x).
+    \]
+    \emph{(For example, if Alice ranks $x$ first, Bob ranks $x$ second, and Candice
+    ranks $x$ second, then $\bar r(x) = (1+2+2)/3 = 5/3$.)}
+    
+    \item The social preference relation $\succ_s$ is defined as follows: for any
+    alternatives $x$ and $y$,
+    \[
+    x \succ_s y \quad \text{if and only if} \quad 
+    \bar r(x) < \bar r(y),
+    \]
+    and if $\bar r(x) = \bar r(y)$, the tie is resolved by ranking alternatives
+in alphabetical order (so if $x$ comes before $y$ alphabetically, then
+$x \succ_s y$).
+\end{itemize}
+
+\textbf{Instructions.}  
+For each question below:
+\begin{itemize}
+    \item If your answer is \textbf{YES}, provide a proof written as a sequence of
+    logical implications using the definition of the axiom and the definition of
+    the rule;
+    \item If your answer is \textbf{NO}, provide a counterexample with specific
+    alternatives and complete preference rankings over these alternatives for
+    Alice, Bob, and Candice.
+\end{itemize}
+
+
+
+\medskip
+
+
+\begin{enumerate}[label=(\Alph*),start=1,itemsep=0.5cm]
+
+\item \textbf{Completeness.} (4 points)  
+
+Does the average-of-ranks rule satisfy the \emph{Completeness} axiom?
+The Completeness axiom states that for any two distinct alternatives $x$ and $y$,
+either $x \succ_s y$ or $y \succ_s x$.
+
+\begin{solution}
+    For any alternatives $x$ and $y$, it must be the case that $\bar r(x) > \bar r(y)$, $\bar r(x) < \bar r(y)$, or $\bar r(x) = \bar r(y)$. 
+
+    If $\bar r(x)<\bar r(y)$, then $x\succ_s y$; if
+    $\bar r(x)>\bar r(y)$, then $y\succ_s x$. If the average ranks are
+    equal, the alphabetical tie-breaker ranks one alternative above the
+    other. Thus, every pair of distinct alternatives has a social ranking,
+    and completeness is satisfied.
+\end{solution}
+\newpage
+
+\item \textbf{Pareto.} (4 points)  
+
+Does the average-of-ranks rule satisfy the \emph{Pareto} axiom?
+The Pareto axiom states that if all voters strictly prefer $x$ to $y$,
+then $x \succ_s y$.
+\begin{solution}
+    Suppose that $x \succ_i y$ for every voter $i$. Then
+    \[
+        r_i(x)<r_i(y)\quad\text{for every }i
+        \quad\Longrightarrow\quad
+        \bar r(x)<\bar r(y)
+        \quad\Longrightarrow\quad
+        x\succ_s y.
+    \]
+
+    Hence, it must be the case that if all voters prefer $x$ to $y$, then $x \succ_s y$ and the Pareto axiom is satisfied.
+\end{solution}
+
+
+\item \textbf{No Dictator.} (4 points)  
+
+Does the average-of-ranks rule satisfy the \emph{No Dictator} axiom?
+The No Dictator axiom states that there is no voter $i$ such that for all preference
+profiles and all alternatives $x,y$,
+\[
+x \succ_i y \;\Rightarrow\; x \succ_s y.
+\]
+\medskip
+\begin{solution}
+    Fix any voter $i$ and assign the three voters the following preference
+    rankings, with voter $i$ receiving the first ranking:
+    \begin{itemize}
+        \item voter $i$: $y \succ z \succ x$;
+        \item another voter: $x \succ y \succ z$;
+        \item the remaining voter: $z \succ x \succ y$.
+    \end{itemize}
+    Every alternative has average rank $2$, so the alphabetical tie-breaker
+    gives $x\succ_s y\succ_s z$. Voter $i$ ranks $y$ above $x$, while society
+    ranks $x$ above $y$. The same construction works for any voter, so no voter
+    is a dictator.
+
+\end{solution}
+
+\Needspace{12\baselineskip}
+\item \textbf{Transitivity.} (9 points)  
+
+Does the average-of-ranks rule satisfy the \emph{Transitivity} axiom?
+The Transitivity axiom states that for any three alternatives $x,y,z$,
+\[
+x \succ_s y \text{ and } y \succ_s z \;\Rightarrow\; x \succ_s z.
+\]
+\medskip
+
+\begin{solution}
+    Suppose that $x \succ_s y$ and $y \succ_s z$.
+    \begin{itemize}
+        \item If either comparison follows from a strictly lower average rank,
+        then $\bar r(x)<\bar r(z)$, so $x\succ_s z$.
+        \item If both comparisons are alphabetical tie-breaks, all three
+        average ranks are equal. Because $x$ precedes $y$ and $y$ precedes $z$
+        alphabetically, $x$ precedes $z$, so $x\succ_s z$.
+    \end{itemize}
+    Thus, $x\succ_s y$ and $y\succ_s z$ imply $x\succ_s z$, and
+    transitivity is satisfied.
+\end{solution}
+
+\item \textbf{Independence of Irrelevant Alternatives.} (12 points)  
+
+Does the average-of-ranks rule satisfy \emph{Independence of Irrelevant Alternatives (IIA)}?
+The IIA axiom states that for any two alternatives $x$ and $y$ and for any two
+preference profiles $\{\succ_i\}$ and $\{\succ_i'\}$, if every voter has the same
+preference between $x$ and $y$ in both profiles (that is,
+$x \succ_i y$ if and only if $x \succ_i' y$ for all voters $i$), then the social
+ranking between $x$ and $y$ must also be the same under both profiles.
+
+\begin{solution}
+    Consider the following preference profile
+    \begin{itemize}
+        \item A: $x \succ y$
+        \item B: $y \succ x$
+        \item C: $y \succ x$
+    \end{itemize}
+    By these individual rankings, $\bar r(x) = 5/3 > 4/3 = \bar r(y)$.
+    Thus, $y \succ_s x$.
+
+    Now introduce a third alternative $w$, where individual rankings are now
+    \begin{itemize}
+        \item A: $x \succ w \succ y$
+        \item B: $y \succ x \succ w$
+        \item C: $y \succ x \succ w$
+    \end{itemize}
+    Notice that the individual rankings between $x$ and $y$ do not change.
+    Now $\bar r(x)=\bar r(y)=5/3$. By alphabetical order, $x \succ_s y$.
+
+    We've found two preference profiles with identical individual rankings of
+    $x$ and $y$ that produce different social rankings between $x$ and $y$.
+    Thus, IIA is violated.
+
+\end{solution}
+\end{enumerate}
+
+
+
+\Needspace{15\baselineskip}
+\textbf{Problem 2.} (40 points) There are 7 citizens who simultaneously decide
+whether to \emph{protest} ($P$) or \emph{stay home} ($SH$). If 5 or more citizens protest, the regime changes and \emph{every citizen} receives a payoff of $1$. If fewer than 5 citizens protest, then each citizen who protested receives
+$-c<0$, while each citizen who stayed home receives $0$.
+
+For example,
+\begin{itemize}
+    \item If citizens 1 through 5 protest while 6 and 7 stay home, the action
+    profile and payoff vector are
+    \[
+        (P,P,P,P,P,SH,SH)
+        \qquad\text{and}\qquad
+        (1,1,1,1,1,1,1).
+    \]
+
+    \item If citizens 1 through 4 stay home while 5, 6, and 7 protest, then the action
+    profile is $(SH,SH,SH,SH,P,P,P)$ and the payoff vector is
+    $(0,0,0,0,-c,-c,-c)$.
+\end{itemize}
+
+\begin{enumerate}[label=(\Alph*),start=1,itemsep=0.75cm]
+
+\Needspace{14\baselineskip}
+\item (4 pts) Fix citizen $i$. Suppose exactly four of the six other citizens play $P$.
+What is citizen $i$'s best response? Explain.
+
+\begin{solution}
+    Given that exactly four other citizens play $P$:
+    \begin{itemize}
+        \item If $i$ plays P, regime change is successful and $i$ receives a payoff of $1$
+        \item If $i$ plays SH, regime change is not successful and $i$ receives a payoff of $0$
+    \end{itemize}
+    Since $1>0$, player $i$'s best response to exactly four other citizens
+    protesting is to protest as well.
+
+\end{solution}
+
+\item (7 pts) Consider the action profile in which \emph{all} citizens stay home:
+\[
+(SH, SH, SH, SH, SH, SH, SH).
+\]
+Is this action profile a Nash equilibrium? Explain.
+
+\begin{solution}
+    If all citizens stay home, each player gets a payoff of 0. Suppose player $i$ deviates to protesting. Given that all 6 other citizens still stay home, the outcome is still that regime change is unsuccessful and player $i$ now gets a payoff of $-c < 0$ from being the lone protester. 
+
+    Thus, player $i$'s best response to the other 6 citizens playing $SH$ is to also play $SH$. The action profile $(SH, SH, SH, SH, SH, SH, SH)$ has all citizens playing their best responses to the actions of the other citizens. It is a Nash equilibrium for all citizens to stay home.
+
+\end{solution}
+
+
+\Needspace{14\baselineskip}
+\item (7 pts) Consider the action profile in which \emph{all} citizens protest:
+\[
+(P, P, P, P, P, P, P).
+\]
+Is this action profile a Nash equilibrium? Explain.
+
+\begin{solution}
+    Given that all citizens protest, each citizen gets a payoff of $1$ from the successful regime change.
+    
+    Suppose that citizen $i$ deviates to $SH$, while the remaining citizens
+    protest. The regime still changes, and player $i$ still receives a payoff
+    of $1$. Since this deviation does not strictly increase $i$'s payoff, the
+    player has no incentive to change actions, and $P$ remains a best response.
+
+    The action profile $(P, P, P, P, P, P, P)$ has all citizens playing their best responses to the actions of the other citizens. It is a Nash equilibrium for all citizens to protest.
+
+\end{solution}
+
+\Needspace{12\baselineskip}
+\item (14 pts) Given an action profile, let $N$ be the number of citizens who play $P$.
+For each $N \in \{0,1,\dots,7\}$, state whether an action profile with exactly $N$
+citizens protesting is a Nash equilibrium. Briefly justify your answer for each $N$.
+
+\begin{solution}
+    From Parts (B) and (C), we know that $N=0$ and $N=7$ are both Nash equilibria.
+
+    \begin{itemize}
+        \item $N \in \{1,2,3\}$: In this case, regime change is unsuccessful. Citizens that stay home get a payoff of 0 and those that protest get a payoff of $-c < 0$. If any citizen that plays $P$ deviates to $SH$, they increase their payoff from $-c$ to $0$. Thus, there cannot be an NE where $N \in \{1,2,3\}$.
+        \item $N = 4$: Again, in this case, regime change is unsuccessful. Citizens that stay home get a payoff of 0 and those that protest get a payoff of $-c < 0$. If any citizen that plays $P$ deviates to $SH$, they increase their payoff from $-c$ to $0$. Any citizen that plays $SH$ can deviate to $P$, making regime change successful and increasing their payoff to $1$. Thus, there cannot be an NE where $N = 4$.
+        \item $N \in \{5,6\}$: The outcome is successful regime change and payoffs of 1 for all players. If $N = 5$ and a protester deviates to $SH$, they reduce their payoff from $1$ to $0$. Any citizen who switches from $SH$ to $P$ does not strictly increase their payoff (it remains at 1). If $N = 6$, no player can increase their payoff (unilateral deviations still preserve successful regime change and payoffs of $1$).
+    \end{itemize}
+    Any action profile where the number of citizens that play $P$ is $N \in \{0,5,6,7\}$ is a Nash equilibrium.
+
+\end{solution}
+
+\item (8 pts) An action profile is called \emph{efficient} if there is no other action profile
+that gives every citizen a weakly higher payoff and at least one citizen a strictly higher payoff.
+Which Nash equilibria in this game are efficient? Explain.
+
+\begin{solution}
+    There are three possible cases of payoffs:
+    \begin{itemize}
+        \item $N = 0 \implies$ all players receive payoff of $0$
+        \item $N \in \{1,2,3,4\} \implies$ some players receive $0$ and some receive $-c$
+        \item $N \in \{5,6,7\} \implies$ all players receive payoff of $1$.
+    \end{itemize}
+
+    For any action profile where $N \in \{0,1,2,3,4\}$, we can strictly increase all players' payoffs to $1$ by switching to an action profile where $N \in \{5,6,7\}$. If $N \in \{5,6,7\}$, there is no action profile that can strictly increase the payoff of any player ($1$ is the maximum payoff players can achieve in this game).
+
+    Thus, any action profile where $N \in \{5,6,7\}$ is efficient.
+
+\end{solution}
+
+\end{enumerate}
+
+\Needspace{15\baselineskip}
+
+\textbf{Problem 3.} (27 points)  
+
+The electorate consists of seven voters with bliss points
+\[
+v_1=-0.8,\; v_2=-0.7,\; v_3=-0.6,\; v_4=0,\; v_5=0.2,\; v_6=0.5,\; v_7=0.9.
+\]
+The policy space is $[-1,1]$.
+Voter $i$ has single-peaked preferences represented by a utility function
+\[
+u_i(x) = -|v_i-x|.
+\]
+
+If a voter is indifferent between two policies, she contributes $0.5$ of her vote to each policy.
+
+Voters choose between two policies, $a$ and $b$.  
+Policy $b$ wins the election if it receives 5 or more votes; otherwise,
+policy $a$ wins.
+
+For the entire problem, suppose that $b = 0.1$, while $a$ is chosen by a strategic candidate (Alice).
+
+\begin{enumerate}[label=(\Alph*),start=1,itemsep=0.7cm]
+
+\item (10 pts) For which value(s) of $a$ does policy $a$ win the election? Describe the full set of such policies and explain your reasoning.
+
+\begin{solution}
+    According to the social choice rule, $a$ needs more than 2 votes to win the election; because votes change in half-vote increments, 2.5 votes are sufficient. Voters vote for the policy closest to their bliss point. Relative to $b = 0.1$:
+    \begin{itemize}
+        \item $v_1$, $v_2$, and $v_3$ vote for every $a \in [-1,0.1)$ and split their votes when $a=0.1$.
+        \item $v_4$ votes for $a \in (-0.1,0.1)$ and splits her vote when $a \in \{-0.1,0.1\}$.
+        \item $v_5$ votes for $a \in (0.1,0.3)$ and splits her vote when $a \in \{0.1,0.3\}$.
+        \item $v_6$ votes for $a \in (0.1,0.9)$ and splits her vote when $a \in \{0.1,0.9\}$.
+        \item $v_7$ votes for every $a \in (0.1,1]$ and splits her vote when $a=0.1$.
+    \end{itemize}
+
+    Now we can determine when $a$ wins the election:
+    \begin{itemize}
+        \item If $a \in [-1,-0.1)$, it gets votes from $v_1$, $v_2$, and $v_3$ and wins.
+        \item If $a = -0.1$, it wins with 3.5 votes from $v_1$, $v_2$, $v_3$, and half of $v_4$'s vote.
+        \item If $a \in (-0.1,0.1)$, it wins with 4 votes from $v_1$, $v_2$, $v_3$, and $v_4$.
+        \item If $a = 0.1$, it receives half of every voter's vote and wins with 3.5 votes.
+        \item If $a \in (0.1,0.3)$, it wins with 3 votes from $v_5$, $v_6$, and $v_7$.
+        At $a=0.3$, it wins with 2.5 votes: half of $v_5$'s vote and all of
+        the votes of $v_6$ and $v_7$.
+        \item If $a \in (0.3,1]$, it receives fewer than 2.5 votes and loses.
+    \end{itemize}
+Thus, $a$ wins the election when $a \in [-1,0.3]$.
+
+\end{solution}
+
+\clearpage
+\item (8 pts) Let $v_m$ denote the median voter’s bliss point.
+Among the policies $a$ identified in Part (A), which are strictly preferred by
+the median voter to $b$, and which are strictly worse than $b$ from the median voter’s
+perspective? Explain briefly.
+
+\begin{solution}
+    The median voter is $v_4$, so $v_m = 0$. Among the interval $[-1,0.3]$:
+    \begin{itemize}
+        \item $v_4$ is indifferent between $a$ and $b$ when $a = -0.1$ or $a=0.1$
+        \item $v_4$ strictly prefers $a$ to $b$ if $a \in (-0.1,0.1)$ since $a$ is closer to $0$ than $b$
+        \item $v_4$ strictly prefers $b$ to $a$ when $a \in [-1, -0.1) \cup (0.1, 0.3]$ since $b$ is closer to $0$ than $a$
+    \end{itemize}
+
+\end{solution}
+
+\item (6 pts) Under the assumptions of the Median Voter Theorem, the median voter’s preferred policy defeats all others.
+
+Explain how the election studied here violates this prediction by identifying policies $(a,b)$ such that $a$ defeats $b$ even though the median voter strictly prefers $b$ to $a$.
+
+\begin{solution}
+    The Median Voter Theorem implies that the policy most preferred by the median voter wins the election. From work in part (B), any policy $a \in [-1, -0.1) \cup (0.1, 0.3]$ will beat $b = 0.1$ despite the fact that the median voter has a strict preference for $b$ over $a$. 
+
+    Failure of the Median Voter Theorem in this setting is a result of the supermajority requirement for $b$ to win. The theorem requires elections to be determined by simple majority.
+
+\end{solution}
+
+\item (3 pts) Suppose policy $b$ wins if it gets at least $4$ votes (instead of $5$ above).
+
+Is it still possible to find a pair of policies $(a,b)$ such that $a$ defeats $b$
+and the median voter strictly prefers $b$ to $a$?
+Explain.
+
+\begin{solution}
+    Now $b$ requires only a simple majority, so we can apply the Median Voter Theorem. This means that the median voter's preference will determine the outcome. For any $a$ and $b=0.1$, the policy closest to $0$ will win. If $a \in [-1, -0.1) \cup (0.1, 0.3]$, it still receives 3 votes but now loses.
+
+    Hence, there are no policies $(a,b)$ such that $a$ defeats $b$ and the median voter strictly prefers $b$ to $a$.
+
+\end{solution}
+
+\end{enumerate}
+
+
+
+
+\end{document}

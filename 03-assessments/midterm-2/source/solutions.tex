@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{../../../shared/econ4230-article}
+
+\title{Midterm 2 Solutions}
+\author{Maria ``Masha'' Titova}
+\date{Spring 2026}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\given}{\mathrel{|}}
+\newcommand{\BR}{\operatorname{BR}}
+\linespread{1.0}
+
+\let\econsection\section
+\renewcommand{\section}{\Needspace{6\baselineskip}\econsection}
+\let\econsubsection\subsection
+\renewcommand{\subsection}{\Needspace{5\baselineskip}\econsubsection}
+
+\begin{document}
+\maketitle
+
+\section*{Problem 1: Learning and Decisions}
+
+\begin{enumerate}[label=\textbf{(\Alph*)},itemsep=0.4em]
+    \item Bayes' rule gives
+    \begin{align*}
+        \Prob(\mathbf G\given HIGH)
+        &=\frac{\Prob(HIGH\given\mathbf G)\Prob(\mathbf G)}
+        {\Prob(HIGH\given\mathbf G)\Prob(\mathbf G)
+        +\Prob(HIGH\given\mathbf B)\Prob(\mathbf B)}
+        =\frac{0.8(0.5)}{0.8(0.5)+0.4(0.5)}=\frac23,\\
+        \Prob(\mathbf G\given LOW)
+        &=\frac{\Prob(LOW\given\mathbf G)\Prob(\mathbf G)}
+        {\Prob(LOW\given\mathbf G)\Prob(\mathbf G)
+        +\Prob(LOW\given\mathbf B)\Prob(\mathbf B)}
+        =\frac{0.2(0.5)}{0.2(0.5)+0.6(0.5)}=\frac14.
+    \end{align*}
+
+    \item When $q=0.3$, the recruiter \emph{hires} after $HIGH$ because
+    $2/3>0.3$, and \emph{passes} after $LOW$ because $1/4\leq 0.3$.
+
+    \item A good candidate is hired exactly when the signal is $HIGH$, so
+    \[
+        \Prob(\mathit{hire}\given\mathbf G)=\Prob(HIGH\given\mathbf G)=0.8.
+    \]
+
+    \item A bad candidate is passed over exactly when the signal is $LOW$, so
+    \[
+        \Prob(\mathit{pass}\given\mathbf B)=\Prob(LOW\given\mathbf B)=0.6.
+    \]
+
+    \item The total probability of a correct decision is
+    \[
+        \Prob(\mathit{correct})
+        =\Prob(\mathbf G)\Prob(\mathit{hire}\given\mathbf G)
+        +\Prob(\mathbf B)\Prob(\mathit{pass}\given\mathbf B)
+        =0.5(0.8)+0.5(0.6)=0.7.
+    \]
+
+    \item When $q=0.75$, the recruiter \emph{passes} after both signals:
+    $2/3\leq 0.75$ and $1/4\leq 0.75$.
+
+    \item Because the recruiter never hires,
+    $\Prob(\mathit{hire}\given\mathbf G)=0$.
+
+    \item Because the recruiter always passes,
+    $\Prob(\mathit{pass}\given\mathbf B)=1$.
+
+    \item The recruiter is correct only when the candidate is bad. Therefore,
+    \[
+        \Prob(\mathit{correct})=0.5(0)+0.5(1)=0.5.
+    \]
+
+    \item Raising the threshold from $0.3$ to $0.75$ makes the recruiter pass
+    after every signal. This eliminates mistaken hires of bad candidates, but it
+    also eliminates correct hires of good candidates. In this setting the latter
+    effect is larger, so the probability of a correct decision falls from $0.7$
+    to $0.5$.
+
+    \item The recruiter is indifferent after a $HIGH$ signal when
+    \[
+        q^*=\Prob(\mathbf G\given HIGH)=\frac23.
+    \]
+
+    \item If $q>q^*$, then $q>2/3>1/4$, so the recruiter passes after either
+    signal. As under $q=0.75$, the total probability of a correct decision is
+    $\Prob(\mathbf B)=0.5$.
+\end{enumerate}
+
+\section*{Problem 2: Electoral Competition}
+
+\subsection*{Part I: Simple Majority Rule}
+
+\begin{enumerate}[label=\textbf{(\Alph*)},itemsep=0.4em]
+    \item Candidate A's best-response sets are
+    \begin{align*}
+        \BR_A(-1)&=(-1,0],\\
+        \BR_A(-0.5)&=[-0.5,1.5),\\
+        \BR_A(0)&=(-1,1).
+    \end{align*}
+    Against $x_B=-1$, every policy in $(-1,0]$ gives A strictly more than two
+    votes. Against $x_B=-0.5$, A cannot win; the policies in $[-0.5,1.5)$
+    produce a 2--2 tie, which is A's best attainable outcome. Against $x_B=0$,
+    every policy in $(-1,1)$ likewise produces a 2--2 tie, and A cannot win.
+
+    \item For the proposed action profiles:
+    \begin{enumerate}[label=\textbf{(\alph*)},itemsep=0.3em]
+        \item At $(-0.5,-1)$, A wins 3--1 and the payoffs are $(1,0)$.
+        This is \emph{not} a Nash equilibrium: B can choose $x_B=0.5$ and
+        obtain a 2--2 tie, raising B's payoff from $0$ to $0.5$.
+
+        \item At $(0.5,-0.5)$, the election is tied 2--2 and the payoffs are
+        $(0.5,0.5)$. This \emph{is} a Nash equilibrium. Neither candidate can
+        win by changing policy unilaterally, so neither can obtain more than
+        $0.5$.
+
+        \item At $(-1,1)$, the election is tied 2--2 and the payoffs are
+        $(0.5,0.5)$. This is \emph{not} a Nash equilibrium: A can choose
+        $x_A=0$, receive $2.5$ votes, and raise her payoff to $1$.
+    \end{enumerate}
+\end{enumerate}
+
+\subsection*{Part II: B Needs at Least Three Votes}
+
+\begin{enumerate}[label=\textbf{(\Alph*)},start=3,itemsep=0.4em]
+    \item Candidate A's best-response sets are
+    \begin{align*}
+        \BR_A(0)&=[-1,1],\\
+        \BR_A(0.5)&=[-1.5,0.5].
+    \end{align*}
+    These are exactly the policies that keep B below three votes, so A wins.
+
+    \item Candidate B's best-response sets are
+    \begin{align*}
+        \BR_B(-1)&=(-1,0),\\
+        \BR_B(0)&=\mathbb R.
+    \end{align*}
+    Against $x_A=-1$, every policy in $(-1,0)$ gives B three votes and a win.
+    Against $x_A=0$, B cannot obtain three votes at any policy. All policies
+    therefore give B the same payoff of $0$ and are best responses.
+
+    \item For the proposed action profiles:
+    \begin{enumerate}[label=\textbf{(\alph*)},itemsep=0.3em]
+        \item At $(-0.5,-1)$, B gets one vote, so A wins and the payoffs are
+        $(1,0)$. This \emph{is} a Nash equilibrium. A already has her maximum
+        payoff, and B cannot obtain three votes against $x_A=-0.5$.
+
+        \item At $(0.5,-0.5)$, the vote is split 2--2. Under the asymmetric
+        rule A wins, so the payoffs are $(1,0)$. This \emph{is} a Nash
+        equilibrium: A already has her maximum payoff, and B cannot obtain
+        three votes against $x_A=0.5$.
+
+        \item At $(-1,1)$, the vote is split 2--2. A wins and the payoffs are
+        $(1,0)$. This is \emph{not} a Nash equilibrium: B can choose
+        $x_B=-0.5$, receive three votes, and raise her payoff to $1$.
+    \end{enumerate}
+\end{enumerate}
+
+\end{document}

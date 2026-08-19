@@ -1,0 +1,237 @@
+\documentclass{beamer}
+
+\usepackage{econ4230-lectures}
+
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{array}
+
+\definecolor{darkgreen}{RGB}{0,140,40}
+\definecolor{deepgreen}{RGB}{0,110,20}
+\definecolor{darkred}{RGB}{190,0,0}
+\definecolor{deepred}{RGB}{120,0,0}
+\definecolor{darkpurple}{RGB}{110,0,160}
+
+\newcommand{\sig}[1]{\fbox{$\strut\hspace{3pt}#1\hspace{3pt}$}}
+
+\title{Strategic Voting}
+\author{Maria “Masha” Titova}
+\date{Spring 2026}
+
+\begin{document}
+
+% ============================================================
+% Title
+% ============================================================
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+
+% ============================================================
+% Model overview
+% ============================================================
+
+\begin{frame}{The Model with $N$ Jurors}
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=3pt, inner sep=6pt,
+              text width=0.86\textwidth, align=center, font=\small},
+  arr/.style={->, >=stealth, thick, color=MyDarkBlue}
+]
+\node[box, fill=MyBlue!10, draw=MyBlue!60] (state)
+  {Unknown state:\quad $\bmred{G}$ (guilty)\quad or\quad $\bmgreen{I}$ (innocent)
+   \hfill equal prior $\tfrac{1}{2}$};
+\node[box, fill=MyGreen!8, draw=MyGreen!60, below=0.38cm of state] (sig)
+  {Each juror independently observes a private signal about the state,
+   accurate with probability $p > \tfrac{1}{2}$};
+\node[box, draw=MyRed, line width=1.2pt, fill=MyRed!5, below=0.38cm of sig] (vote)
+  {Each juror updates her beliefs and decides:\\[3pt]
+   \textit{convict}\; if $\prob(\bmred{G} \mid \text{her information}) \geq q$
+   \hspace{0.8cm}\\
+   \textit{acquit}\; if $\prob(\bmred{G} \mid \text{her information}) < q$};
+\node[box, fill=MyBlue!10, draw=MyBlue!60, below=0.38cm of vote] (scf)
+  {\textbf{Aggregation rule} combines all individual decisions\quad
+   (simple majority\;/\;unanimity\;/\;supermajority\;/\;\ldots)};
+\node[box, fill=gray!8, draw=gray!40, below=0.38cm of scf] (verd)
+  {Verdict:\quad \textcolor{darkred}{\textbf{Convicted}}\quad or\quad
+   \textcolor{darkgreen}{\textbf{Acquitted}}};
+\draw[arr] (state.south) -- (sig.north);
+\draw[arr] (sig.south)   -- (vote.north);
+\draw[arr] (vote.south)  -- (scf.north);
+\draw[arr] (scf.south)   -- (verd.north);
+\end{tikzpicture}
+\end{frame}
+
+
+% ============================================================
+% What Is Her Information?
+% ============================================================
+
+\begin{frame}{What Is ``Her Information''?}
+  \begin{itemize}
+    \item \textbf{Up until now:} her information $=$ her signal
+      \begin{itemize}
+        \item She votes as if no other jurors exist
+        \item This is an \ul{assumption} --- not a result
+      \end{itemize}
+    \vspace{0.45cm}
+    \item \textbf{Is this rational?}
+      \begin{itemize}
+        \item In other words, what happens if voters take into account how others vote?
+      \end{itemize}
+  \end{itemize}
+
+  \vspace{0.5cm}
+  \begin{questionbox}{}
+    Can you think of a situation where you voted --- or would vote ---
+    taking into account how others vote?
+  \end{questionbox}
+\end{frame}
+
+
+% ============================================================
+% Strategic Voting in Real Elections
+% ============================================================
+
+\begin{frame}[shrink=10]{Strategic Voting in Real Elections}
+  \begin{itemize}\setlength\itemsep{0.45cm}
+    \item \textbf{UK 2024 general election:} websites like \textit{Best for Britain}
+          told voters constituency-by-constituency which opposition candidate
+          (Labour, Lib Dem, or Green) had the best chance of beating the local
+          Conservative --- millions voted for their second choice accordingly;
+          Conservatives lost 250 seats, their worst result since 1906
+    \item \textbf{The Stein effect (US 2016):} Green voters preferred Stein to Clinton;
+          in Michigan, Stein received 51,000 votes while Trump won the state
+          by only 10,700
+    \item \textbf{Navalny Smart Voting (Russia):} Navalny's team identified the
+          single strongest non-United Russia candidate in each district and urged
+          voters to support \emph{that person}, regardless of personal preference
+  \end{itemize}
+  \vspace{0.3cm}
+  \begin{remarkbox}\centering
+    All of the above involve elections with \textbf{conflicting interests} and at least three alternatives. \\
+    We will show that strategic voting arises even in elections with a common interest and two alternatives.
+  \end{remarkbox}
+\end{frame}
+
+
+% ============================================================
+% Theoretical Results
+% ============================================================
+
+\begin{frame}{Results}
+  \begin{itemize}\setlength\itemsep{0.6cm}
+    \item Under \textbf{simple majority}: sincere voting is rational
+      \begin{itemize}
+        \item Even a strategic juror wants to vote sincerely
+        \item All our analysis was \ul{without loss of generality}
+      \end{itemize}
+    \item Under \textbf{unanimity}: sincere voting is \textbf{not always} rational
+      \begin{itemize}
+        \item A strategic juror may want to vote differently from her signal
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+
+
+% ============================================================
+% Theory: Unanimity
+% ============================================================
+
+\begin{frame}{Unanimity, $N=3$}
+  Assume:
+  \begin{itemize}
+    \item \textbf{unanimity}: defendant \textcolor{darkred}{convicted} only if all three vote to {\it convict}
+    \item $1-p < q \leq p$
+    \item Two other jurors are \ul{sincere}
+    \item You are \ul{strategic} and you receive signal $i$
+  \end{itemize}
+
+  \begin{questionbox}
+    How do you vote?
+  \end{questionbox}
+\vspace{0.5cm}
+  Recall:
+  \begin{itemize}
+    \item You vote to {\it convict} if $\prob(\bmred{G} \sep \text{your info}) \geq q$ and {\it acquit} otherwise
+    \item Remains to figure out what "your info" and $\prob(\bmred{G} \sep \text{your info})$ are
+  \end{itemize}
+
+\end{frame}
+
+\begin{frame}{Unanimity, $N=3$: Pivotality after Signal $i$}
+  What you know:
+  \begin{itemize}
+    \item You received signal $i$
+    \item You are pivotal when \hrulefill % complete in class
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Unanimity, Voting after Signal $i$}
+  Your info when you are strategic is that signals are \sig{i}\sig{g}\sig{g}
+
+  \small
+    \hfill {\it notice how this is different from} \sig{i}\sig{\cdot}\sig{\cdot} {\it which we used for a sincere voter}
+
+  \normalsize 
+  \vspace{1cm}
+
+  The probability that the state is $\bmred{G}$ is:
+  \[
+  \prob(\bmred{G} \sep igg) = % calculate in class on board
+  \]
+  
+
+  \vspace{2cm}
+
+  Since $\prob(\bmred{G} \sep igg)$ \rule{1cm}{0.4pt} $q$, you vote to \rule{3cm}{0.4pt}
+
+    
+\end{frame}
+
+
+
+
+% ============================================================
+% Winner's Curse / Swing Voter's Curse
+% ============================================================
+
+\begin{frame}{The Winner's Curse}
+  \begin{itemize}
+    \item You are in an auction with other bidders
+    \begin{itemize}
+      \item The object's value is unknown but similar for everyone
+      \item Each bidder gets a noisy private signal about the value
+    \end{itemize}
+    \vspace{0.5cm}
+    \item \textbf{You win the auction. How do you feel?}
+    \vspace{2.2cm}
+  \end{itemize}
+\end{frame}
+
+
+\begin{frame}{The Swing Voter's Curse}
+
+Under unanimity, being pivotal is analogous to winning an auction:
+    \vspace{0.3cm}
+    \begin{itemize}\setlength\itemsep{0.35cm}
+      \item Being pivotal $\iff$ all other jurors voted to convict
+            $\iff$ all others received signal $g$
+      \item In fact, if you receive signal $i$ AND are pivotal, then you are \ul{the only one who got signal $i$}
+      \item Which means it's highly likely that your signal was wrong and you should ignore it
+    \end{itemize}
+
+  \vspace{1cm}
+  \begin{keyidea}[Swing Voter's Curse]
+      Under unanimity, being pivotal reveals your $i$ signal is likely wrong --- so a strategic jurors ignores it.
+  \end{keyidea}
+\end{frame}
+
+
+
+
+
+\end{document}

@@ -1,0 +1,244 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage{econ4230-lectures}
+
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{array}
+
+
+\definecolor{darkgreen}{RGB}{0,130,60}
+\definecolor{darkred}{RGB}{190,0,0}
+\definecolor{darkpurple}{RGB}{110,0,160}
+\definecolor{lightbg}{RGB}{252,248,235}
+
+\title{Information Aggregation in Elections}
+\author{Maria “Masha” Titova}
+\date{Spring 2026}
+
+\begin{document}
+
+% ============================================================
+% Title
+% ============================================================
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+
+
+\begin{frame}{From One Juror to Many}
+    \begin{itemize}
+        \item Suppose now we have a \ul{jury} with $N$ jurors
+        \begin{itemize}
+            \item Each juror is the same as before:
+            \begin{itemize}
+                \item Has prior $\prob(\bmred{G}) = \prob(\bmgreen{I}) = \frac{1}{2}$
+                \item Receives a binary signal that is accurate with probability $p$
+                \item Has threshold of doubt $q$ such that $1-p < q \leq p$
+            \end{itemize}
+        \end{itemize}
+        \vspace{1cm}
+        \item The final verdict is determined by a \ul{social choice function}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Probability of Correct Decision: $N = 3$, Simple Majority}
+    \begin{itemize}
+        \item All possible outcomes are:
+    
+    \vspace{8cm}
+
+\end{itemize}
+
+\end{frame}
+
+
+
+
+\begin{frame}{Probability of Correct Decision: $N=1$ vs. $N=3$}
+    \begin{enumerate}
+        \item When $N=1$:
+        \begin{itemize}
+            \item $\prob(\text{correct decision}) = p$
+        \end{itemize}
+        \item When $N = 3$:
+        \begin{itemize}
+            \item $\prob(\text{correct decision}) = 3p^2 -2p^3$
+        \end{itemize}
+        \vspace{2cm}
+        \item Trust me (but verify) that $3p^2 -2p^3 > p$ if $p \in (1/2,1]$
+    \end{enumerate}
+\end{frame}
+
+
+
+\begin{frame}{Condorcet Jury Theorem}
+    \begin{itemize}
+        \item Consider a jury of size $N$, where $N$ is odd
+        \item Simple majority, each juror is the same as before and $1-p < q \leq p$
+        \item \ul{let $Q(N)$ denote the probability of correct decision when jury consists of $N$ jurors}
+    \end{itemize}
+    \vspace{0.5cm}
+    \begin{keyidea}[Condorcet Jury Theorem:] for any odd $N \geq 3$
+        \begin{itemize}\setlength\itemsep{0.5cm}
+            \item $Q(N) > p$
+            \item $Q(N+2) > Q(N)$
+            \item $Q(N) \to 1$ as $N \to \infty$
+        \end{itemize}
+    \end{keyidea}
+\end{frame}
+
+
+\begin{frame}{Connection to Hypothesis Testing}
+    \begin{itemize}
+        \item There is no conflict of interest in our jury --- every juror wants to acquit the innocent and convict the guilty
+        \item It is almost like the jury is ``testing a hypothesis''
+        \vspace{0.5cm}
+        \begin{itemize}
+            \item \ul{Hypothesis}: the defendant is innocent
+            \begin{itemize}
+                \item {\bf type I error}: innocent person is convicted \hfill {\it (false positive)}
+                \[
+                    \prob(\text{jury convicts} \sep \bmgreen{I})
+                \]
+                \item {\bf type II error}: guilty person is acquitted \hfill {\it (false negative)}
+                \[
+                    \prob(\text{jury acquits} \sep \bmred{G})
+                \]
+            \end{itemize}
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Unanimity Rule}
+    \begin{itemize}
+        \item All possible outcomes are:
+    
+    \vspace{8cm}
+
+    \end{itemize}
+\end{frame}
+
+
+
+
+
+\begin{frame}{Simple Majority vs Unanimity: Ultimate Battle, $N=3$}
+
+  \renewcommand{\arraystretch}{2.2}
+  \setlength{\tabcolsep}{6pt}
+ 
+  \noindent\resizebox{\linewidth}{!}{%
+  \begin{tabular}{
+      >{\raggedright\arraybackslash}p{4.8cm}
+      >{\centering\arraybackslash}p{4.6cm}
+      >{\centering\arraybackslash}p{5.2cm}
+    }
+ 
+    \multicolumn{1}{c}{}
+      & \textit{Simple Majority}
+      & \textit{Unanimity} \\
+    \midrule
+ 
+    % Row 1 — GREEN
+    \textcolor{darkgreen}{$\prob(\text{Acquit} \mid \text{Innocent})$}
+      & \textcolor{darkgreen}{$3p^2 - 2p^3$}
+      & \textcolor{darkgreen}{$1-(1-p)^3$} \\
+    \hline
+ 
+    % Row 2 — GREEN
+    \textcolor{darkgreen}{$\prob(\text{Convict} \mid \text{Guilty})$}
+      & \textcolor{darkgreen}{$3p^2 - 2p^3$}
+      & \textcolor{darkgreen}{$p^3$} \\
+    \hline
+ 
+    % Row 3 — PURPLE
+    \textcolor{darkpurple}{$\prob(\text{Correct Decision})$}
+      & \textcolor{darkpurple}{$3p^2 - 2p^3$}
+      & \textcolor{darkpurple}{$\tfrac{1}{2}\bigl[p^3 + 1-(1-p)^3\bigr]$} \\
+    \hline
+ 
+    % Row 4 — RED
+    \textcolor{darkred}{$\prob(\text{Convict} \mid \text{Innocent})$}
+      & \textcolor{darkred}{$1-(3p^2-2p^3)$}
+      & \textcolor{darkred}{$(1-p)^3$} \\
+    \hline
+ 
+    % Row 5 — RED
+    \textcolor{darkred}{$\prob(\text{Acquit} \mid \text{Guilty})$}
+      & \textcolor{darkred}{$1-(3p^2-2p^3)$}
+      & \textcolor{darkred}{$1-p^3$} \\
+    \hline
+ 
+    % Row 6 — PURPLE
+
+      \textcolor{darkpurple}{$\prob(\text{Mistake})$}
+      & \textcolor{darkpurple}{$1-(3p^2-2p^3)$}
+      & \textcolor{darkpurple}{$\tfrac{1}{2}\bigl[(1-p)^3 + 1-p^3\bigr]$} \\
+    \arrayrulecolor{black}\bottomrule
+ 
+  \end{tabular}%
+  }
+\end{frame}
+
+
+\begin{frame}{Simple Majority vs Unanimity: Ultimate Battle, $N=3$}
+  \renewcommand{\arraystretch}{2.2}
+  \setlength{\tabcolsep}{6pt}
+ 
+  \noindent\resizebox{\linewidth}{!}{%
+  \begin{tabular}{
+      >{\raggedright\arraybackslash}p{4.8cm}
+      >{\centering\arraybackslash}p{4.6cm}
+      >{\centering\arraybackslash}p{5.2cm}
+    }
+ 
+    \multicolumn{1}{c}{}
+      & \textit{Simple Majority}
+      & \textit{Unanimity} \\
+    \midrule
+ 
+    % Row 1 — GREEN
+    \textcolor{darkgreen}{$\prob(\text{Acquit} \mid \text{Innocent})$}
+      & \textcolor{darkgreen}{$64.8\%$}
+      & \textcolor{darkgreen}{$93.6\%$} \\
+    \hline
+ 
+    % Row 2 — GREEN
+    \textcolor{darkgreen}{$\prob(\text{Convict} \mid \text{Guilty})$}
+      & \textcolor{darkgreen}{$64.8\%$}
+      & \textcolor{darkgreen}{$21.6\%$} \\
+    \hline
+ 
+    % Row 3 — PURPLE
+    \textcolor{darkpurple}{$\prob(\text{Correct Decision})$}
+      & \textcolor{darkpurple}{$64.8\%$}
+      & \textcolor{darkpurple}{$57.6\%$} \\
+    \hline
+ 
+    % Row 4 — RED
+    \textcolor{darkred}{$\prob(\text{Convict} \mid \text{Innocent})$}
+      & \textcolor{darkred}{$35.2\%$}
+      & \textcolor{darkred}{$6.4\%$} \\
+    \hline
+ 
+    % Row 5 — RED
+    \textcolor{darkred}{$\prob(\text{Acquit} \mid \text{Guilty})$}
+      & \textcolor{darkred}{$35.2\%$}
+      & \textcolor{darkred}{$78.4\%$} \\
+    \hline
+ 
+    % Row 6 — PURPLE
+      \textcolor{darkpurple}{$\prob(\text{Mistake})$}
+      & \textcolor{darkpurple}{$35.2\%$}
+      & \textcolor{darkpurple}{$42.4\%$} \\
+    \arrayrulecolor{black}\bottomrule
+ 
+  \end{tabular}%
+  }
+\end{frame}
+
+
+\end{document}

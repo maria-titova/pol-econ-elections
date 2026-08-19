@@ -1,0 +1,113 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{econ4230-article}[2026/08/19 ECON 4230 public document style]
+
+% A conservative Palatino typography stack that works with pdfLaTeX.
+\RequirePackage[T1]{fontenc}
+\RequirePackage{mathpazo}
+\RequirePackage{microtype}
+\microtypesetup{protrusion=true,expansion=true}
+
+% US letter layout with enough room for handwritten work and marginal notes.
+\RequirePackage{geometry}
+\geometry{
+  letterpaper,
+  left=0.92in,
+  right=0.92in,
+  top=0.88in,
+  bottom=0.90in,
+  headheight=25pt,
+  headsep=0.24in,
+  footskip=0.38in
+}
+
+\RequirePackage{xcolor}
+\definecolor{EconNavy}{HTML}{17324D}
+\definecolor{EconBlue}{HTML}{2F5D7C}
+\definecolor{EconGold}{HTML}{B38A3E}
+\definecolor{EconInk}{HTML}{20262E}
+\definecolor{EconMuted}{HTML}{66717D}
+\definecolor{EconRule}{HTML}{D5DCE2}
+\color{EconInk}
+
+\makeatletter
+\@ifclassloaded{exam}{%
+  \def\econfirstpagestyle{headandfoot}%
+  \pagestyle{headandfoot}%
+  \lhead{\small\sffamily\color{EconNavy}\textbf{ECON 4230 / PSCI 3400}}%
+  \chead{}%
+  \rhead{\small\sffamily\color{EconMuted}Spring 2026}%
+  \lfoot{}%
+  \cfoot{\small\sffamily\color{EconMuted}\thepage}%
+  \rfoot{}%
+  \runningheadrule
+}{%
+  \def\econfirstpagestyle{fancy}%
+  \RequirePackage{fancyhdr}%
+  \pagestyle{fancy}%
+  \fancyhf{}%
+  \fancyhead[L]{\small\sffamily\color{EconNavy}\textbf{ECON 4230 / PSCI 3400}}%
+  \fancyhead[R]{\small\sffamily\color{EconMuted}Spring 2026}%
+  \fancyfoot[C]{\small\sffamily\color{EconMuted}\thepage}%
+  \renewcommand{\headrulewidth}{0.5pt}%
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{EconGold}\leaders\hrule height \headrulewidth\hfill}}%
+  \renewcommand{\footrulewidth}{0pt}%
+  \fancypagestyle{plain}{%
+    \fancyhf{}%
+    \fancyhead[L]{\small\sffamily\color{EconNavy}\textbf{ECON 4230 / PSCI 3400}}%
+    \fancyhead[R]{\small\sffamily\color{EconMuted}Spring 2026}%
+    \fancyfoot[C]{\small\sffamily\color{EconMuted}\thepage}%
+  }%
+}
+\makeatother
+
+\RequirePackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{EconNavy}}
+  {\thesection}{0.65em}{}
+\titleformat{\subsection}
+  {\large\bfseries\color{EconBlue}}
+  {\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{EconInk}}
+  {\thesubsubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.7em}{0.55em}
+\titlespacing*{\subsection}{0pt}{1.25em}{0.4em}
+\titlespacing*{\subsubsection}{0pt}{1em}{0.3em}
+
+\RequirePackage{enumitem}
+\setlist{leftmargin=*,itemsep=0.25em,topsep=0.45em,parsep=0pt,partopsep=0pt}
+\setlist[enumerate]{labelsep=0.55em}
+
+\RequirePackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=EconBlue,
+  urlcolor=EconBlue,
+  citecolor=EconBlue,
+  pdfborder={0 0 0}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em plus 0.08em minus 0.04em}
+\setlength{\abovedisplayskip}{0.7em plus 0.2em minus 0.2em}
+\setlength{\belowdisplayskip}{0.7em plus 0.2em minus 0.2em}
+\renewcommand{\arraystretch}{1.12}
+\linespread{1.035}
+
+% Compact title treatment shared by the syllabus, handouts, and notes.
+\makeatletter
+\renewcommand{\maketitle}{%
+  \thispagestyle{\econfirstpagestyle}%
+  \begingroup
+  \centering
+  {\sffamily\bfseries\color{EconNavy}\LARGE \@title\par}
+  \vspace{0.45em}
+  {\color{EconGold}\rule{0.72\textwidth}{1.1pt}\par}
+  \vspace{0.45em}
+  {\sffamily\color{EconMuted}\normalsize
+    \ifx\@author\@empty\else\@author\fi
+    \ifx\@date\@empty\else\quad\textbullet\quad\@date\fi\par}
+  \vspace{1.1em}
+  \endgroup
+}
+\makeatother

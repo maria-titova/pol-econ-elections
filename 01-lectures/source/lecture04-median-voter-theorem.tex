@@ -1,0 +1,397 @@
+\documentclass[aspectratio=169]{beamer}
+
+% Your edited header (theme, colors, lists, title page, etc.)
+\usepackage{econ4230-lectures}
+
+% Metadata from YAML
+\title{Political Economy of Elections}
+\author{Maria “Masha” Titova}
+\date{Spring 2026}
+
+\begin{document}
+
+% ============================================================
+% Aggregating Preferences: From Intuition to Impossibility
+% ============================================================
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+
+
+\begin{frame}{Motivation: Beyond Arrow’s Impossibility Theorem}
+
+\begin{itemize}
+  \item Arrow’s impossibility result depends critically on allowing all preference profiles.
+
+
+  \item \textbf{Natural question:}
+  \begin{itemize}
+    \item What happens if we restrict attention to a structured class of preferences?
+  \end{itemize}
+
+  \bigskip
+
+  \item \textbf{Preview:}
+  \begin{itemize}
+    \item With single-peaked preferences, majority rule works well.
+    \item This leads to the Median Voter Theorem.
+  \end{itemize}
+\end{itemize}
+
+\end{frame}
+
+
+
+
+\begin{frame}{What Does It Mean to Restrict Preferences?}
+
+\begin{itemize}
+  \item \textbf{Who restricts preferences?}
+  \begin{itemize}
+    \item The restriction is imposed by the modeler (you), not chosen by voters
+  \end{itemize}
+
+  \item \textbf{What is being restricted?}
+  \begin{itemize}
+    \item We limit attention to a subset of all logically possible preference profiles
+  \end{itemize}
+
+  \item \textbf{Why do this?}
+  \begin{itemize}
+    \item To ask what aggregation is possible when preferences have structure
+  \end{itemize}
+
+\end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{One-Dimensional Policy Space}
+
+\begin{itemize}
+  \item Consider a set of =\ul{policies} (alternatives) $X \subseteq \mathbb{R}$
+  \begin{itemize}
+      \item Typically, we consider $X = [-1,1]$ or entire real line $\mathbbm{R}$
+  \end{itemize}
+
+\bigskip
+  
+  \item Interpretation:
+  \begin{itemize}
+    \item An ideological spectrum (e.g., left -- right or liberal -- conservative),
+    \item A {\it single} policy issue
+  \end{itemize}
+\end{itemize}
+
+\end{frame}
+
+
+% better to define just as incr then decr
+
+\begin{frame}{Single-Peaked Preferences}
+
+\begin{dfnbox}
+Voter $i$’s preferences over $X \subseteq \mathbb{R}$ are \emph{single-peaked} if there exists
+an ideal point $v_i \in X$ such that for all $x,y \in X$,
+\[
+y < x \le v_i \;\Rightarrow\; x \succ_i y
+\quad \text{and} \quad
+v_i \leq x < y \;\Rightarrow\; x \succ_i y
+\]
+\end{dfnbox}
+
+\begin{itemize}
+  \item $v_i$ is voter $i$'s bliss point (or ideal policy)
+  \item {\bf Interpretation}:
+  \begin{itemize}
+      \item Policies closer to the bliss point are more preferred
+  \end{itemize}
+\end{itemize}
+
+\vspace{1.75cm}
+
+\end{frame}
+
+
+
+\begin{frame}{Single-Peaked Preferences: Utility Representation}
+
+\begin{dfnbox}
+Voter $i$’s preferences over $X \subseteq \mathbb{R}$ are \emph{single-peaked} if there exists
+a utility function $u_i \colon X \to \mathbb{R}$ and an ideal point $v_i \in X$ such that
+\begin{itemize}
+  \item $u_i(v_i) \ge u_i(x)$ for all $x \in X$
+  \item If $y < x < v_i$, then $u_i(x) > u_i(y)$
+  \item If $v_i < x < y$, then $u_i(x) > u_i(y)$
+\end{itemize}
+\end{dfnbox}
+
+
+\begin{itemize}
+  \item Graphical intuition: $u_i$ has a single peak at $v_i$
+\end{itemize}
+
+\vspace{2cm}
+
+\end{frame}
+
+
+\begin{frame}{Single-Peaked Utility Functions: Examples}
+    
+\end{frame}
+
+
+\begin{frame}{Symmetric Single-Peaked Preferences}
+
+\begin{dfnbox}
+Voter $i$’s preferences are \emph{symmetric single-peaked} if they are single-peaked
+with bliss point $v_i$ and
+\[
+x \sim_i y \quad \text{whenever } \quad |x - v_i| = |y - v_i|
+\]
+\end{dfnbox}
+
+\bigskip
+
+\begin{itemize}
+  \item Preferences depend only on distance from the bliss point
+  \begin{itemize}
+      \item Left and right deviations are treated symmetrically
+  \end{itemize}
+  \item Possible functional forms: $u_i(x) = -|x - v_i|$ or $u_i(x) = -(x - v_i)^2$
+\end{itemize}
+
+\vspace{1.25cm}
+
+\begin{remarkbox}\centering
+Symmetry is \emph{not required} for results in this lecture -- single-peakedness is sufficient
+\end{remarkbox}
+
+\vspace{1.5cm}
+
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%% finished up to here
+
+
+
+\begin{frame}{Single-Peakedness: Hidden Assumptions}
+\begin{itemize}
+  \item One policy dimension
+\vspace{2cm}
+  \item Voters care only about policy, not identity or valence
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The Electorate}
+
+\begin{itemize}
+  \item With single-peaked preferences, each voter is summarized by a bliss point $v_i$
+  \item The electorate can be represented by the list of bliss points
+  \[
+    V = \{v_1, v_2, \dots, v_N\} \subseteq X
+  \]
+  \item We usually assume that $V$ is \ul{ordered}, meaning that bliss points in $V$ are sorted in increasing order
+  \[
+    v_1 \le v_2 \le \dots \le v_N
+  \]
+\end{itemize}
+
+\vspace{1.75cm}
+
+\begin{remarkbox}\centering
+    Note that the electorate could also be infinite/continuous, e.g., $V = [-1,1]$
+\end{remarkbox}
+
+\end{frame}
+
+
+\begin{frame}{The Median Voter}
+
+\begin{itemize}
+  \item Suppose voters have bliss points $v_1 \le v_2 \le \dots \le v_N$
+
+  \item Case 1: $N$ is odd
+  \begin{itemize}
+    \item The median voter is voter $(N+1)/2$
+    \item Her bliss point is $v_{(N+1)/2}$
+    \item Half of voters lie to the left, half to the right
+  \end{itemize}
+
+  \bigskip
+
+  \item Case 2: $N$ is even
+  \begin{itemize}
+    \item There is no unique median voter
+    \item Both $v_{N/2}$ and $v_{N/2+1}$, and any point between them, are a median
+  \end{itemize}
+\end{itemize}
+
+
+\end{frame}
+
+
+
+
+\begin{frame}{Black's Median Voter Theorem}
+
+\begin{theo}[Median Voter Theorem]
+
+Suppose that 
+\begin{itemize}
+    \item $X \subseteq \mathbbm{R}$ is the set of policies/alternatives
+    \item Each voter $i$ has single-peaked preferences
+\end{itemize}
+
+Then, \ul{any median bliss point} beats {\it any non-median alternative} 
+$x \in X$ in a pairwise-majority vote.
+
+\end{theo}
+
+\vspace{1.5cm}
+
+\end{frame}
+
+
+\begin{frame}{Implications for Different Electorates}
+
+\begin{itemize}
+
+\item $N$ (number of voters) is \ul{odd}
+\begin{itemize}
+  \item Unique median $v_{(N+1)/2}$
+  \item It wins against any other alternative $x \ne v_{(N+1)/2}$
+\end{itemize}
+
+
+  \item $N$ is \ul{even}
+  \begin{itemize}
+    \item Median interval
+    \(
+      [\,v_{N/2},\, v_{N/2+1}\,]
+    \)
+    \item Any policy in this interval
+    \begin{itemize}
+        \item Ties with other policies in the interval
+        \item Wins against any policy outside the interval
+    \end{itemize}
+  \end{itemize}
+
+\end{itemize}
+
+\begin{remarkbox}\centering
+    MVT also applies to infinite, which could have one or more medians    
+\end{remarkbox} 
+
+\end{frame}
+
+
+
+\begin{frame}{Black's MVT: Example/Proof}
+
+\end{frame}
+
+
+\begin{frame}{Black's MVT: Interpretation}
+\begin{itemize}
+  \item Given the assumptions, which are\vspace{3em}
+  \item Policy closest to the median voter's bliss point will win {\it against any other policy}
+  \begin{itemize}
+      \item {\it agenda manipulation} and {\it strategic voting} (see previous lecture) have no effects
+  \end{itemize}
+\end{itemize}
+
+\vspace{5em}
+
+
+\end{frame}
+
+
+
+\begin{frame}{MVT: Interpretation}
+    \begin{itemize}
+        \item According to MVT, median voters' bliss point (preferences) determine the social outcome
+    
+\vspace{1.5cm}
+
+\begin{questionbox}
+    Does this mean the median voter is a dictator?
+\end{questionbox}
+
+\end{itemize}
+    
+\end{frame}
+
+
+
+\begin{frame}{1788: 13 Original states}
+\centering
+    \includegraphics[width=0.85\textwidth]{attachments/USmap1788.png}
+\end{frame}
+
+
+\begin{frame}{Median Voter vs Median Citizen}
+
+\begin{itemize}
+
+    \item The median voter is different from the median citizen for at least two reasons:
+    \begin{itemize}
+        \item {\it participation}: not all citizens vote
+        \item {\it eligibility}: not all citizens are allowed to vote
+    \end{itemize}
+
+    \bigskip
+
+    \item Participation and eligibility can be (and routinely is) manipulated by
+    \begin{itemize}[itemsep=1.75em, topsep=0.5em]
+        \item \textbf{making voting harder or easier}
+
+        \item \textbf{deciding who is allowed to vote}
+        
+        \item \textbf{encouraging or discouraging turnout}
+
+    \end{itemize}
+\end{itemize}
+
+\end{frame}
+
+
+
+
+
+\begin{frame}{When MVT Doesn’t Apply}
+
+\begin{itemize}
+  \item MVT holds only if there is one dimension (single issue)
+
+  \bigskip
+
+  \item If there are two or more issues:
+  \begin{itemize}
+    \item Multiple dimensions make voting cycles possible
+  \end{itemize}
+
+  \bigskip
+
+  \item Is the MVT useless?
+  \begin{itemize}
+    \item Possibly so, but empirically platforms often boil down to a single dimension
+    \begin{itemize}
+        \item E.g., liberal--conservative spectrum in the US
+    \end{itemize}
+  \end{itemize}
+\end{itemize}
+
+\vspace{1cm}
+
+\end{frame}
+
+
+
+
+
+
+\end{document}
